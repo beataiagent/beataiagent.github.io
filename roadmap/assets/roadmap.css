@@ -1,11 +1,4 @@
 /* Learning Roadmap engine styles (shared by every <id>/index.html) */
-.rm-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 18px; padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line); }
-.rm-switcher a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; color: var(--text); text-decoration: none; border: 1px solid transparent; transition: background .15s, border-color .15s, color .15s; }
-.rm-switcher a:hover { background: var(--bg-nav); color: var(--white); border-color: var(--line); }
-.rm-switcher a.active { background: color-mix(in srgb, var(--c, var(--blue)) 18%, transparent); border-color: var(--c, var(--accent)); color: var(--white); }
-.rm-switcher a img { width: 17px; height: 17px; object-fit: contain; }
-.rm-switcher .back-all { color: var(--sub); border-color: var(--line); margin-right: 4px; }
-.rm-switcher .back-all:hover { color: var(--white); border-color: var(--accent); }
 
 .rm-head { margin: 14px 0 8px; }
 .rm-head .kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rm-accent, var(--accent)); }

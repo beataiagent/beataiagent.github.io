@@ -50,6 +50,8 @@
 
   /* ---------- helpers ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* question text may carry <code>…</code>: escape everything, then let only that tag back through */
+  const rich = t => esc(t).replace(/&lt;(\/?)code&gt;/g, "<$1code>");
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const sec = id => SECTIONS.find(s => s.id === id);
   const sub = code => SUBS.find(s => s.code === code);
@@ -202,13 +204,13 @@
         else cls += " dim";
       } else if (picked) cls += " picked";
       return '<button class="' + cls + '" data-a="pick" data-v="' + i + '"' + (showAnswer ? " disabled" : "") + ' aria-pressed="' + picked + '">' +
-        '<span class="ex-letter">' + LETTERS[pos] + '</span><span class="ex-otext">' + esc(q.options[i]) + '</span>' + (tag ? '<span class="ex-otag">' + tag + '</span>' : "") + '</button>';
+        '<span class="ex-letter">' + LETTERS[pos] + '</span><span class="ex-otext">' + rich(q.options[i]) + '</span>' + (tag ? '<span class="ex-otag">' + tag + '</span>' : "") + '</button>';
     }).join("");
   }
   function explainHtml(q, ok) {
     const study = (STUDY[q.subtopic] || []).map(([slug, l]) => '<a class="ex-ref study" href="' + studyHref(slug) + '">📘 ' + esc(l) + '</a>').join("");
     const refs = (q.references || []).map(r => '<a class="ex-ref" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(r.label) + '</a>').join("");
-    return '<div class="ex-explain ' + (ok ? "x-ok" : "x-bad") + '"><b>' + (ok ? "Correct" : "Not quite") + ' · why</b><p>' + esc(q.explanation) + '</p><div class="ex-refs">' + refs + study + '</div></div>';
+    return '<div class="ex-explain ' + (ok ? "x-ok" : "x-bad") + '"><b>' + (ok ? "Correct" : "Not quite") + ' · why</b><p>' + rich(q.explanation) + '</p><div class="ex-refs">' + refs + study + '</div></div>';
   }
 
   function quiz() {
@@ -230,7 +232,7 @@
       '<div class="ex-prog"><i style="width:' + pct(run.i + 1, run.ids.length) + '%;background:' + COLORS[s.id] + '"></i></div>' +
       '<div class="ex-card" style="--c:' + COLORS[s.id] + '">' +
       '<div class="ex-qmeta"><span class="ex-tag">' + t.code + ' · ' + esc(t.title) + '</span>' + (q.type === "multi" ? '<span class="ex-tag multi">Select ' + need + '</span>' : "") + '<span class="ex-qn">Question ' + (run.i + 1) + ' of ' + run.ids.length + '</span></div>' +
-      '<p class="ex-prompt">' + esc(q.prompt) + '</p><div class="ex-opts">' + optionsHtml(q, locked) + '</div>' +
+      '<p class="ex-prompt">' + rich(q.prompt) + '</p><div class="ex-opts">' + optionsHtml(q, locked) + '</div>' +
       (locked ? explainHtml(q, isRight(q, sel)) : "") + '</div>' +
       '<div class="ex-nav">' + nav + '</div>' + map +
       '<p class="ex-keys">Keys: <kbd>A</kbd>–<kbd>E</kbd> choose · <kbd>Enter</kbd> ' + (exam ? "next" : "check / next") + (exam ? ' · <kbd>←</kbd><kbd>→</kbd> move · <kbd>F</kbd> flag' : "") + '</p>';
@@ -263,9 +265,9 @@
     const missed = ids.filter(id => !isRight(BY_ID[id], r.sel[id]));
     const list = ids.filter(id => f === "all" || (f === "missed" ? missed.includes(id) : f === "flagged" ? r.flags[id] : !missed.includes(id))).map(id => {
       const q = BY_ID[id], sel = r.sel[id] || [], ok = isRight(q, sel), ord = r.opt[id], L = i => LETTERS[ord.indexOf(i)];
-      return '<details class="ex-rev"><summary><span class="dot ' + (ok ? "ok" : "bad") + '"></span><span class="p">' + esc(q.prompt) + '</span><span class="ex-code">' + q.subtopic + (r.flags[id] ? " ⚑" : "") + '</span></summary><div class="ex-rev-b">' +
-        '<p><span class="lbl">Your answer</span> <span class="' + (ok ? "ok" : "bad") + '">' + (sel.length ? sel.map(i => L(i) + ". " + esc(q.options[i])).join("; ") : "No answer") + '</span></p>' +
-        (ok ? "" : '<p><span class="lbl">Correct</span> <span class="ok">' + correctSet(q).map(i => L(i) + ". " + esc(q.options[i])).join("; ") + '</span></p>') +
+      return '<details class="ex-rev"><summary><span class="dot ' + (ok ? "ok" : "bad") + '"></span><span class="p">' + rich(q.prompt) + '</span><span class="ex-code">' + q.subtopic + (r.flags[id] ? " ⚑" : "") + '</span></summary><div class="ex-rev-b">' +
+        '<p><span class="lbl">Your answer</span> <span class="' + (ok ? "ok" : "bad") + '">' + (sel.length ? sel.map(i => L(i) + ". " + rich(q.options[i])).join("; ") : "No answer") + '</span></p>' +
+        (ok ? "" : '<p><span class="lbl">Correct</span> <span class="ok">' + correctSet(q).map(i => L(i) + ". " + rich(q.options[i])).join("; ") + '</span></p>') +
         explainHtml(q, ok) + '</div></details>';
     }).join("") || '<p class="ex-note">Nothing in this filter.</p>';
     const fl = Object.keys(r.flags).length;

@@ -37,14 +37,6 @@
   setCap("start", RM.startCap);
   setCap("finish", RM.finishCap);
 
-  document.getElementById("rm-switcher").innerHTML =
-    '<a class="back-all" href="' + ROOT + 'index.html">← All Roadmaps</a>' +
-    ROADMAPS.map(r =>
-      '<a href="' + r.url + '" style="--c:' + r.accent + '"' +
-      (r.id === RM.id ? ' class="active" aria-current="page"' : "") + '>' +
-      '<img src="' + LOGO + r.logo + '" alt="">' + esc(r.shortTitle) + '</a>'
-    ).join("");
-
   const hasDecks = STAGES.some(s => [...s.l, ...s.r].some(x => x[3] === "d"));
   const hasQuiz = STAGES.some(s => [...s.l, ...s.r].some(x => x[3] === "q"));
   document.getElementById("rm-legend").innerHTML =

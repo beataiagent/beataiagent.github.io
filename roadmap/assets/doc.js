@@ -12,25 +12,25 @@
         ["rm:data-engineer", "GCP Data Engineer Cert"]]
     },
     {
-      title: "Agentic Architect Prep", icon: "adk.png", items: [
+      rm: "agentic-architect", title: "Agentic Architect Prep", icon: "adk.png", items: [
         ["hub", "Study Guide Hub"],
         ["overview", "Certification Blueprint"],
         ["exam", "Mock Exam · 118 questions"]]
     },
     {
-      title: "Sec 1: Agent Solutions", icon: "workflows.svg", items: [
+      rm: "agentic-architect", title: "Sec 1: Agent Solutions", icon: "workflows.svg", items: [
         ["sec1-exam-guide", "1.0 Domain 1 Roadmap"], ["sec1-architecture", "1.1 Automation vs. Single vs. Multi-Agent"],
         ["sec1-platform-selection", "1.2 Agent Designer vs. Code-First ADK"], ["sec1-ces-omnichannel", "1.3 CES: Flows, Playbooks & Omnichannel"],
         ["sec1-takeaway", "1.4 Section 1 Master Takeaway"], ["sec1-qa", "1.5 Section 1 Q&A"], ["mcq-sec1", "Section 1 Practice Questions"]]
     },
     {
-      title: "Sec 2: AI-Assisted Dev", icon: "gemini-cli.png", items: [
+      rm: "agentic-architect", title: "Sec 2: AI-Assisted Dev", icon: "gemini-cli.png", items: [
         ["sec2-exam-guide", "2.0 Domain 2 Roadmap"], ["sec2-context-skills", "2.1 Context, Custom Skills & Secrets"],
         ["sec2-mcp-subagents", "2.2 MCP Tooling & Subagent Refactoring"], ["sec2-cicd-sandboxing", "2.3 CI/CD Automation & Sandboxing"],
         ["sec2-takeaway", "2.4 Section 2 Master Takeaway"], ["sec2-qa", "2.5 Section 2 Q&A"], ["mcq-sec2", "Section 2 Practice Questions"]]
     },
     {
-      title: "Sec 3: Custom Agents", icon: "adk.png", items: [
+      rm: "agentic-architect", title: "Sec 3: Custom Agents", icon: "adk.png", items: [
         ["sec3-exam-guide", "3.0 Domain 3 Roadmap"], ["sec3-single-agent", "3.1 Single-Agent Design & ADK Params"],
         ["sec3-workflows", "3.2 Multi-Agent Workflow Patterns"], ["sec3-mcp-tools", "3.3 MCP Toolbox & Custom Tools"],
         ["sec3-rag-grounding", "3.4 RAG Engine, Agent Search & Caching"], ["sec3-state-memory", "3.5 State, Sessions & Memory Bank"],
@@ -38,18 +38,37 @@
         ["sec3-qa", "3.8 Section 3 Q&A"], ["mcq-sec3", "Section 3 Practice Questions"]]
     },
     {
-      title: "Sec 4: Eval & Deploy", icon: "gcp-run.png", items: [
+      rm: "agentic-architect", title: "Sec 4: Eval & Deploy", icon: "gcp-run.png", items: [
         ["sec4-exam-guide", "4.0 Domain 4 Roadmap"], ["sec4-evaluation", "4.1 Trajectory Eval & Rubric Syntax"],
         ["sec4-runtimes", "4.2 Runtimes: Agent Runtime, Cloud Run & GKE"], ["sec4-cicd", "4.3 Agent Starter Pack & CI/CD Gates"],
         ["sec4-observability", "4.4 Tracing, Monitoring & Optimization"], ["sec4-takeaway", "4.5 Section 4 Master Takeaway"],
         ["sec4-qa", "4.6 Section 4 Q&A"], ["mcq-sec4", "Section 4 Practice Questions"]]
     },
     {
-      title: "Sec 5: Security & Governance", icon: "gcp-iam.png", items: [
+      rm: "agentic-architect", title: "Sec 5: Security & Governance", icon: "gcp-iam.png", items: [
         ["sec5-exam-guide", "5.0 Domain 5 Roadmap"], ["sec5-perimeter", "5.1 Follow the Prompt: Perimeter"],
         ["sec5-identity", "5.2 Agent Identity & OAuth 2.0"], ["sec5-callbacks", "5.3 ADK Callbacks & HITL"],
         ["sec5-registry", "5.4 Agent Registry & Governance"], ["sec5-takeaway", "5.5 Section 5 Master Takeaway"],
         ["sec5-qa", "5.6 Section 5 Q&A"], ["mcq-sec5", "Section 5 Practice Questions"]]
+    },
+    /* other roadmaps: "@path" keys link straight to ROOT + path; domains open their drawer via #<stage key> */
+    {
+      rm: "line-api-expert", title: "LINE API Expert", icon: "line.svg", items: [
+        ["@line-api-expert/index.html#lae1", "1 · Messaging API Core"],
+        ["@line-api-expert/index.html#lae2", "2 · LINE Login & Identity"],
+        ["@line-api-expert/index.html#lae3", "3 · LIFF (Front-end Framework)"],
+        ["@line-api-expert/index.html#lae4", "4 · MINI App & Ecosystem"],
+        ["@line-api-expert/index.html#lae5", "5 · Production, Scale & Security"],
+        ["@line-api-expert/index.html#lae6", "6 · Community & LAE Program"],
+        ["@line-api-expert/exam.html", "Practice Tests · 47 questions"]]
+    },
+    {
+      rm: "data-engineer", title: "GCP Data Engineer", icon: "gcp-bigquery.png", items: [
+        ["@data-engineer/index.html#de1", "1 · Designing Data Systems"],
+        ["@data-engineer/index.html#de2", "2 · Ingesting & Processing Data"],
+        ["@data-engineer/index.html#de3", "3 · Storing the Data"],
+        ["@data-engineer/index.html#de4", "4 · Preparing Data for Analysis"],
+        ["@data-engineer/index.html#de5", "5 · Maintaining & Automating"]]
     }
   ];
 
@@ -179,7 +198,10 @@
   const slug = document.body.dataset.slug;
   const ownRm = document.body.dataset.roadmap || "";
   const activeRmId = ownRm || (slug === "roadmap" ? "agentic-architect" : "");
-  const activeKey = activeRmId ? "rm:" + activeRmId : slug;
+  const activeKey = slug === "roadmap" ? "rm:" + activeRmId
+    : ownRm && ownRm !== "agentic-architect" ? "@" + ownRm + "/" + slug + ".html" : slug;
+  /* only show the section groups of the roadmap you're on (pages without data-roadmap belong to agentic-architect) */
+  const shownRm = ownRm || (slug === "index" ? "" : "agentic-architect");
   const pageOf = k => {
     const base = k.split("?")[0];
     const m = /^(?:mcq-)?sec(\d)/.exec(base);
@@ -188,6 +210,7 @@
   const hrefOf = k => {
     if (k === "index") return ROOT + "index.html";
     if (k.startsWith("rm:")) return ROOT + k.slice(3) + "/index.html";
+    if (k.startsWith("@")) return ROOT + k.slice(1);
     const A = ROOT + "agentic-architect/";
     return pageOf(k) === k ? A + k + ".html" : A + pageOf(k) + ".html#" + k;
   };
@@ -197,8 +220,9 @@
   const side = document.getElementById("sidebar");
   const sideLinks = {};
   if (side) {
-    side.innerHTML = NAV.map(g => {
-      const open = (!ownRm && g.items.some(i => pageOf(i[0]) === slug)) || g.title === "Learning Roadmaps";
+    side.innerHTML = NAV.filter(g => !g.rm || g.rm === shownRm).map(g => {
+      const open = g.title === "Learning Roadmaps" || (g.rm && g.rm === ownRm && ownRm !== "agentic-architect") ||
+        (!ownRm && g.items.some(i => pageOf(i[0]) === slug));
       return '<details' + (open ? " open" : "") + '><summary><img src="' + LOGO + g.icon + '" alt="">' + g.title + '</summary>' +
         g.items.map(i => '<a href="' + hrefOf(i[0]) + '" data-key="' + i[0] + '"' + (i[0] === activeKey ? ' class="cur" aria-current="page"' : "") + '>' + esc(i[1]) + '</a>').join("") +
         '</details>';
