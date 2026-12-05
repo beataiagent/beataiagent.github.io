@@ -1791,6 +1791,137 @@
         <aside class="notes">พูดง่าย ๆ Agents CLI คือเครื่องมือที่ดูแล Agent Development Lifecycle (ADLC) ของ agent ที่สร้างด้วย ADK • (คลิก 1) Create สร้าง agent (คลิก 2) Evaluate วัดผล (คลิก 3) Deploy ส่งขึ้นจริง (คลิก 4) รันบน Google Cloud • (คลิก 5) ถ้าแตกละเอียดคือ Build → Run → Evaluate → Deploy → Observe ทุกขั้นมีคำสั่งและ skill รองรับ</aside>
       </section>
 
+      <!-- 7 skills -->
+      <section data-title="7 Agent Skills">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:28px 40px">
+            <div class="eyebrow" style="margin-left:16px">Agents CLI · the 7 skills</div>
+            <h2 style="margin:0 0 2px 16px">7 skills cover the whole <span class="hk-grad">lifecycle</span></h2>
+            <p class="sub" style="font-size:18px; margin:0 0 14px 16px">A versatile set of specialized skills · <code style="font-size:15px">google-agents-cli-*</code></p>
+            <div class="s7 r1"><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="3" width="10" height="8" rx="2"/><rect x="4" y="21" width="10" height="8" rx="2"/><rect x="20" y="12" width="10" height="8" rx="2"/><path d="M9 11v10M14 16h6"/></svg></span><b>Workflow</b></div><p>The playbook: development lifecycle, code preservation rules, model selection</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg>Lifecycle</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.5M14 3.5l5 5v3.5M14 3.5v5h5"/><path d="M14.5 18l2 2 4-4.5"/></svg>Code rules</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Model choice</span></div></div><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M12 9l-7 7 7 7M22 9l7 7-7 7"/></svg></span><b>ADK Code</b></div><p>Python API reference for ADK: agents, tools, orchestration, callbacks, state</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/></svg>Agents</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L12 18.9a2.1 2.1 0 0 1-3-3l7.4-7.4a4 4 0 0 1-1.9-2z"/><path d="M14.5 6.5l3-3"/></svg>Tools</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Orchestration</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a5 5 0 0 0 10 0V8"/><path d="M14 11l3-3 3 3"/></svg>Callbacks</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>State</span></div></div><div class="s7-card fragment" style="--c:#c58af9"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M21 5a6 6 0 0 0-7 8L5 22a2.5 2.5 0 0 0 4 4l9-9a6 6 0 0 0 8-7l-4 4-3-1-1-3z"/></svg></span><b>Scaffold</b></div><p>Creates the project for you: structure, config, sample code</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10l3 2.5-3 2.5M12.5 15.5h4.5"/></svg>Command</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Project</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Structure</span></div></div><div class="s7-card fragment" style="--c:#fcad70"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="4" width="24" height="26" rx="3"/><path d="M10 12h6M10 18h6M10 24h6M20 12l2 2 3-4M20 21l2 2 3-4"/></svg></span><b>Evaluation</b></div><p>Evaluation lifecycle with an LLM as the judge</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>Datasets</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V13M10 20V9M15 20V5M20 20V11"/></svg>Metrics</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg>Grade</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg>Compare</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Analyze</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l6-6 4 4 7-8"/><path d="M15.5 7.5h5v5"/></svg>Optimize</span></div></div></div>
+            <div class="s7 r2"><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M20 5c5 1 8 4 9 9l-9 9-8-8zM12 15l-5 1-3 4 6 1M20 23l-1 5-4 3-1-6M7 25l-3 4"/></svg></span><b>Deployment</b></div><p>Ship to Agent Runtime or Cloud Run, with CI/CD and secrets</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Agent Runtime</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg>Cloud Run</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.8-4-5.5-4a4 4 0 0 0 0 8c1.7 0 3.5-1.3 5.5-4s3.8-4 5.5-4a4 4 0 0 1 0 8c-1.7 0-3.5-1.3-5.5-4z"/></svg>CI/CD</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Secrets</span></div></div><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M5 17h24M17 5c4 4 4 20 0 24M17 5c-4 4-4 20 0 24"/></svg></span><b>Publish</b></div><p>Register the agent in Gemini Enterprise for your organization</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5 4.5 8.9 9.5 9.5-5 .6-8.9 4.5-9.5 9.5-.6-5-4.5-8.9-9.5-9.5 5-.6 8.9-4.5 9.5-9.5z"/></svg>Gemini Enterprise</span></div></div><div class="s7-card fragment" style="--c:#ff7daf"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 17s5-9 14-9 14 9 14 9-5 9-14 9S3 17 3 17z"/><circle cx="17" cy="17" r="4"/></svg></span><b>Observability</b></div><p>Watch it in production: Cloud Trace, Cloud Logging, third-party tools</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M7 12h11M10 18h8"/></svg>Cloud Trace</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M8 12.5v-2M10.5 12.5v-4M13 12.5v-3"/></svg>Cloud Logging</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H5v-3.5a2 2 0 1 0 0-4z"/></svg>Third-party</span></div></div></div>
+          </div>
+        </div>
+        <aside class="notes">ไล่ทีละ skill การ์ดขึ้นมาทีละใบ: (คลิก) (1) workflow คือคู่มือหลัก บอกลำดับการพัฒนา กฎการรักษาโค้ดเดิม และวิธีเลือกโมเดล skill นี้เป็นตัวพาไปยัง skill อื่น • (คลิก) (2) adk-code เอกสาร ADK สำหรับ Python ทั้ง agent, tool, multi-agent orchestration, callback และ state ทำให้ AI เขียนโค้ด ADK ได้ถูก • (คลิก) (3) scaffold สร้างโปรเจกต์ให้จากคำสั่งเดียว ได้โครงสร้าง config และโค้ดตัวอย่าง • (คลิก) (4) eval วงจรการประเมิน: dataset → metric → ให้คะแนน (LLM เป็นกรรมการ) → เปรียบเทียบ → วิเคราะห์ → optimize • (คลิก) (5) deploy ขึ้น Agent Runtime หรือ Cloud Run พร้อม CI/CD และจัดการ secrets • (คลิก) (6) publish ลงทะเบียน agent ใน Gemini Enterprise ให้คนในองค์กรใช้ • (คลิก) (7) observability ดู agent ใน production ด้วย Cloud Trace, Cloud Logging และเครื่องมือภายนอก • ทุกตัวชื่อขึ้นต้นด้วย google-agents-cli- เช็กใน Claude Code ด้วย /skills</aside>
+      </section>
+
+      <!-- Anatomy: workflow skill -->
+      <section data-title="Anatomy of a skill: workflow">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow" target="_blank" rel="noopener">Inside one skill · google-agents-cli-workflow on GitHub ↗</a>
+            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">workflow</span></h2>
+            <div class="shot-row" style="gap:24px; align-items:flex-start">
+              <div style="width:470px; flex:none; display:grid; gap:12px">
+                <div class="pc ftree" style="width:470px; box-sizing:border-box; font-size:14.5px; line-height:1.65; padding:12px 18px">
+<div class="d">google-agents-cli-workflow/</div>
+<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>the stage plan · 111 lines</em></div>
+<div><i>└── </i><span class="d">references/</span></div>
+<div><i>    ├── </i><span class="f-gen">design.md</span><em>interview rounds, spec</em></div>
+<div><i>    └── </i><span class="f-gen">extension.md</span><em>other frameworks</em></div>
+                </div>
+                <div class="wf2 fragment"><p class="wf2-h">The conductor: one stage, one skill</p><div class="wf2-r me"><b>1</b><span>Detect language &amp; framework</span><code>this one</code></div><div class="wf2-r me"><b>2</b><span>Design &amp; spec</span><code>this one + design.md</code></div><div class="wf2-r"><b>3</b><span>Scaffold</span><code>scaffold</code></div><div class="wf2-r"><b>4</b><span>Build</span><code>adk-code</code></div><div class="wf2-r"><b>5</b><span>Evaluate</span><code>eval</code></div><div class="wf2-r"><b>6</b><span>Deploy, infra, CI/CD</span><code>deploy</code></div><div class="wf2-r"><b>7</b><span>Publish</span><code>publish</code></div><div class="wf2-r"><b>8</b><span>Observe</span><code>observability</code></div></div>
+              </div>
+              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:13.5px"><code class="language-plaintext nohighlight" data-trim>
+---
+name: google-agents-cli-workflow
+description: >
+  Plans and builds new agents with agents-cli,
+  in ADK or a framework with an agents-cli
+  extension. Use when the user wants to build
+  a new agent, even with no framework named;
+  add memory, document search, OAuth, human
+  approval, moderation or a schedule; resume
+  from .agents-cli-spec.md; run it locally ...
+metadata:
+  author: Google
+  version: 1.17.0
+---
+
+# Build an agent with agents-cli
+
+Work through the stages in order. At the start
+of each stage, call the Skill tool with the
+skill in its row.
+              </code></pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">skill หนึ่งตัวคือโฟลเดอร์ธรรมดา เริ่มจาก skill หลัก google-agents-cli-workflow (กดป้ายด้านบนเพื่อเปิดบน GitHub) • โครงสร้างเล็กมาก: SKILL.md ประมาณ 111 บรรทัด และ references/ มี design.md (คู่มือสัมภาษณ์ผู้ใช้เป็นรอบ ๆ แล้วเขียน spec) กับ extension.md (ถ้าใช้ framework อื่นที่ไม่ใช่ ADK) • description บอกว่าใช้เมื่อผู้ใช้อยากสร้าง agent ใหม่ หรือเพิ่ม memory, document search, OAuth ฯลฯ • (คลิก) หัวใจคือตารางขั้นตอน: workflow เป็นวาทยกร แต่ละขั้นจะเรียก skill ที่ถูกต้อง: ตรวจภาษา/framework และออกแบบ spec ทำเอง, scaffold ใช้ skill scaffold, build ใช้ adk-code, evaluate ใช้ eval, deploy ใช้ deploy, publish และ observability ตามลำดับ และจะไม่ scaffold จนกว่าผู้ใช้อนุมัติ spec</aside>
+      </section>
+      <!-- Anatomy of a skill (real google-agents-cli-eval files) -->
+      <section data-title="Anatomy of a skill">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-eval" target="_blank" rel="noopener">Inside one skill · google-agents-cli-eval on GitHub ↗</a>
+            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">eval</span></h2>
+            <div class="shot-row" style="gap:26px">
+              <div style="width:430px; flex:none; display:grid; gap:16px">
+                <div class="pc ftree" style="width:430px; box-sizing:border-box; font-size:15px; line-height:1.75; padding:16px 20px">
+<div class="d">google-agents-cli-eval/</div>
+<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>required</em></div>
+<div><i>├── </i><span class="d">references/</span><em>read only when needed</em></div>
+<div><i>│   ├── </i><span class="f-gen">metrics-guide.md</span></div>
+<div><i>│   ├── </i><span class="f-gen">dataset_schema.md</span></div>
+<div><i>│   ├── </i><span class="f-gen">hillclimb.md</span></div>
+<div><i>│   └── </i><span class="f-gen">user-simulation.md … (7 files)</span></div>
+<div style="opacity:.6"><i>├── </i><span class="d">scripts/</span><em>optional · code it can run</em></div>
+<div style="opacity:.6"><i>└── </i><span class="d">assets/</span><em>optional · templates, files</em></div>
+                </div>
+                <div class="fragment" style="display:grid; gap:10px; font-size:17px; line-height:1.4; color:var(--dk-sub)">
+                  <p><b style="color:var(--h-yellow)">description</b> decides <b style="color:#fff">when</b> the skill loads</p>
+                  <p><b style="color:#fff">The body</b> says <b style="color:#fff">how</b>: steps, rules, commands</p>
+                  <p><b style="color:#fff">references/</b> keep it short: details load on demand</p>
+                </div>
+              </div>
+              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:14px"><code class="language-plaintext nohighlight" data-trim>
+---
+name: google-agents-cli-eval
+description: >
+  Evaluates agents with agents-cli: eval cases,
+  LLM-judge metrics, scores and the fix loop.
+  Use when the user wants to evaluate or test
+  the agent's answers, write eval cases, measure
+  hallucination or tool use, compare runs after
+  a change, group failures, or auto-tune its
+  instructions.
+metadata:
+  author: Google
+  version: 1.17.0
+  requires:
+    bins: [agents-cli]
+---
+
+# Agent evaluation
+
+An eval runs the agent over a dataset of cases,
+grades each trace with metrics, and writes scores.
+</code></pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">อีกตัวอย่างคือ skill จริงที่ติดตั้งในเครื่องเรา google-agents-cli-eval (กดป้ายด้านบนเพื่อเปิดบน GitHub) • ไฟล์ที่ต้องมีคือ SKILL.md ส่วนบนเป็น frontmatter มี name และ description ด้านล่างเป็นเนื้อหาว่าทำงานยังไง • references/ เก็บรายละเอียดเช่น metrics-guide, dataset_schema ที่ AI จะเปิดอ่านเฉพาะตอนต้องใช้ ส่วน scripts/ และ assets/ เป็นแบบ optional skill นี้ไม่มี • (คลิก) จุดสำคัญ: description เป็นตัวตัดสินว่า AI จะโหลด skill นี้เมื่อไหร่ เช่นเมื่อเราพูดว่า "evaluate my ADK agent" และบอกด้วยว่าเมื่อไหร่ไม่ควรใช้ ส่วน body บอกวิธีทำ และ references ทำให้ SKILL.md สั้น โหลดรายละเอียดเมื่อจำเป็น ประหยัด context</aside>
+      </section>
+
+      <!-- Lifecycle -->
+      <section data-title="The agent lifecycle">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <div class="pg-eyebrow" style="font-size:17px; padding:6px 16px">The workflow</div>
+            <h2 style="margin-bottom:18px">From prompt to production in <span class="hk-grad">8 steps</span></h2>
+            <div class="wf-phases"><span style="grid-column:1 / span 2; --c:#57caff">Plan</span><span style="grid-column:3 / span 3; --c:#a07cf5">Build &amp; evaluate</span><span style="grid-column:6 / span 3; --c:#57caff">Ship &amp; run</span></div>
+            <div class="wf">
+              <svg class="wf-lines" viewBox="0 0 1088 330" aria-hidden="true"><defs><marker id="wf-ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ffd427;stroke:none"/></marker><marker id="wf-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b39cf8;stroke:none"/></marker></defs><path d="M68 112H1020" style="fill:none;stroke:#57caff;stroke-width:3;opacity:.55"/><path d="M598 62 Q544.0 12 498 60" style="fill:none;stroke:#ffd427;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ay)"/><g class="fragment" data-fragment-index="1"><path d="M1020 248V296H612V262" style="fill:none;stroke:#b39cf8;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ap)"/></g></svg>
+              <span class="wf-loop" style="left:544px">5–10+ loops</span>
+              <div class="wf-step" style="left:0px; --c:#57caff"><span class="wf-n">0</span><span class="wf-c"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v2H9z"/><path d="M8 10l1.3 1.3L11.5 9M8 15l1.3 1.3 2.2-2.3M13.5 10.5h3M13.5 15.5h3"/></svg></span><b>Understand</b><small>Agree the spec<br>first</small></div><div class="wf-step" style="left:136px; --c:#57caff"><span class="wf-n">1</span><span class="wf-c"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><b>Samples</b><small>Find one that<br>matches</small></div><div class="wf-step" style="left:272px; --c:#a07cf5"><span class="wf-n">2</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><b>Scaffold</b><small>Project, evals,<br>config</small><code class="wf-cmd">scaffold create</code></div><div class="wf-step" style="left:408px; --c:#8ab4f8"><span class="wf-n">3</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><b>Build</b><small>Code it, try it</small><code class="wf-cmd">playground</code></div><div class="wf-step key" style="left:544px; --c:#ffd427"><span class="wf-n">4</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20v-11M20 20V4"/></svg></span><b>Evaluate</b><small>Score it, fix it</small><code class="wf-cmd">eval run</code></div><div class="wf-step" style="left:680px; --c:#57caff"><span class="wf-n">5</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8M4 20l3-3"/></svg></span><b>Deploy</b><small>After a human OK</small><code class="wf-cmd">deploy</code></div><div class="wf-step" style="left:816px; --c:#a07cf5"><span class="wf-n">6</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/><path d="M12 16v-6M9.5 12.5L12 10l2.5 2.5"/></svg></span><b>Publish</b><small>To Gemini<br>Enterprise</small><code class="wf-cmd">publish</code></div><div class="wf-step" style="left:952px; --c:#8ab4f8"><span class="wf-n">7</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M3 18l5.5-6 4 3.5L20 7"/><circle cx="3" cy="18" r="1.2"/><circle cx="8.5" cy="12" r="1.2"/><circle cx="12.5" cy="15.5" r="1.2"/><circle cx="20" cy="7" r="1.2"/></svg></span><b>Observe</b><small>Traces, logs,<br>analytics</small></div>
+              <span class="wf-back fragment" data-fragment-index="1" style="left:646px; width:340px">production traces become new eval cases</span>
+            </div>
+            <div class="wf-bar"><img src="../images/agents-cli-slides/hook/robot-laptop.webp" alt=""><p><b>Evaluate is the step that matters most.</b> Expect 5–10+ rounds before a case passes.</p></div>
+          </div>
+        </div>
+        <aside class="notes">อ่านจากซ้ายไปขวา 3 ช่วง: วางแผน, สร้างและวัดผล, ส่งขึ้นจริงและดูแล • วงสีเหลืองคือ eval loop ระหว่าง Build กับ Evaluate • (คลิก) เส้นล่าง: trace จาก production ย้อนกลับมาเป็นเคส eval ใหม่ • ขั้นตอนตาม Agents CLI 8 ขั้น: (0) ทำความเข้าใจ ตกลง spec ก่อนเขียนโค้ด (1) ดู sample ที่ใกล้เคียง (2) scaffold โปรเจกต์ (3) build และทดสอบเร็ว ๆ ด้วย run หรือ playground (4) evaluate ขั้นสำคัญที่สุด (5) deploy (6) publish ไป Gemini Enterprise ถ้าต้องการ (7) observe ใน production • ขั้น eval ปกติต้องวนแก้ 5–10 รอบขึ้นไป เป็นเรื่องปกติ</aside>
+      </section>
+
       <!-- Skills inside your coding agent (blog image) -->
       <section data-title="Skills inside your coding agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
@@ -2000,7 +2131,7 @@
             <svg class="arch2" viewBox="0 0 1088 412" width="1088" height="412" role="img" aria-label="Production stack of an agent: user and client, deployment on Agent Runtime, Cloud Run or GKE, agent orchestration with ADK and A2A, LLMs from Model Garden, Agent Platform Evaluation, data, observability, IaC and CI/CD"><defs><marker id="arch-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8eaed"/></marker></defs><g class="fragment" data-fragment-index="1"><text class="ah" x="82.8" y="87.9" text-anchor="middle">User</text><circle cx="82.8" cy="128.8" r="29.6" fill="#4285f4"/><g transform="translate(82.8 128.8)"><circle cx="0" cy="-8" r="8.5" fill="#fff"/><path d="M-16 15c2.5-8.5 8.5-11.5 16-11.5s13.5 3 16 11.5z" fill="#fff"/></g><path class="aa" d="M82.8 158.8L82.8 311.7" marker-end="url(#arch-a)"/><rect x="16.9" y="315.9" width="131.8" height="77.7" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="82.8" y="359.9" text-anchor="middle" style="font-size:17px">Client</text></g><g class="fragment" data-fragment-index="2"><path class="aa" d="M149.5 352.7L183.3 352.7" marker-end="url(#arch-a)"/><rect x="185.0" y="294.8" width="531.3" height="98.8" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="318.5">Deployment</text><rect x="197.7" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="343.4" r="4.6" fill="#6dd58c"/><text class="ai" x="227.2" y="348.0">Agent Runtime</text><text class="ao" x="369.1" y="348.0" text-anchor="middle">OR</text><rect x="391.1" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="406.3" cy="343.4" r="4.6" fill="#7cc4fa"/><text class="ai" x="420.7" y="348.0">Cloud Run</text><rect x="553.3" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="568.5" cy="343.4" r="4.6" fill="#7cc4fa"/><text class="ai" x="582.9" y="348.0">GKE</text></g><g class="fragment" data-fragment-index="3"><rect x="185.0" y="161.3" width="531.3" height="81.9" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="185.0">Agent Orchestration</text><rect x="197.7" y="195.1" width="505.1" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="209.9" r="4.6" fill="#6dd58c"/><text class="ai" x="227.2" y="214.5">Build with Google's ADK and A2A, with the option to use ready-made samples</text><path class="aa" d="M448.5 244.1L448.5 290.6" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="4"><rect x="457.0" y="9.3" width="259.3" height="96.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="469.7" y="32.9">LLMs</text><rect x="469.7" y="43.1" width="233.1" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="484.9" cy="57.9" r="4.6" fill="#7cc4fa"/><text class="ai" x="499.2" y="62.5">Model Garden</text><path class="aa" d="M584.5 106.4L584.5 157.1" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="5"><rect x="185.0" y="9.3" width="255.1" height="96.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="32.9">Evaluation</text><rect x="197.7" y="43.1" width="228.9" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="57.9" r="4.6" fill="#fdd663"/><text class="ai" x="227.2" y="62.5">Agent Platform Evaluation</text><path class="aa" d="M312.5 106.4L312.5 157.1" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="6"><rect x="783.1" y="9.3" width="267.8" height="123.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="32.9">Data</text><rect x="795.7" y="43.1" width="117.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="57.9" r="4.6" fill="#7cc4fa"/><text class="ai" x="825.3" y="62.5">Vector Store</text><rect x="919.9" y="43.1" width="118.3" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="935.1" cy="57.9" r="4.6" fill="#f48fb1"/><text class="ai" x="949.5" y="62.5">Monitoring</text><rect x="795.7" y="74.3" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="89.1" r="4.6" fill="#fdd663"/><text class="ai" x="825.3" y="93.69999999999999">Data storage &amp; analysis</text><path class="aa" d="M782.2 65.5L718.0 65.5" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="7"><rect x="783.1" y="152.0" width="267.8" height="114.0" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="175.7">Observability</text><rect x="795.7" y="185.8" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="200.6" r="4.6" fill="#f48fb1"/><text class="ai" x="825.3" y="205.2">OpenTelemetry tracing</text><rect x="795.7" y="223.0" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="237.8" r="4.6" fill="#f48fb1"/><text class="ai" x="825.3" y="242.4">Logging</text><path class="aa" d="M916.5 151.2L916.5 134.3" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="8"><rect x="783.1" y="285.5" width="267.8" height="108.1" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="309.2">IaC &amp; CI/CD</text><rect x="795.7" y="319.3" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="334.1" r="4.6" fill="#c58af9"/><text class="ai" x="825.3" y="338.70000000000005">CI/CD</text><rect x="795.7" y="355.6" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="370.4" r="4.6" fill="#c58af9"/><text class="ai" x="825.3" y="375.0">Infrastructure as code</text><path class="aa" d="M916.5 284.7L916.5 267.8" marker-end="url(#arch-a)"/><path class="aa" d="M782.2 352.7L718.0 352.7" marker-end="url(#arch-a)"/></g></svg>
           </div>
         </div>
-        <aside class="notes">ภาพรวม production stack ของ agent หนึ่งตัว คลิกทีละส่วน: (คลิก 1) ผู้ใช้เข้ามาผ่าน Client (คลิก 2) Client ส่ง request ไปที่ Deployment เลือกได้ว่าจะรันบน Agent Runtime, Cloud Run หรือ GKE (คลิก 3) ตรงกลางคือ Agent Orchestration สร้างด้วย ADK และ A2A มี sample ให้เริ่มได้ทันที แล้วแพ็กไปรันใน Deployment (คลิก 4) LLMs ดึงโมเดลจาก Model Garden มาให้ agent คิด (คลิก 5) Evaluation วัดคุณภาพด้วย Agent Platform Evaluation ก่อนปล่อยจริง (คลิก 6) Data: vector store, monitoring, data storage และการวิเคราะห์ ป้อนข้อมูลให้ LLM (คลิก 7) Observability: OpenTelemetry tracing และ logging ส่งข้อมูลไปเก็บใน Data (คลิก 8) IaC และ CI/CD สร้าง infrastructure ด้วยโค้ดและ deploy ผ่าน pipeline • ข้อความหลัก: agents-cli + Skills ทำให้ coding agent ตัวไหนก็ได้ ทั้ง Antigravity, Claude Code, Codex สร้างครบทั้ง stack นี้ ไม่ใช่แค่โค้ดของ agent</aside>
+        <aside class="notes">ภาพรวม production stack ของ agent หนึ่งตัว ดูทีละส่วน: (คลิก 1) ผู้ใช้เข้ามาผ่าน Client (คลิก 2) Client ส่ง request ไปที่ Deployment เลือกได้ว่าจะรันบน Agent Runtime, Cloud Run หรือ GKE (คลิก 3) ตรงกลางคือ Agent Orchestration สร้างด้วย ADK และ A2A มี sample ให้เริ่มได้ทันที แล้วแพ็กไปรันใน Deployment (คลิก 4) LLMs ดึงโมเดลจาก Model Garden มาให้ agent คิด (คลิก 5) Evaluation วัดคุณภาพด้วย Agent Platform Evaluation ก่อนปล่อยจริง (คลิก 6) Data: vector store, monitoring, data storage และการวิเคราะห์ ป้อนข้อมูลให้ LLM (คลิก 7) Observability: OpenTelemetry tracing และ logging ส่งข้อมูลไปเก็บใน Data (คลิก 8) IaC และ CI/CD สร้าง infrastructure ด้วยโค้ดและ deploy ผ่าน pipeline • ข้อความหลัก: agents-cli + Skills ทำให้ coding agent ตัวไหนก็ได้ ทั้ง Antigravity, Claude Code, Codex สร้างครบทั้ง stack นี้ ไม่ใช่แค่โค้ดของ agent</aside>
       </section>
 
       <!-- Two ways to use it -->
@@ -2097,137 +2228,6 @@
           </div>
         </div>
         <aside class="notes">หลังติดตั้งแล้ว รัน agents-cli --help (กด copy ได้) • (A) ส่วน Quick start คือเส้นทางหลัก 7 บรรทัด: setup → create → playground → eval generate/grade → scaffold enhance → deploy • (B) ส่วน Commands คือคำสั่งทั้งหมด จัดกลุ่มตามขั้นของ lifecycle ทางขวา กดทีละขั้นเพื่ออธิบายทีละคำสั่ง: (คลิก 1) Set up: setup ติดตั้ง agents-cli และ skills เข้า coding agent, update ติดตั้ง skills ใหม่ทับหลังอัปเกรด, login ล็อกอิน Google Cloud หรือ AI Studio (คลิก 2) Create: create สร้างโปรเจกต์จาก template, scaffold เพิ่ม/อัปเกรดโปรเจกต์ เช่น deploy target และ CI/CD, install ลง dependencies (คลิก 3) Try: playground คุยกับ agent ผ่านเว็บในเครื่อง, run ส่ง prompt เดียวไม่มี UI เหมาะกับสคริปต์ (คลิก 4) Evaluate: eval รัน eval cases ให้คะแนน trace และเทียบผลแต่ละรอบ (คลิก 5) Ship: infra สร้าง infrastructure ด้วย Terraform, deploy ขึ้น Agent Runtime, Cloud Run หรือ GKE, publish ขึ้น Gemini Enterprise (คลิก 6) Check: info ดู config, path และเวอร์ชัน, lint ตรวจคุณภาพโค้ด • ครบตั้งแต่สร้างจนถึง production</aside>
-      </section>
-
-      <!-- 7 skills -->
-      <section data-title="7 Agent Skills">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:28px 40px">
-            <div class="eyebrow" style="margin-left:16px">Way 2 · with your AI coding agent</div>
-            <h2 style="margin:0 0 2px 16px">7 skills cover the whole <span class="hk-grad">lifecycle</span></h2>
-            <p class="sub" style="font-size:18px; margin:0 0 14px 16px">A versatile set of specialized skills · <code style="font-size:15px">google-agents-cli-*</code></p>
-            <div class="s7 r1"><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="3" width="10" height="8" rx="2"/><rect x="4" y="21" width="10" height="8" rx="2"/><rect x="20" y="12" width="10" height="8" rx="2"/><path d="M9 11v10M14 16h6"/></svg></span><b>Workflow</b></div><p>The playbook: development lifecycle, code preservation rules, model selection</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg>Lifecycle</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.5M14 3.5l5 5v3.5M14 3.5v5h5"/><path d="M14.5 18l2 2 4-4.5"/></svg>Code rules</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Model choice</span></div></div><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M12 9l-7 7 7 7M22 9l7 7-7 7"/></svg></span><b>ADK Code</b></div><p>Python API reference for ADK: agents, tools, orchestration, callbacks, state</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/></svg>Agents</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L12 18.9a2.1 2.1 0 0 1-3-3l7.4-7.4a4 4 0 0 1-1.9-2z"/><path d="M14.5 6.5l3-3"/></svg>Tools</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Orchestration</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a5 5 0 0 0 10 0V8"/><path d="M14 11l3-3 3 3"/></svg>Callbacks</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>State</span></div></div><div class="s7-card fragment" style="--c:#c58af9"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M21 5a6 6 0 0 0-7 8L5 22a2.5 2.5 0 0 0 4 4l9-9a6 6 0 0 0 8-7l-4 4-3-1-1-3z"/></svg></span><b>Scaffold</b></div><p>Creates the project for you: structure, config, sample code</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10l3 2.5-3 2.5M12.5 15.5h4.5"/></svg>Command</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Project</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Structure</span></div></div><div class="s7-card fragment" style="--c:#fcad70"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="4" width="24" height="26" rx="3"/><path d="M10 12h6M10 18h6M10 24h6M20 12l2 2 3-4M20 21l2 2 3-4"/></svg></span><b>Evaluation</b></div><p>Evaluation lifecycle with an LLM as the judge</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>Datasets</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V13M10 20V9M15 20V5M20 20V11"/></svg>Metrics</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg>Grade</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg>Compare</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Analyze</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l6-6 4 4 7-8"/><path d="M15.5 7.5h5v5"/></svg>Optimize</span></div></div></div>
-            <div class="s7 r2"><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M20 5c5 1 8 4 9 9l-9 9-8-8zM12 15l-5 1-3 4 6 1M20 23l-1 5-4 3-1-6M7 25l-3 4"/></svg></span><b>Deployment</b></div><p>Ship to Agent Runtime or Cloud Run, with CI/CD and secrets</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Agent Runtime</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg>Cloud Run</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.8-4-5.5-4a4 4 0 0 0 0 8c1.7 0 3.5-1.3 5.5-4s3.8-4 5.5-4a4 4 0 0 1 0 8c-1.7 0-3.5-1.3-5.5-4z"/></svg>CI/CD</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Secrets</span></div></div><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M5 17h24M17 5c4 4 4 20 0 24M17 5c-4 4-4 20 0 24"/></svg></span><b>Publish</b></div><p>Register the agent in Gemini Enterprise for your organization</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5 4.5 8.9 9.5 9.5-5 .6-8.9 4.5-9.5 9.5-.6-5-4.5-8.9-9.5-9.5 5-.6 8.9-4.5 9.5-9.5z"/></svg>Gemini Enterprise</span></div></div><div class="s7-card fragment" style="--c:#ff7daf"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 17s5-9 14-9 14 9 14 9-5 9-14 9S3 17 3 17z"/><circle cx="17" cy="17" r="4"/></svg></span><b>Observability</b></div><p>Watch it in production: Cloud Trace, Cloud Logging, third-party tools</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M7 12h11M10 18h8"/></svg>Cloud Trace</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M8 12.5v-2M10.5 12.5v-4M13 12.5v-3"/></svg>Cloud Logging</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H5v-3.5a2 2 0 1 0 0-4z"/></svg>Third-party</span></div></div></div>
-          </div>
-        </div>
-        <aside class="notes">ไล่ทีละ skill การ์ดขึ้นมาทีละใบ: (คลิก) (1) workflow คือคู่มือหลัก บอกลำดับการพัฒนา กฎการรักษาโค้ดเดิม และวิธีเลือกโมเดล skill นี้เป็นตัวพาไปยัง skill อื่น • (คลิก) (2) adk-code เอกสาร ADK สำหรับ Python ทั้ง agent, tool, multi-agent orchestration, callback และ state ทำให้ AI เขียนโค้ด ADK ได้ถูก • (คลิก) (3) scaffold สร้างโปรเจกต์ให้จากคำสั่งเดียว ได้โครงสร้าง config และโค้ดตัวอย่าง • (คลิก) (4) eval วงจรการประเมิน: dataset → metric → ให้คะแนน (LLM เป็นกรรมการ) → เปรียบเทียบ → วิเคราะห์ → optimize • (คลิก) (5) deploy ขึ้น Agent Runtime หรือ Cloud Run พร้อม CI/CD และจัดการ secrets • (คลิก) (6) publish ลงทะเบียน agent ใน Gemini Enterprise ให้คนในองค์กรใช้ • (คลิก) (7) observability ดู agent ใน production ด้วย Cloud Trace, Cloud Logging และเครื่องมือภายนอก • ทุกตัวชื่อขึ้นต้นด้วย google-agents-cli- เช็กใน Claude Code ด้วย /skills</aside>
-      </section>
-
-      <!-- Anatomy of a skill (real google-agents-cli-eval files) -->
-      <section data-title="Anatomy of a skill">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-eval" target="_blank" rel="noopener">Inside one skill · google-agents-cli-eval on GitHub ↗</a>
-            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">eval</span></h2>
-            <div class="shot-row" style="gap:26px">
-              <div style="width:430px; flex:none; display:grid; gap:16px">
-                <div class="pc ftree" style="width:430px; box-sizing:border-box; font-size:15px; line-height:1.75; padding:16px 20px">
-<div class="d">google-agents-cli-eval/</div>
-<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>required</em></div>
-<div><i>├── </i><span class="d">references/</span><em>read only when needed</em></div>
-<div><i>│   ├── </i><span class="f-gen">metrics-guide.md</span></div>
-<div><i>│   ├── </i><span class="f-gen">dataset_schema.md</span></div>
-<div><i>│   ├── </i><span class="f-gen">hillclimb.md</span></div>
-<div><i>│   └── </i><span class="f-gen">user-simulation.md … (7 files)</span></div>
-<div style="opacity:.6"><i>├── </i><span class="d">scripts/</span><em>optional · code it can run</em></div>
-<div style="opacity:.6"><i>└── </i><span class="d">assets/</span><em>optional · templates, files</em></div>
-                </div>
-                <div class="fragment" style="display:grid; gap:10px; font-size:17px; line-height:1.4; color:var(--dk-sub)">
-                  <p><b style="color:var(--h-yellow)">description</b> decides <b style="color:#fff">when</b> the skill loads</p>
-                  <p><b style="color:#fff">The body</b> says <b style="color:#fff">how</b>: steps, rules, commands</p>
-                  <p><b style="color:#fff">references/</b> keep it short: details load on demand</p>
-                </div>
-              </div>
-              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:14px"><code class="language-plaintext nohighlight" data-trim>
----
-name: google-agents-cli-eval
-description: >
-  Evaluates agents with agents-cli: eval cases,
-  LLM-judge metrics, scores and the fix loop.
-  Use when the user wants to evaluate or test
-  the agent's answers, write eval cases, measure
-  hallucination or tool use, compare runs after
-  a change, group failures, or auto-tune its
-  instructions.
-metadata:
-  author: Google
-  version: 1.17.0
-  requires:
-    bins: [agents-cli]
----
-
-# Agent evaluation
-
-An eval runs the agent over a dataset of cases,
-grades each trace with metrics, and writes scores.
-</code></pre>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">skill หนึ่งตัวคือโฟลเดอร์ธรรมดา ตัวอย่างนี้คือ skill จริงที่ติดตั้งในเครื่องเรา google-agents-cli-eval (กดป้ายด้านบนเพื่อเปิดบน GitHub) • ไฟล์ที่ต้องมีคือ SKILL.md ส่วนบนเป็น frontmatter มี name และ description ด้านล่างเป็นเนื้อหาว่าทำงานยังไง • references/ เก็บรายละเอียดเช่น metrics-guide, dataset_schema ที่ AI จะเปิดอ่านเฉพาะตอนต้องใช้ ส่วน scripts/ และ assets/ เป็นแบบ optional skill นี้ไม่มี • (คลิก) จุดสำคัญ: description เป็นตัวตัดสินว่า AI จะโหลด skill นี้เมื่อไหร่ เช่นเมื่อเราพูดว่า "evaluate my ADK agent" และบอกด้วยว่าเมื่อไหร่ไม่ควรใช้ ส่วน body บอกวิธีทำ และ references ทำให้ SKILL.md สั้น โหลดรายละเอียดเมื่อจำเป็น ประหยัด context</aside>
-      </section>
-      <!-- Anatomy: workflow skill -->
-      <section data-title="Anatomy of a skill: workflow">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow" target="_blank" rel="noopener">Inside one skill · google-agents-cli-workflow on GitHub ↗</a>
-            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">workflow</span></h2>
-            <div class="shot-row" style="gap:24px; align-items:flex-start">
-              <div style="width:470px; flex:none; display:grid; gap:12px">
-                <div class="pc ftree" style="width:470px; box-sizing:border-box; font-size:14.5px; line-height:1.65; padding:12px 18px">
-<div class="d">google-agents-cli-workflow/</div>
-<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>the stage plan · 111 lines</em></div>
-<div><i>└── </i><span class="d">references/</span></div>
-<div><i>    ├── </i><span class="f-gen">design.md</span><em>interview rounds, spec</em></div>
-<div><i>    └── </i><span class="f-gen">extension.md</span><em>other frameworks</em></div>
-                </div>
-                <div class="wf2 fragment"><p class="wf2-h">The conductor: one stage, one skill</p><div class="wf2-r me"><b>1</b><span>Detect language &amp; framework</span><code>this one</code></div><div class="wf2-r me"><b>2</b><span>Design &amp; spec</span><code>this one + design.md</code></div><div class="wf2-r"><b>3</b><span>Scaffold</span><code>scaffold</code></div><div class="wf2-r"><b>4</b><span>Build</span><code>adk-code</code></div><div class="wf2-r"><b>5</b><span>Evaluate</span><code>eval</code></div><div class="wf2-r"><b>6</b><span>Deploy, infra, CI/CD</span><code>deploy</code></div><div class="wf2-r"><b>7</b><span>Publish</span><code>publish</code></div><div class="wf2-r"><b>8</b><span>Observe</span><code>observability</code></div></div>
-              </div>
-              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:13.5px"><code class="language-plaintext nohighlight" data-trim>
----
-name: google-agents-cli-workflow
-description: >
-  Plans and builds new agents with agents-cli,
-  in ADK or a framework with an agents-cli
-  extension. Use when the user wants to build
-  a new agent, even with no framework named;
-  add memory, document search, OAuth, human
-  approval, moderation or a schedule; resume
-  from .agents-cli-spec.md; run it locally ...
-metadata:
-  author: Google
-  version: 1.17.0
----
-
-# Build an agent with agents-cli
-
-Work through the stages in order. At the start
-of each stage, call the Skill tool with the
-skill in its row.
-              </code></pre>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">อีกตัวอย่างคือ skill หลัก google-agents-cli-workflow (กดป้ายด้านบนเพื่อเปิดบน GitHub) • โครงสร้างเล็กมาก: SKILL.md ประมาณ 111 บรรทัด และ references/ มี design.md (คู่มือสัมภาษณ์ผู้ใช้เป็นรอบ ๆ แล้วเขียน spec) กับ extension.md (ถ้าใช้ framework อื่นที่ไม่ใช่ ADK) • description บอกว่าใช้เมื่อผู้ใช้อยากสร้าง agent ใหม่ หรือเพิ่ม memory, document search, OAuth ฯลฯ • (คลิก) หัวใจคือตารางขั้นตอน: workflow เป็นวาทยกร แต่ละขั้นจะเรียก skill ที่ถูกต้อง: ตรวจภาษา/framework และออกแบบ spec ทำเอง, scaffold ใช้ skill scaffold, build ใช้ adk-code, evaluate ใช้ eval, deploy ใช้ deploy, publish และ observability ตามลำดับ และจะไม่ scaffold จนกว่าผู้ใช้อนุมัติ spec</aside>
-      </section>
-
-      <!-- Lifecycle -->
-      <section data-title="The agent lifecycle">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <div class="pg-eyebrow" style="font-size:17px; padding:6px 16px">The workflow</div>
-            <h2 style="margin-bottom:18px">From prompt to production in <span class="hk-grad">8 steps</span></h2>
-            <div class="wf-phases"><span style="grid-column:1 / span 2; --c:#57caff">Plan</span><span style="grid-column:3 / span 3; --c:#a07cf5">Build &amp; evaluate</span><span style="grid-column:6 / span 3; --c:#57caff">Ship &amp; run</span></div>
-            <div class="wf">
-              <svg class="wf-lines" viewBox="0 0 1088 330" aria-hidden="true"><defs><marker id="wf-ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ffd427;stroke:none"/></marker><marker id="wf-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b39cf8;stroke:none"/></marker></defs><path d="M68 112H1020" style="fill:none;stroke:#57caff;stroke-width:3;opacity:.55"/><path d="M598 62 Q544.0 12 498 60" style="fill:none;stroke:#ffd427;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ay)"/><g class="fragment" data-fragment-index="1"><path d="M1020 248V296H612V262" style="fill:none;stroke:#b39cf8;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ap)"/></g></svg>
-              <span class="wf-loop" style="left:544px">5–10+ loops</span>
-              <div class="wf-step" style="left:0px; --c:#57caff"><span class="wf-n">0</span><span class="wf-c"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v2H9z"/><path d="M8 10l1.3 1.3L11.5 9M8 15l1.3 1.3 2.2-2.3M13.5 10.5h3M13.5 15.5h3"/></svg></span><b>Understand</b><small>Agree the spec<br>first</small></div><div class="wf-step" style="left:136px; --c:#57caff"><span class="wf-n">1</span><span class="wf-c"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><b>Samples</b><small>Find one that<br>matches</small></div><div class="wf-step" style="left:272px; --c:#a07cf5"><span class="wf-n">2</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><b>Scaffold</b><small>Project, evals,<br>config</small><code class="wf-cmd">scaffold create</code></div><div class="wf-step" style="left:408px; --c:#8ab4f8"><span class="wf-n">3</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><b>Build</b><small>Code it, try it</small><code class="wf-cmd">playground</code></div><div class="wf-step key" style="left:544px; --c:#ffd427"><span class="wf-n">4</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20v-11M20 20V4"/></svg></span><b>Evaluate</b><small>Score it, fix it</small><code class="wf-cmd">eval run</code></div><div class="wf-step" style="left:680px; --c:#57caff"><span class="wf-n">5</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8M4 20l3-3"/></svg></span><b>Deploy</b><small>After a human OK</small><code class="wf-cmd">deploy</code></div><div class="wf-step" style="left:816px; --c:#a07cf5"><span class="wf-n">6</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/><path d="M12 16v-6M9.5 12.5L12 10l2.5 2.5"/></svg></span><b>Publish</b><small>To Gemini<br>Enterprise</small><code class="wf-cmd">publish</code></div><div class="wf-step" style="left:952px; --c:#8ab4f8"><span class="wf-n">7</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M3 18l5.5-6 4 3.5L20 7"/><circle cx="3" cy="18" r="1.2"/><circle cx="8.5" cy="12" r="1.2"/><circle cx="12.5" cy="15.5" r="1.2"/><circle cx="20" cy="7" r="1.2"/></svg></span><b>Observe</b><small>Traces, logs,<br>analytics</small></div>
-              <span class="wf-back fragment" data-fragment-index="1" style="left:646px; width:340px">production traces become new eval cases</span>
-            </div>
-            <div class="wf-bar"><img src="../images/agents-cli-slides/hook/robot-laptop.webp" alt=""><p><b>Evaluate is the step that matters most.</b> Expect 5–10+ rounds before a case passes.</p></div>
-          </div>
-        </div>
-        <aside class="notes">อ่านจากซ้ายไปขวา 3 ช่วง: วางแผน, สร้างและวัดผล, ส่งขึ้นจริงและดูแล • วงสีเหลืองคือ eval loop ระหว่าง Build กับ Evaluate • (คลิก) เส้นล่าง: trace จาก production ย้อนกลับมาเป็นเคส eval ใหม่ • ขั้นตอนตาม Agents CLI 8 ขั้น: (0) ทำความเข้าใจ ตกลง spec ก่อนเขียนโค้ด (1) ดู sample ที่ใกล้เคียง (2) scaffold โปรเจกต์ (3) build และทดสอบเร็ว ๆ ด้วย run หรือ playground (4) evaluate ขั้นสำคัญที่สุด (5) deploy (6) publish ไป Gemini Enterprise ถ้าต้องการ (7) observe ใน production • ขั้น eval ปกติต้องวนแก้ 5–10 รอบขึ้นไป เป็นเรื่องปกติ</aside>
       </section>
 
       <!-- Section 03 -->
