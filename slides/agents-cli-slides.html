@@ -759,7 +759,7 @@
     .tw-flow { display: flex; flex-direction: column; gap: 14px; width: 1088px; margin-bottom: 22px; }
     .tw-row { display: flex; align-items: center; gap: 10px; }
     .tw-way { flex: none; width: 78px; text-align: center; font: 700 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .03em; padding: 9px 0; border-radius: 999px; color: #fff; }
-    .tw-way.w1 { background: #7b5cd6; }
+    .tw-way.w1 { background: #ffd427; color: #202124; }
     .tw-way.w2 { background: #3b78f2; }
     .tw-n { box-sizing: border-box; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 2px solid var(--dk-line); border-radius: 12px; background: #17181b; font: 500 18px/1.2 var(--sans); color: var(--dk-text); white-space: nowrap; min-width: 0; }
     .tw-n .tw-ic { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -1190,12 +1190,154 @@
     .reveal .gs-lab img.gs-char { position: absolute; right: 18px; bottom: 0; height: 104px; width: auto; margin: 0; }
     .ifr { display: flex; align-items: stretch; gap: 10px; width: 1088px; }
     .ifr-arr { flex: none; align-self: center; font-style: normal; font-size: 24px; color: #e8eaed; }
-    .ifr-card { flex: 1; min-width: 0; box-sizing: border-box; height: 352px; padding: 14px 14px 16px; border: 2px solid var(--c); border-radius: 18px; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 11%, var(--dk-card)), var(--dk-card) 72%); display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .ifr-card { flex: 1; min-width: 0; box-sizing: border-box; height: 306px; padding: 14px 14px 16px; border: 2px solid var(--c); border-radius: 18px; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 11%, var(--dk-card)), var(--dk-card) 72%); display: flex; flex-direction: column; align-items: center; text-align: center; }
     .ifr-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--c); color: var(--c); font: 700 15px/1 var(--sans); }
     .ifr-card b { margin-top: 8px; font: 700 20px/1.15 var(--sans); color: var(--c); }
-    .reveal .ifr-card img { height: 130px; width: auto; max-width: 100%; object-fit: contain; margin: 10px 0 6px; }
+    .reveal .ifr-card img { height: 104px; width: auto; max-width: 100%; object-fit: contain; margin: 10px 0 6px; }
     .reveal .ifr-card .cmd { width: 100%; box-sizing: border-box; padding: 7px 34px 7px 10px; font-size: 12.5px; text-align: left; }
     .reveal .ifr-card p { margin: auto 0 0; font-size: 15px; line-height: 1.35; color: var(--dk-text); }
+    .ifr-bar { position: relative; display: flex; align-items: center; width: 1088px; box-sizing: border-box; height: 84px; margin-top: 36px; padding: 0 24px 0 150px; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(var(--dk-card), var(--dk-card)) padding-box, linear-gradient(90deg, #57caff, #a07cf5) border-box; }
+    .reveal .ifr-bar img { position: absolute; left: 8px; bottom: -4px; height: 112px; width: auto; margin: 0; }
+    .reveal .ifr-bar p { margin: 0; padding-left: 20px; border-left: 2px solid #5f6368; font: 400 19px/1.45 var(--sans); color: #fff; }
+    .reveal .ifr-bar code { font: 500 16px/1 var(--mono); color: #fff; background: #17181b; border: 1.5px solid #a07cf5; border-radius: 999px; padding: 3px 12px; }
+    .ifr-bar b { color: #ffd427; }
+    .al { display: flex; align-items: center; gap: 24px; width: 1088px; }
+    .al-logo { flex: none; width: 170px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .reveal .al-logo img { width: 150px; height: auto; margin: 0; }
+    .reveal .al-logo code { font: 700 22px/1 var(--mono); color: #fff; background: none; padding: 9px 16px; border: 2px solid #57caff; border-radius: 999px; }
+    .al-panel { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; height: 360px; padding: 0 26px; border: 2px solid transparent; border-radius: 30px; background: linear-gradient(#1c2130, #1f2028) padding-box, linear-gradient(120deg, #57caff, #a07cf5) border-box; }
+    .al-step { flex: none; width: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .reveal .al-step img { height: 170px; width: auto; max-width: 178px; object-fit: contain; margin: 0; }
+    .al-pill { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 2px solid #8e7cf0; border-radius: 999px; background: #10141f; font: 500 17px/1 var(--sans); color: #fff; white-space: nowrap; }
+    .al-pill b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #57caff; }
+    .al-pill svg { width: 20px; height: 20px; fill: none; stroke: #57caff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .al-dots { flex: 1; align-self: center; margin: -44px 6px 0; height: 0; border-top: 3px dotted #57caff; min-width: 14px; }
+    .reveal p.al-note { margin: 22px 0 0; font-size: 19px; color: var(--dk-sub); }
+    .al-note b { color: #fff; }
+    .reveal h2 img.gpf-gem { height: .9em; width: auto; margin: 0 14px -6px 0; display: inline-block; }
+    .gpf { display: flex; gap: 22px; width: 1088px; align-items: flex-start; }
+    .gpf-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .gpf-g { box-sizing: border-box; padding: 8px 12px 10px; border: 2px solid var(--c); border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, var(--dk-card)), var(--dk-card) 72%); }
+    .reveal p.gpf-h { margin: 0 0 6px; font: 700 15px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+    .gpf-items { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; }
+    .gpf-it { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .gpf-it > span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid #3c4043; background: #17181b; }
+    .gpf-it svg { width: 17px; height: 17px; fill: none; stroke: var(--c); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gpf-it b { display: block; font: 500 14.5px/1.15 var(--sans); color: #fff; white-space: nowrap; }
+    .gpf-it small { display: block; font: 400 12px/1.2 var(--sans); color: var(--dk-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inf-cmds { display: flex; flex-direction: column; gap: 7px; width: 1088px; margin-top: 10px; }
+    .inf-row { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 16px; align-items: center; }
+    .reveal .inf-row .cmd { padding: 8px 14px; font-size: 14.5px; }
+    .inf-row span { display: flex; align-items: center; gap: 10px; font: 400 16px/1.3 var(--sans); color: var(--dk-text); }
+    .inf-row b { flex: none; width: 58px; text-align: center; padding: 3px 0; border-radius: 999px; font: 600 12.5px/1.2 var(--mono); text-transform: uppercase; color: #202124; }
+    .inf-row b.b { background: #57caff; } .inf-row b.g { background: #5cdb6d; } .inf-row b.y { background: #ffd427; }
+    .reveal a.eyebrow { text-decoration: none; }
+    .reveal a.eyebrow:hover { background: color-mix(in srgb, #57caff 14%, transparent); }
+    .wf2 { box-sizing: border-box; padding: 10px 14px; border: 2px solid #a07cf5; border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, #a07cf5 10%, var(--dk-card)), var(--dk-card) 72%); display: grid; gap: 3px; }
+    .reveal p.wf2-h { margin: 0 0 4px; font: 700 14px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #c58af9; }
+    .wf2-r { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; font: 400 14px/1.35 var(--sans); color: var(--dk-text); }
+    .wf2-r b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #3c4043; color: #fff; font: 700 11.5px/1 var(--sans); }
+    .reveal .wf2-r code { font: 500 12.5px/1.2 var(--mono); color: #57caff; background: #17181b; border: 1px solid #3c4a6b; border-radius: 999px; padding: 2px 9px; }
+    .wf2-r.me b { background: #a07cf5; color: #202124; } .reveal .wf2-r.me code { color: #c58af9; border-color: #5b4a8a; }
+    .sl { display: flex; gap: 16px; width: 1120px; align-items: stretch; }
+    .sl-panel { flex: none; width: 770px; box-sizing: border-box; display: flex; gap: 10px; padding: 12px; border: 2px solid transparent; border-radius: 24px; background: linear-gradient(#1c2130, #1f2028) padding-box, linear-gradient(120deg, #57caff, #a07cf5) border-box; }
+    .sl-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .sl-mid { flex: none; width: 262px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .reveal .sl-mid img { height: 132px; width: auto; margin: 0 0 -6px; }
+    .sl-c { flex: 1; display: flex; gap: 10px; align-items: flex-start; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid var(--c); border-radius: 14px; background: color-mix(in srgb, var(--c) 7%, #17181b); }
+    .sl-mid .sl-c { flex: none; width: 100%; }
+    .sl-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--c) 20%, #17181b); }
+    .sl-ic svg { width: 21px; height: 21px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sl-c b { display: block; font: 700 16px/1.15 var(--mono); color: var(--c); }
+    .sl-c small.sl-pre { display: block; font: 400 10.5px/1.2 var(--mono); color: #9aa0a6; }
+    .reveal .sl-c p { margin: 4px 0 0; font-size: 13px; line-height: 1.3; color: var(--dk-text); }
+    .sl-term { width: 100%; box-sizing: border-box; padding: 6px 10px 8px; border: 1.5px solid #3c4a6b; border-radius: 12px; background: #0d1117; }
+    .sl-bar { display: flex; gap: 5px; margin-bottom: 4px; }
+    .sl-bar b { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; } .sl-bar b:nth-child(2) { background: #febc2e; } .sl-bar b:nth-child(3) { background: #28c840; }
+    .reveal .sl-term p { display: flex; justify-content: space-between; margin: 0; font: 400 11.5px/1.65 var(--mono); color: #e8eaed; white-space: nowrap; }
+    .reveal .sl-term p.cmdl { justify-content: flex-start; color: #5cdb6d; font-weight: 600; }
+    .sl-term u { text-decoration: none; color: #9aa0a6; margin-right: 6px; }
+    .sl-term i { font-style: normal; color: #5cdb6d; font-weight: 700; }
+    .sl-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .sl-why { flex: 1; display: flex; align-items: center; gap: 14px; box-sizing: border-box; padding: 12px 16px; border: 2px solid var(--c); border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, var(--dk-card)), var(--dk-card) 72%); }
+    .sl-why > span { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--c) 18%, #17181b); }
+    .sl-why svg { width: 30px; height: 30px; fill: none; stroke: var(--c); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .reveal .sl-why img { width: 34px; height: 34px; margin: 0; }
+    .reveal .sl-why p { margin: 0; padding-left: 14px; border-left: 1.5px solid #5f6368; font-size: 16px; line-height: 1.4; color: var(--dk-text); }
+    .sl-why b { color: #fff; }
+    .ak { display: flex; gap: 24px; width: 1088px; align-items: flex-start; }
+    .ak-left { flex: none; width: 430px; display: flex; flex-direction: column; gap: 14px; }
+    .ak-left ol.sp-steps { gap: 10px; }
+    .reveal .ak-left ol.sp-steps li { padding: 10px 14px 10px 54px; }
+    .reveal .ak-left ol.sp-steps li::before { left: 14px; top: 11px; width: 26px; height: 26px; line-height: 26px; font-size: 13px; }
+    .reveal .ak-left .as-t { font-size: 17px; }
+    .ak-left .sp-steps span { font-size: 14px; }
+    .dp { display: flex; gap: 22px; width: 1088px; align-items: flex-start; }
+    .dp-left { position: relative; flex: none; width: 340px; display: flex; flex-direction: column; align-items: center; }
+    .dp-bubble { position: relative; align-self: flex-end; width: 236px; box-sizing: border-box; padding: 10px; border: 2px solid #57caff; border-radius: 18px; background: #10141f; display: flex; flex-direction: column; gap: 6px; }
+    .dp-bubble::after { content: ""; position: absolute; left: 34px; bottom: -11px; width: 18px; height: 18px; background: #10141f; border: 2px solid #57caff; border-top: 0; border-left: 0; transform: rotate(45deg); }
+    .dp-row { display: flex; align-items: center; gap: 8px; }
+    .reveal .dp-row .cmd { flex: 1; padding: 6px 34px 6px 10px; font-size: 15px; }
+    .reveal .dp-row img { flex: none; width: 34px; height: 34px; object-fit: contain; margin: 0; padding: 3px; border-radius: 9px; background: #17181b; border: 1.5px solid #3c4043; box-sizing: border-box; }
+    .dp-term { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #17181b; border: 1.5px solid #3c4043; font: 700 13px/1 var(--mono); color: #fff; box-sizing: border-box; }
+    .reveal img.dp-art { width: 340px; height: auto; margin: 6px 0 0; }
+    .reveal p.dp-cap { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--dk-text); }
+    .dp-code { padding: 16px 20px 18px; font: 400 14.5px/2.05 var(--mono); color: #e8eaed; white-space: pre; }
+    .dp-chip { display: inline-block; padding: 0 8px; border: 1.5px solid var(--c); border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); line-height: 1.5; }
+    .dp-i { display: inline-block; vertical-align: -4px; width: 18px; height: 18px; margin-right: 6px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ak2 { display: flex; gap: 22px; width: 1088px; align-items: flex-start; }
+    .ak2-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .reveal a.ak2-link { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 2px solid #57caff; border-radius: 16px; background: linear-gradient(160deg, color-mix(in srgb, #57caff 10%, var(--dk-card)), var(--dk-card) 72%); text-decoration: none; }
+    .reveal a.ak2-link:hover { border-color: #8ab4f8; }
+    .reveal .ak2-link img { width: 52px; height: 52px; margin: 0; }
+    .ak2-link b { display: block; font: 700 20px/1.2 var(--sans); color: #fff; }
+    .ak2-link small { display: block; margin-top: 2px; font: 500 14px/1.2 var(--mono); color: #57caff; }
+    .ak2-steps { gap: 10px; }
+    .reveal .ak2-steps li { padding: 10px 14px 10px 54px; }
+    .reveal .ak2-steps li::before { left: 14px; top: 11px; width: 26px; height: 26px; line-height: 26px; font-size: 13px; }
+    .reveal .ak2-steps .as-t { font-size: 17px; }
+    .ak2-steps span { font-size: 14px; }
+    .reveal p.ak2-note { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--dk-sub); }
+    .hil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; width: 1088px; }
+    .hil-c { box-sizing: border-box; padding: 14px 18px 16px; border: 2px solid var(--c); border-radius: 20px; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 10%, var(--dk-card)), var(--dk-card) 72%); }
+    .hil-art { height: 170px; border: 2px solid var(--c); border-radius: 14px; overflow: hidden; background: #202124; }
+    .reveal .hil-art img { width: 100%; height: 100%; object-fit: contain; display: block; margin: 0; }
+    .hil-c b { display: block; margin-top: 12px; font: 700 24px/1.15 var(--sans); color: var(--c); }
+    .reveal .hil-c p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; color: var(--dk-text); }
+    .hil-c p strong { color: #fff; }
+    .hil-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .reveal .hil-chips code { font: 500 14px/1.2 var(--mono); color: #fff; background: #17181b; border: 1.5px solid #5f6368; border-radius: 999px; padding: 5px 12px; }
+    .hil-art.hx { position: relative; background: #17181b; }
+    .hx-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hx-p { position: absolute; top: 18px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .reveal .hx-p img { height: 108px; width: auto; max-width: 120px; object-fit: contain; margin: 0; }
+    .hx-p small { font: 500 12.5px/1 var(--mono); color: var(--dk-text); white-space: nowrap; }
+    .hil-user { width: 58px; height: 58px; margin: 22px 0 26px; fill: none; stroke: #57caff; stroke-width: 2.2; stroke-linecap: round; }
+    .hil-user circle:first-child { fill: color-mix(in srgb, #57caff 12%, transparent); }
+    .hx-dim img { filter: grayscale(.85) brightness(.75); }
+    .hx-ring img { border: 2px dashed #5cdb6d; border-radius: 50%; padding: 4px; box-sizing: border-box; height: 112px !important; width: 112px !important; object-fit: cover; object-position: 30% 20%; }
+    .hx-pill { position: absolute; padding: 3px 10px; border: 1.5px solid var(--c); border-radius: 999px; background: #17181b; font: 500 12px/1.2 var(--mono); color: #fff; white-space: nowrap; }
+    .rn { display: flex; gap: 22px; width: 1088px; align-items: flex-start; }
+    .rn-flow { flex: none; width: 470px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+    .rn-s { display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 9px 14px; border: 2px solid var(--c); border-radius: 14px; background: color-mix(in srgb, var(--c) 8%, var(--dk-card)); }
+    .rn-s.key { background: color-mix(in srgb, var(--c) 12%, var(--dk-card)); }
+    .rn-s > span { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--c) 20%, #17181b); }
+    .rn-s svg { width: 22px; height: 22px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .rn-s b { display: block; font: 600 16.5px/1.2 var(--sans); color: #fff; }
+    .reveal .rn-s b code { font-size: 15px; color: #ffd427; background: none; padding: 0; }
+    .rn-s small { display: block; margin-top: 3px; font: 400 13.5px/1.35 var(--sans); color: var(--dk-sub); }
+    .reveal .rn-s small code { font-size: 12px; }
+    .rn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rn-arr { align-self: center; font-style: normal; font-size: 18px; line-height: 1; color: #9aa0a6; }
+    .rx { display: flex; gap: 22px; width: 1088px; align-items: flex-start; }
+    .rx-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .rx-reply { box-sizing: border-box; padding: 10px 14px; border: 2px solid #5cdb6d; border-radius: 14px; background: color-mix(in srgb, #5cdb6d 8%, var(--dk-card)); }
+    .rx-who { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--mono); color: #5cdb6d; }
+    .reveal .rx-who img { width: 20px; height: 20px; margin: 0; }
+    .reveal .rx-reply p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--dk-text); }
+    .reveal .rx-reply p code { font-size: 12px; }
+    .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .reveal .rx-chips code { font: 500 13px/1.2 var(--mono); color: #fff; background: #17181b; border: 1.5px solid #a07cf5; border-radius: 999px; padding: 4px 11px; }
     html.print-pdf .cp-btn, #ov .cp-btn { display: none !important; }
     @media print { .cp-btn { display: none !important; } }
 
@@ -1638,50 +1780,42 @@
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Agents CLI · Agent Development Lifecycle (ADLC)</div>
-            <h2 style="margin-bottom:20px">It looks after the whole lifecycle of an ADK <span class="hk-grad">agent</span></h2>
-            <div class="shot light" style="width:1088px; height:394px; margin-bottom:18px"><img src="../images/agents-cli-slides/blog/03-adlc-lifecycle.webp" alt="agents-cli lifecycle: Create, Evaluate, Deploy, On Google Cloud"></div>
-            <p class="fragment" style="font-size:19px; color:var(--dk-sub)">Every step has a command and a skill: <b style="color:#fff">build → run → evaluate → deploy → observe</b></p>
+            <h2 style="margin-bottom:22px">It looks after the whole lifecycle of an ADK <span class="hk-grad">agent</span></h2>
+            <div class="al">
+              <div class="al-logo"><img src="../images/agents-cli-slides/logos/agents-cli.png" alt=""><code>agents-cli</code></div>
+              <div class="al-panel"><div class="al-step fragment" data-fragment-index="1"><img src="../images/agents-cli-slides/result/code.webp" alt=""><span class="al-pill"><b><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b>Create</span></div><i class="al-dots fragment" data-fragment-index="2"></i><div class="al-step fragment" data-fragment-index="2"><img src="../images/agents-cli-slides/result/clip.webp" alt=""><span class="al-pill"><b><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></b>Evaluate</span></div><i class="al-dots fragment" data-fragment-index="3"></i><div class="al-step fragment" data-fragment-index="3"><img src="../images/agents-cli-slides/result/rocket.webp" alt=""><span class="al-pill"><b><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg></b>Deploy</span></div><i class="al-dots fragment" data-fragment-index="4"></i><div class="al-step fragment" data-fragment-index="4"><img src="../images/agents-cli-slides/result/gcloud.webp" alt=""><span class="al-pill"><b><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg></b>On Google Cloud</span></div></div>
+            </div>
+            <p class="al-note fragment" data-fragment-index="5">Every step has a command and a skill: <b>build → run → evaluate → deploy → observe</b></p>
           </div>
         </div>
-        <aside class="notes">พูดง่าย ๆ Agents CLI คือเครื่องมือที่ดูแล Agent Development Lifecycle (ADLC) ของ agent ที่สร้างด้วย ADK • ภาพบนคือเส้นทาง Create → Evaluate → Deploy → ขึ้น Google Cloud • (คลิก) ถ้าแตกละเอียดคือ Build → Run → Evaluate → Deploy → Observe ทุกขั้นมีคำสั่งและ skill รองรับ</aside>
+        <aside class="notes">พูดง่าย ๆ Agents CLI คือเครื่องมือที่ดูแล Agent Development Lifecycle (ADLC) ของ agent ที่สร้างด้วย ADK • (คลิก 1) Create สร้าง agent (คลิก 2) Evaluate วัดผล (คลิก 3) Deploy ส่งขึ้นจริง (คลิก 4) รันบน Google Cloud • (คลิก 5) ถ้าแตกละเอียดคือ Build → Run → Evaluate → Deploy → Observe ทุกขั้นมีคำสั่งและ skill รองรับ</aside>
       </section>
 
       <!-- Skills inside your coding agent (blog image) -->
       <section data-title="Skills inside your coding agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Built for agentic coding</div>
-            <h2 style="margin-bottom:20px">The skills live inside your AI coding <span class="hk-grad">agent</span></h2>
-            <div class="shot-row">
-              <div class="shot light" style="width:662px; height:396px"><img src="../images/agents-cli-slides/blog/04-skills-in-coding-agents.webp" alt="A robot with seven google-agents-cli skills: workflow, adk-code, scaffold, eval, deploy, publish, observability"></div>
-              <div class="shot-col">
-                <div class="pc fragment" style="padding:14px 18px; font-size:17px">Install once into <b>Antigravity, Claude Code, Cursor or Codex</b></div>
-                <div class="pc blue fragment" style="padding:14px 18px; font-size:17px">The coding agent now knows <b>how Google Cloud wants agents built</b>, not only what the LLM remembers</div>
-                <div class="pc green fragment" style="padding:14px 18px; font-size:17px">Ask in plain language: it can <b>build, test, evaluate and deploy</b> for you</div>
+          <div class="in" style="padding:30px 40px">
+            <div class="eyebrow" style="margin-left:16px">Built for agentic coding</div>
+            <h2 style="margin:0 0 16px 16px">The skills live inside your AI coding <span class="hk-grad">agent</span></h2>
+            <div class="sl">
+              <div class="sl-panel">
+                <div class="sl-col"><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>workflow</b><p>Development lifecycle, code preservation rules, model selection</p></div></div><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>adk-code</b><p>Python API reference: agents, tools, orchestration, callbacks, state</p></div></div><div class="sl-c" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>scaffold</b><p>Project scaffolding via Agents CLI</p></div></div></div>
+                <div class="sl-mid">
+                  <img src="../images/agents-cli-slides/chars/agent-hero.webp" alt="A happy robot coding agent">
+                  <div class="sl-term"><div class="sl-bar"><b></b><b></b><b></b></div><p class="cmdl"><u>$</u> ls ~/.agents/skills</p><p><span>google-agents-cli-workflow</span><i>✓</i></p><p><span>google-agents-cli-adk-code</span><i>✓</i></p><p><span>google-agents-cli-scaffold</span><i>✓</i></p><p><span>google-agents-cli-eval</span><i>✓</i></p><p><span>google-agents-cli-deploy</span><i>✓</i></p><p><span>google-agents-cli-publish</span><i>✓</i></p><p><span>google-agents-cli-observability</span><i>✓</i></p></div>
+                  <div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>observability</b><p>Cloud Trace, Cloud Logging, third-party</p></div></div>
+                </div>
+                <div class="sl-col"><div class="sl-c" style="--c:#5cdb6d"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M8.5 10l1.3 1.3L12 9M8.5 15l1.3 1.3L12 14M14 10h2M14 15h2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>eval</b><p>Datasets, metrics, grading, compare, optimize, LLM-as-a-judge</p></div></div><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>deploy</b><p>Agent Runtime, Cloud Run, CI/CD, secrets</p></div></div><div class="sl-c" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8l1.2 2.6L16 11l-2 2 .5 2.8L12 14.5 9.5 15.8 10 13l-2-2 2.8-.4z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>publish</b><p>Gemini Enterprise registration</p></div></div></div>
+              </div>
+              <div class="sl-side">
+                <div class="sl-why fragment" style="--c:#8ab4f8"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9.5 9l-2 1.5 2 1.5M14.5 9l2 1.5-2 1.5"/></svg></span><p>Install once into <b>Antigravity, Claude Code, Cursor or Codex</b></p></div>
+                <div class="sl-why fragment" style="--c:#57caff"><span><img src="../images/shared/logos/googlecloud.svg" alt=""></span><p>The coding agent now knows <b>how Google Cloud wants agents built</b>, not only what the LLM remembers</p></div>
+                <div class="sl-why fragment" style="--c:#5cdb6d"><span><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><p>Ask in plain language: it can <b>build, test, evaluate and deploy</b> for you</p></div>
               </div>
             </div>
           </div>
         </div>
         <aside class="notes">จุดที่น่าสนใจ: Agents CLI ออกแบบมาเพื่อยุค agentic coding โดยเฉพาะ • (คลิก 1) มาพร้อม Agent Skills ที่ติดตั้งเข้า AI coding agent ที่เราใช้อยู่ได้เลย ทั้ง Antigravity, Claude Code, Cursor หรือ Codex • (คลิก 2) พอมี skills แล้ว AI จะเข้าใจขั้นตอนสร้าง AI agent บน Google Cloud มากขึ้น ไม่ได้พึ่งแค่ความรู้ที่ LLM จำมา • (คลิก 3) สั่งงานด้วยภาษาธรรมชาติ ให้ช่วยสร้าง ทดสอบ ประเมินผล ไปจนถึง deploy ได้เลย</aside>
-      </section>
-
-      <!-- Agent ecosystem (blog image) -->
-      <section data-title="Agent ecosystem · ADLC">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Agent ecosystem · Agent Development Lifecycle</div>
-            <h2 style="margin-bottom:20px">One backbone for the whole agent <span class="hk-grad">ecosystem</span></h2>
-            <div class="shot-row">
-              <div class="shot-col" style="gap:20px">
-                <p class="bquote">"Today, we are thrilled to introduce Agents CLI in Agent Platform, the unified programmatic backbone for the Agent Development Lifecycle (ADLC) on Google Cloud"<small>Google Developers Blog</small></p>
-                <div class="pc fragment" style="padding:14px 18px; font-size:17px">Around the <b>agent code (ADK)</b>: data, evaluation, security, integration (A2A, MCP), CI/CD, deployment, observability, publish</div>
-                <div class="pc yellow fragment" style="padding:14px 18px; font-size:17px">Two lines to start: <code>uvx google-agents-cli setup</code>, then ask your coding agent</div>
-              </div>
-              <div class="shot light" style="width:556px; height:408px"><img src="../images/agents-cli-slides/blog/05-agent-ecosystem-adlc.webp" alt="agents-cli in Agent Platform, surrounded by security, integration, observability, data, CI/CD, deployment, evaluation and publish"></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">คำประกาศของ Google: Agents CLI คือ unified programmatic backbone ของ ADLC บน Google Cloud • (คลิก 1) ดูภาพขวา: ตรงกลางคือโค้ด agent ที่เขียนด้วย ADK รอบ ๆ คือทุกอย่างที่ต้องมีจริงใน production ทั้ง data (vector DB, pipeline), evaluation, security (Model Armor), integration (A2A, MCP, A2UI), CI/CD, deployment (Agent Runtime, Cloud Run, GKE), observability และ publish ไป Gemini Enterprise, Slack, WhatsApp • (คลิก 2) เริ่มได้ใน 2 บรรทัด: ติดตั้งด้วย uvx google-agents-cli setup แล้วบอก coding agent ว่าอยากได้ agent แบบไหน</aside>
       </section>
 
       <!-- The website: one prompt to start -->
@@ -1780,11 +1914,16 @@
       <!-- Agent Platform in the console (user's screenshot) -->
       <section data-title="Agent Platform in the console">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:28px 56px">
-            <div class="shot" style="width:1088px; height:546px; background:#1e1e1e; border-color:#1e1e1e"><img src="../images/agents-cli-slides/agent-platform-console.webp" alt="Gemini Enterprise Agent Platform: the Welcome to Agent Platform console page, and Build (Agent Garden, ADK, MCP Servers) and Scale (Deployments, Memory Bank, Sessions)"></div>
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Google Cloud console · Agent Platform</div>
+            <h2 style="margin-bottom:16px"><img class="gpf-gem" src="../images/shared/logos/gemini.svg" alt="">Gemini Enterprise <span class="hk-grad">Agent Platform</span></h2>
+            <div class="gpf">
+              <div class="shot" style="width:600px; height:378px; border-radius:14px"><img src="../images/agents-cli-slides/gemini-platform-console.webp" alt="Google Cloud console: Welcome to Gemini Platform, with Authenticate, Guides, Build and Production cards"></div>
+              <div class="gpf-side"><div class="gpf-g fragment" data-fragment-index="1" style="--c:#57caff"><p class="gpf-h">Build</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 21v-6M12 15c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M8 21h8"/></svg></span><div><b>Agent Garden</b><small>Pre-built agent library</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="8" rx="4"/><path d="M9.5 8h.01M14.5 8h.01M9 15l-2 2.5L9 20M15 15l2 2.5-2 2.5"/></svg></span><div><b>ADK</b><small>Agent developer toolkit</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 18h8M7.5 16.5l9-9M18 8v8"/></svg></span><div><b>MCP Servers</b><small>External agent capabilities</small></div></div></div></div><div class="gpf-g fragment" data-fragment-index="2" style="--c:#5cdb6d"><p class="gpf-h">Scale</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><b>Deployments</b><small>Agent execution engine</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><div><b>Memory Bank</b><small>Long-term agent context</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg></span><div><b>Sessions</b><small>Active interaction state</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M7 8h2M7 12h2M15 8h2M15 12h2"/></svg></span><div><b>Evaluation</b><small>Logic and accuracy testing</small></div></div></div></div><div class="gpf-g fragment" data-fragment-index="3" style="--c:#ffd427"><p class="gpf-h">Govern</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="7" rx="3.5"/><path d="M5 14h14M5 18h14"/></svg></span><div><b>Agent Registry</b><small>Central agent catalog</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div><b>Policies</b><small>Guardrails and rules</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="7" y="5" width="10" height="14" rx="1"/><path d="M3 9v6M21 9v6M10 12h4M12 10v4"/></svg></span><div><b>Gateways</b><small>Access and traffic control</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></span><div><b>Security</b><small>Data and identity protection</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><div><b>Topology</b><small>Workflow and logic mapping</small></div></div></div></div></div>
+            </div>
           </div>
         </div>
-        <aside class="notes">นี่คือหน้า Agent Platform ใน Google Cloud console (Vertex AI เปลี่ยนชื่อเป็น Agent Platform แล้ว) • หน้า Welcome มีขั้นตอน authenticate, การ์ด Guides, Build (เริ่ม environment ด้วย CLI) และ Production ที่ลิงก์ไปหา Agents CLI โดยตรง • ฝั่งขวาคือบริการหลักที่เราจะเจอวันนี้: Build มี Agent Garden (คลัง agent สำเร็จรูป), ADK (toolkit สร้าง agent), MCP Servers (เพิ่มความสามารถจากภายนอก) • Scale มี Deployments (ที่รัน agent หรือ Agent Runtime), Memory Bank (ความจำระยะยาว), Sessions (สถานะการคุยปัจจุบัน) • สไลด์ถัดไปดูภาพรวมทั้ง 4 เสา</aside>
+        <aside class="notes">นี่คือหน้า Agent Platform ใน Google Cloud console (Vertex AI เปลี่ยนชื่อเป็น Agent Platform และหน้าแรกตอนนี้ขึ้นว่า Welcome to Gemini Platform) • หน้า Welcome มีขั้นตอน authenticate, การ์ด Guides, Build (เริ่ม environment ด้วย CLI) และ Production ที่ลิงก์ไปหา Agents CLI โดยตรง • ฝั่งขวาคือบริการหลัก: (คลิก 1) Build: Agent Garden คลัง agent สำเร็จรูป, ADK toolkit สร้าง agent, MCP Servers เพิ่มความสามารถจากภายนอก (คลิก 2) Scale: Deployments ที่รัน agent, Memory Bank ความจำระยะยาว, Sessions สถานะการคุย, Evaluation ทดสอบความถูกต้อง (คลิก 3) Govern: Agent Registry แคตตาล็อก agent, Policies guardrail และกฎ, Gateways คุมการเข้าถึง, Security ปกป้องข้อมูลและตัวตน, Topology แผนผัง workflow • สไลด์ถัดไปดูภาพรวมทั้ง 4 เสา</aside>
       </section>
 
       <!-- Gemini Enterprise Agent Platform -->
@@ -1871,13 +2010,13 @@
             <div class="eyebrow">How Agents CLI works</div>
             <h2 style="margin-bottom:22px"><span style="color:var(--h-blue)">Two ways</span> to use it</h2>
             <div class="tw-flow">
-              <div class="tw-row">
+              <div class="tw-row fragment" data-fragment-index="1">
                 <span class="tw-way w1">Way 1</span>
                 <div class="tw-n" style="width:150px"><svg class="tw-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>You</div><i class="tw-arr">→</i>
                 <div class="tw-n tw-term" style="flex:1"><span class="tw-pr">&gt;</span>type <b>agents-cli</b> create · eval · deploy yourself</div><i class="tw-arr">→</i>
                 <div class="tw-n tw-out"><svg class="tw-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1.2"/><path d="M9 14.5c1.7 1.3 4.3 1.3 6 0M9.5 12h.01M14.5 12h.01"/><path d="M4.5 12.5H3M21 12.5h-1.5"/></svg>ADK agent</div>
               </div>
-              <div class="tw-row">
+              <div class="tw-row fragment" data-fragment-index="2">
                 <span class="tw-way w2">Way 2</span>
                 <div class="tw-n" style="width:206px">“Build me an agent…”</div><i class="tw-arr">→</i>
                 <div class="tw-n tw-ca"><svg class="tw-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg><div><b>Coding agent</b><small>+ 7 Agents CLI skills</small></div></div><i class="tw-arr">→</i>
@@ -1886,14 +2025,14 @@
               </div>
             </div>
             <div class="tw-cards">
-              <div class="tw-card y fragment">
+              <div class="tw-card y fragment" data-fragment-index="1">
                 <span class="tw-tag">1. You run the commands</span>
                 <div class="cmd">uvx google-agents-cli setup</div>
                 <div class="cmd">agents-cli --help</div>
                 <p>Full control of every step<br>from your terminal</p>
-                <img class="tw-boy" src="../images/agents-cli-slides/two-ways-boy.webp" alt="A developer typing commands on a laptop">
+                <img class="tw-boy" src="../images/agents-cli-slides/chars/gde-building.webp" alt="The presenter typing commands on a laptop">
               </div>
-              <div class="tw-card b fragment">
+              <div class="tw-card b fragment" data-fragment-index="2">
                 <span class="tw-tag">2. Your AI coding agent runs them</span>
                 <ul class="tw-checks">
                   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Install the <b>Agent Skills</b> into Claude Code, Antigravity, Cursor or Codex</span></li>
@@ -1905,7 +2044,7 @@
             </div>
           </div>
         </div>
-        <aside class="notes">ใช้งานได้ 2 แบบ ดูแถวบนก่อน: Way 1 เราพิมพ์ agents-cli create, eval, deploy เองใน terminal ได้ ADK agent ออกมา Way 2 แค่บอก coding agent ว่า "Build me an agent…" coding agent ที่มี 7 skills ของ Agents CLI จะรัน agents-cli ให้เอง • (คลิก 1) แบบที่ 1 รันคำสั่งเอง: ติดตั้งด้วย uvx google-agents-cli setup แล้วดูคำสั่งทั้งหมดด้วย agents-cli --help (กดปุ่ม copy ในกล่องได้เลย) คุมเองได้ทุกขั้น • (คลิก 2) แบบที่ 2 ให้ AI coding agent รันให้: ติดตั้ง Agent Skills เข้า Claude Code, Antigravity, Cursor หรือ Codex แล้วอธิบาย agent ที่อยากได้ด้วยภาษาธรรมชาติ AI จะเลือก skill และคำสั่งที่ถูกต้องเองในแต่ละขั้น ไม่ต้องอาศัยแค่ความรู้ของ LLM</aside>
+        <aside class="notes">ใช้งานได้ 2 แบบ • (คลิก 1) Way 1 (สีเหลือง) เราพิมพ์ agents-cli create, eval, deploy เองใน terminal ได้ ADK agent ออกมา แบบที่ 1 รันคำสั่งเอง: ติดตั้งด้วย uvx google-agents-cli setup แล้วดูคำสั่งทั้งหมดด้วย agents-cli --help (กดปุ่ม copy ในกล่องได้เลย) คุมเองได้ทุกขั้น • (คลิก 2) Way 2 (สีฟ้า) แค่บอก coding agent ว่า "Build me an agent…" coding agent ที่มี 7 skills ของ Agents CLI จะรัน agents-cli ให้เอง แบบที่ 2 ให้ AI coding agent รันให้: ติดตั้ง Agent Skills เข้า Claude Code, Antigravity, Cursor หรือ Codex แล้วอธิบาย agent ที่อยากได้ด้วยภาษาธรรมชาติ AI จะเลือก skill และคำสั่งที่ถูกต้องเองในแต่ละขั้น ไม่ต้องอาศัยแค่ความรู้ของ LLM</aside>
       </section>
 
       <!-- Way 1: setup (screenshot + infographic) -->
@@ -1978,8 +2117,8 @@
       <section data-title="Anatomy of a skill">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:30px 56px">
-            <div class="eyebrow">Inside one skill · ~/.agents/skills/google-agents-cli-eval</div>
-            <h2 style="margin-bottom:16px">Anatomy of a <span class="hk-grad">skill</span></h2>
+            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-eval" target="_blank" rel="noopener">Inside one skill · google-agents-cli-eval on GitHub ↗</a>
+            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">eval</span></h2>
             <div class="shot-row" style="gap:26px">
               <div style="width:430px; flex:none; display:grid; gap:16px">
                 <div class="pc ftree" style="width:430px; box-sizing:border-box; font-size:15px; line-height:1.75; padding:16px 20px">
@@ -1988,7 +2127,8 @@
 <div><i>├── </i><span class="d">references/</span><em>read only when needed</em></div>
 <div><i>│   ├── </i><span class="f-gen">metrics-guide.md</span></div>
 <div><i>│   ├── </i><span class="f-gen">dataset_schema.md</span></div>
-<div><i>│   └── </i><span class="f-gen">user-simulation.md …</span></div>
+<div><i>│   ├── </i><span class="f-gen">hillclimb.md</span></div>
+<div><i>│   └── </i><span class="f-gen">user-simulation.md … (7 files)</span></div>
 <div style="opacity:.6"><i>├── </i><span class="d">scripts/</span><em>optional · code it can run</em></div>
 <div style="opacity:.6"><i>└── </i><span class="d">assets/</span><em>optional · templates, files</em></div>
                 </div>
@@ -1998,34 +2138,77 @@
                   <p><b style="color:#fff">references/</b> keep it short: details load on demand</p>
                 </div>
               </div>
-              <pre style="flex:1; min-width:0; font-size:14px"><code class="language-plaintext nohighlight" data-trim>
+              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:14px"><code class="language-plaintext nohighlight" data-trim>
 ---
 name: google-agents-cli-eval
 description: >
-  This skill should be used when the user wants to
-  "run an evaluation", "evaluate my ADK agent",
-  "write an eval dataset", "analyze eval failures",
-  "compare eval results", "optimize agent" …
-  Covers eval metrics, dataset schema,
-  LLM-as-judge scoring, common failure causes.
-  Do NOT use for deployment
-  (use google-agents-cli-deploy).
+  Evaluates agents with agents-cli: eval cases,
+  LLM-judge metrics, scores and the fix loop.
+  Use when the user wants to evaluate or test
+  the agent's answers, write eval cases, measure
+  hallucination or tool use, compare runs after
+  a change, group failures, or auto-tune its
+  instructions.
 metadata:
   author: Google
-  version: 1.2.1
+  version: 1.17.0
   requires:
     bins: [agents-cli]
 ---
 
-# Agent Evaluation Guide
+# Agent evaluation
 
-> Scaffolded project? You already have
-> `agents-cli eval run` and tests/eval/datasets/
+An eval runs the agent over a dataset of cases,
+grades each trace with metrics, and writes scores.
+</code></pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">skill หนึ่งตัวคือโฟลเดอร์ธรรมดา ตัวอย่างนี้คือ skill จริงที่ติดตั้งในเครื่องเรา google-agents-cli-eval (กดป้ายด้านบนเพื่อเปิดบน GitHub) • ไฟล์ที่ต้องมีคือ SKILL.md ส่วนบนเป็น frontmatter มี name และ description ด้านล่างเป็นเนื้อหาว่าทำงานยังไง • references/ เก็บรายละเอียดเช่น metrics-guide, dataset_schema ที่ AI จะเปิดอ่านเฉพาะตอนต้องใช้ ส่วน scripts/ และ assets/ เป็นแบบ optional skill นี้ไม่มี • (คลิก) จุดสำคัญ: description เป็นตัวตัดสินว่า AI จะโหลด skill นี้เมื่อไหร่ เช่นเมื่อเราพูดว่า "evaluate my ADK agent" และบอกด้วยว่าเมื่อไหร่ไม่ควรใช้ ส่วน body บอกวิธีทำ และ references ทำให้ SKILL.md สั้น โหลดรายละเอียดเมื่อจำเป็น ประหยัด context</aside>
+      </section>
+      <!-- Anatomy: workflow skill -->
+      <section data-title="Anatomy of a skill: workflow">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow" target="_blank" rel="noopener">Inside one skill · google-agents-cli-workflow on GitHub ↗</a>
+            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">workflow</span></h2>
+            <div class="shot-row" style="gap:24px; align-items:flex-start">
+              <div style="width:470px; flex:none; display:grid; gap:12px">
+                <div class="pc ftree" style="width:470px; box-sizing:border-box; font-size:14.5px; line-height:1.65; padding:12px 18px">
+<div class="d">google-agents-cli-workflow/</div>
+<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>the stage plan · 111 lines</em></div>
+<div><i>└── </i><span class="d">references/</span></div>
+<div><i>    ├── </i><span class="f-gen">design.md</span><em>interview rounds, spec</em></div>
+<div><i>    └── </i><span class="f-gen">extension.md</span><em>other frameworks</em></div>
+                </div>
+                <div class="wf2 fragment"><p class="wf2-h">The conductor: one stage, one skill</p><div class="wf2-r me"><b>1</b><span>Detect language &amp; framework</span><code>this one</code></div><div class="wf2-r me"><b>2</b><span>Design &amp; spec</span><code>this one + design.md</code></div><div class="wf2-r"><b>3</b><span>Scaffold</span><code>scaffold</code></div><div class="wf2-r"><b>4</b><span>Build</span><code>adk-code</code></div><div class="wf2-r"><b>5</b><span>Evaluate</span><code>eval</code></div><div class="wf2-r"><b>6</b><span>Deploy, infra, CI/CD</span><code>deploy</code></div><div class="wf2-r"><b>7</b><span>Publish</span><code>publish</code></div><div class="wf2-r"><b>8</b><span>Observe</span><code>observability</code></div></div>
+              </div>
+              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:13.5px"><code class="language-plaintext nohighlight" data-trim>
+---
+name: google-agents-cli-workflow
+description: >
+  Plans and builds new agents with agents-cli,
+  in ADK or a framework with an agents-cli
+  extension. Use when the user wants to build
+  a new agent, even with no framework named;
+  add memory, document search, OAuth, human
+  approval, moderation or a schedule; resume
+  from .agents-cli-spec.md; run it locally ...
+metadata:
+  author: Google
+  version: 1.17.0
+---
+
+# Build an agent with agents-cli
+
+Work through the stages in order. At the start
+of each stage, call the Skill tool with the
+skill in its row.
               </code></pre>
             </div>
           </div>
         </div>
-        <aside class="notes">skill หนึ่งตัวคือโฟลเดอร์ธรรมดา ตัวอย่างนี้คือ skill จริงที่ติดตั้งในเครื่องเรา google-agents-cli-eval • ไฟล์ที่ต้องมีคือ SKILL.md ส่วนบนเป็น frontmatter มี name และ description ด้านล่างเป็นเนื้อหาว่าทำงานยังไง • references/ เก็บรายละเอียดเช่น metrics-guide, dataset_schema ที่ AI จะเปิดอ่านเฉพาะตอนต้องใช้ ส่วน scripts/ และ assets/ เป็นแบบ optional skill นี้ไม่มี • (คลิก) จุดสำคัญ: description เป็นตัวตัดสินว่า AI จะโหลด skill นี้เมื่อไหร่ เช่นเมื่อเราพูดว่า "evaluate my ADK agent" และบอกด้วยว่าเมื่อไหร่ไม่ควรใช้ ส่วน body บอกวิธีทำ และ references ทำให้ SKILL.md สั้น โหลดรายละเอียดเมื่อจำเป็น ประหยัด context</aside>
+        <aside class="notes">อีกตัวอย่างคือ skill หลัก google-agents-cli-workflow (กดป้ายด้านบนเพื่อเปิดบน GitHub) • โครงสร้างเล็กมาก: SKILL.md ประมาณ 111 บรรทัด และ references/ มี design.md (คู่มือสัมภาษณ์ผู้ใช้เป็นรอบ ๆ แล้วเขียน spec) กับ extension.md (ถ้าใช้ framework อื่นที่ไม่ใช่ ADK) • description บอกว่าใช้เมื่อผู้ใช้อยากสร้าง agent ใหม่ หรือเพิ่ม memory, document search, OAuth ฯลฯ • (คลิก) หัวใจคือตารางขั้นตอน: workflow เป็นวาทยกร แต่ละขั้นจะเรียก skill ที่ถูกต้อง: ตรวจภาษา/framework และออกแบบ spec ทำเอง, scaffold ใช้ skill scaffold, build ใช้ adk-code, evaluate ใช้ eval, deploy ใช้ deploy, publish และ observability ตามลำดับ และจะไม่ scaffold จนกว่าผู้ใช้อนุมัติ spec</aside>
       </section>
 
       <!-- Lifecycle -->
@@ -2093,7 +2276,7 @@ agents-cli create my-first-agent -y \
 cd my-first-agent &amp;&amp; agents-cli install \
   &amp;&amp; agents-cli playground
               </code></pre>
-              <div class="shot-col"><div class="shot" style="width:390px; height:310px"><img src="../images/agents-cli-slides/blog/13-playground-web.webp" alt="Where the 5 commands end: the ADK web playground chatting with the agent"></div><p class="shot-cap">Where step 4 lands: the ADK web playground</p><p class="shot-cap" style="color:var(--h-blue)">In today's lab we deploy to Cloud Run instead</p></div>
+              <div class="shot-col"><div class="shot" style="width:390px; height:310px"><img src="../images/agents-cli-slides/blog/13-playground-web.webp" alt="Where the 5 commands end: the ADK web playground chatting with the agent"></div></div>
             </div>
           </div>
         </div>
@@ -2254,56 +2437,28 @@ root_agent = Agent(
         <aside class="notes">AI agent คืออะไร: มันไม่ได้แค่สร้างข้อความ แต่รับรู้ คิด และใช้ tool ลงมือทำ • การ์ดบน: สมอง คือ agent ใช้ LLM อย่าง Gemini คิดและตัดสินใจ ในโค้ดคือ Agent(...) ที่มี model กับ instruction • (คลิก 1) การ์ดล่าง: มือ คือ tools ทั้งฟังก์ชัน API และ MCP server agent ตัดสินใจเองว่าจะเรียก tool ไหน ในโค้ดคือ tools=[get_weather] และ docstring สำคัญมาก เพราะโมเดลอ่านเพื่อตัดสินใจว่าจะเรียก tool ไหน • model ให้ใช้ค่าที่ scaffold ตั้งไว้ ไม่ต้องเปลี่ยนเอง • ทดสอบเร็วด้วย agents-cli run "prompt" (ใส่ -v ดู event แบบ JSON เช่น tool call) หรือเปิด playground คุยผ่านเว็บ • (คลิก 2) prompt สำหรับสั่ง coding agent ให้เพิ่ม tool แล้ว smoke test</aside>
       </section>
 
-      <!-- ADK callbacks: control agent behaviour -->
-      <section data-title="ADK callbacks">
+      <!-- Gemini API key from AI Studio -->
+      <section data-title="Get a Gemini API key">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Step 3 · Build · ADK concept</div>
-            <h2 style="margin-bottom:20px">Control agent behavior with <span class="hk-grad">callbacks</span></h2>
-            <div class="shot-row" style="gap:28px">
-              <svg class="ds cb-fig" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="ADK callbacks: before_agent_callback and after_agent_callback around the agent; before_model and after_model callbacks around the model call; before_tool and after_tool callbacks around each tool call">
-<defs><marker id="cb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa0a6"/></marker></defs>
-<rect x="0" y="8" width="178" height="52" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="89.0" y="39" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_agent_callback</text>
-<rect x="222" y="4" width="196" height="60" rx="12" fill="#2a2b2f" stroke="#57caff" stroke-width="2.4"/><g transform="translate(276.0 34.0)"><rect x="-13" y="-12" width="26" height="15" rx="7.5" fill="none" stroke="#57caff" stroke-width="2.4"/><circle cx="-5" cy="-4.5" r="2" fill="#57caff"/><circle cx="5" cy="-4.5" r="2" fill="#57caff"/><rect x="-9" y="6" width="18" height="7" rx="2.5" fill="none" stroke="#57caff" stroke-width="2.4"/></g><text x="332.0" y="40.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Agent</text>
-<rect x="462" y="8" width="178" height="52" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="551.0" y="39" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_agent_callback</text>
-<path d="M180 34H216" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M420 34H456" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M290 66V118H170V172" fill="none" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M350 66V118H470V172" fill="none" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<rect x="50" y="176" width="240" height="58" rx="12" fill="#2a2b2f" stroke="#5cdb6d" stroke-width="2.4"/><text x="170.0" y="211.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Model</text>
-<rect x="350" y="176" width="240" height="58" rx="12" fill="#2a2b2f" stroke="#ff7daf" stroke-width="2.4"/><text x="470.0" y="211.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Tools</text>
-<rect x="50" y="300" width="114" height="86" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="107.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_</text><text class="m" x="107.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">model_</text><text class="m" x="107.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
-<rect x="176" y="300" width="114" height="86" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="233.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_</text><text class="m" x="233.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">model_</text><text class="m" x="233.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
-<rect x="350" y="300" width="114" height="86" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="407.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_</text><text class="m" x="407.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">tool_</text><text class="m" x="407.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
-<rect x="476" y="300" width="114" height="86" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="533.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_</text><text class="m" x="533.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">tool_</text><text class="m" x="533.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
-<path d="M107 298V240" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M233 236V294" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M407 298V240" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-<path d="M533 236V294" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
-</svg>
-              <div class="shot-col" style="gap:12px">
-                <p class="cb-rule"><code>return None</code> → carry on as normal</p>
-                <p class="cb-rule"><code>return</code> a value → skip that step and use yours</p>
-                <p class="muted" style="font-size:14px">Solid outline = before the step · dashed = after it</p>
-                <ul class="bl" style="font-size:15.5px; margin-top:2px">
-                  <li><b>before_model</b>: guardrails, caching</li>
-                  <li><b>after_model</b>: redact or reshape the answer</li>
-                  <li><b>before_tool</b>: check args and permissions</li>
-                  <li><b>agent</b> callbacks: logging, setup, state</li>
-                </ul>
-                <pre style="font-size:13px"><code class="language-python" data-trim>
-def guard(callback_context, llm_request):
-    if "password" in str(llm_request.contents):
-        return LlmResponse(...)  # skip model
-    return None              # carry on
-
-agent = Agent(..., before_model_callback=guard)
-                </code></pre>
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Before the playground · Google AI Studio</div>
+            <h2 style="margin-bottom:16px">Get a Gemini API key from <span class="hk-grad">AI Studio</span></h2>
+            <div class="ak2">
+              <div class="shot" style="width:600px; height:382px; border:0; border-radius:12px"><img src="../images/agents-cli-slides/aistudio-api-key.webp" alt="Google AI Studio API keys page: Create a new key dialog, name Gemini API Key, imported project data-beat-labs"></div>
+              <div class="ak2-side">
+                <a class="ak2-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><img src="../images/shared/logos/aistudio.svg" alt="Google AI Studio"><span><b>Google AI Studio</b><small>aistudio.google.com/apikey ↗</small></span></a>
+                <ol class="sp-steps ak2-steps">
+                  <li class="fragment"><strong class="as-t">Create API key</strong><span>Name it, pick your Google Cloud project, then copy the key</span></li>
+                  <li class="fragment"><strong class="as-t">Put it in <code>.env</code></strong><span>In the project root, then turn off Gemini platform mode</span></li>
+                </ol>
+                <pre data-label=".env" class="fragment" style="font-size:14px; margin:0"><code class="language-bash">GEMINI_API_KEY=YOUR_API_KEY
+GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
+                <p class="ak2-note fragment">Or run <code>agents-cli login -i</code>: it opens AI Studio for you. Never commit the key.</p>
               </div>
             </div>
           </div>
         </div>
-        <aside class="notes">Callbacks คือจุดที่เราเข้าไปควบคุมพฤติกรรมของ agent ได้โดยไม่ต้องแก้ prompt มี 3 คู่: (1) before/after_agent_callback ครอบทั้งการทำงานของ agent ใช้ทำ logging, setup หรือเตรียม state (2) before/after_model_callback ครอบทุกครั้งที่เรียก LLM เช่น before_model ใช้ทำ guardrail กันคำขอไม่ปลอดภัย หรือ cache คำตอบ after_model ใช้แก้หรือปิดข้อมูลในคำตอบ (3) before/after_tool_callback ครอบทุกครั้งที่เรียก tool เช่น before_tool ตรวจ argument และสิทธิ์ก่อนรันจริง after_tool แก้ผลลัพธ์ • กฎสำคัญ: callback คืน None แปลว่าให้ทำงานต่อตามปกติ ถ้าคืนค่า (เช่น LlmResponse หรือ dict) ADK จะข้ามขั้นนั้นแล้วใช้ค่าที่เราคืนแทน • ตัวอย่าง: guard เช็กว่ามีคำว่า password ในคำขอไหม ถ้ามีก็ตอบกลับเองโดยไม่ส่งให้โมเดล • นี่คือ concept ที่ต้องรู้ ถึงจะสั่ง coding agent ให้เขียน agent ที่ควบคุมได้จริง</aside>
+        <aside class="notes">ก่อนลอง playground ต้องมี key ให้ agent เรียก Gemini ได้ วิธีง่ายสุดคือ Gemini API key จาก Google AI Studio (กดการ์ดโลโก้เพื่อเปิด aistudio.google.com/apikey) • (คลิก 1) กด Create API key ตั้งชื่อ เลือกโปรเจกต์ Google Cloud แล้วก๊อป key (คลิก 2) เปิดไฟล์ .env ในโฟลเดอร์โปรเจกต์ (คลิก 3) ใส่ GEMINI_API_KEY และตั้ง GOOGLE_GENAI_USE_ENTERPRISE=false เพราะโปรเจกต์ที่ scaffold มาจะตั้งเป็นโหมด Gemini platform (Vertex) ไว้ ถ้าไม่ปิด key จะไม่ถูกใช้ (คลิก 4) หรือรัน agents-cli login -i จะเปิด AI Studio และบอกขั้นตอนให้ • อย่า commit key ขึ้น git</aside>
       </section>
 
       <!-- 3.4 Playground (blog screenshots) -->
@@ -2506,8 +2661,8 @@ agent = Agent(..., before_model_callback=guard)
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 1 · step 6 · deploy</div>
             <h2 style="margin-bottom:20px">Infra first, then <span class="hk-grad">the agent</span></h2>
-            <div class="ifr"><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">1</span><b>Evaluation passed</b><img src="../images/agents-cli-slides/chars/agent-evaluating.webp" alt=""><p>Your agent met its eval thresholds</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#57caff"><span class="ifr-n">2</span><b>Create infrastructure</b><img src="../images/agents-cli-slides/chars/agent-tools.webp" alt=""><div class="cmd">agents-cli infra single-project</div><p>Terraform builds the Google Cloud resources</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#a07cf5"><span class="ifr-n">3</span><b>Deploy agent</b><img src="../images/agents-cli-slides/chars/agent-deploying.webp" alt=""><div class="cmd">agents-cli deploy</div><p>Packages the agent and sets up its services</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">4</span><b>Agent deployed</b><img src="../images/agents-cli-slides/chars/agent-success.webp" alt=""><p>Live on Agent Runtime, ready on Google Cloud</p></div></div>
-            <p class="sub" style="font-size:18px; margin-top:22px"><code>infra single-project</code> runs <code>terraform init</code> and <code>plan</code> for you · Agent Runtime deploys take 5–10 min</p>
+            <div class="ifr"><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">1</span><b>Evaluation passed</b><img src="../images/agents-cli-slides/infra/s1.webp" alt=""><p>Your agent met its eval thresholds</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#57caff"><span class="ifr-n">2</span><b>Create infrastructure</b><img src="../images/agents-cli-slides/infra/s2.webp" alt=""><div class="cmd">agents-cli infra single-project</div><p>Terraform builds the Google Cloud resources</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#a07cf5"><span class="ifr-n">3</span><b>Deploy agent</b><img src="../images/agents-cli-slides/infra/s3.webp" alt=""><div class="cmd">agents-cli deploy</div><p>Packages the agent and sets up its services</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">4</span><b>Agent deployed</b><img src="../images/agents-cli-slides/infra/s4.webp" alt=""><p>Live on Agent Runtime, ready on Google Cloud</p></div></div>
+            <div class="ifr-bar"><img src="../images/agents-cli-slides/infra/gde.webp" alt="The presenter pointing at the note"><p><code>infra single-project</code> runs <code>terraform init</code> and <code>plan</code> for you ·<br>Agent Runtime deploys take <b>5–10 min</b>.</p></div>
           </div>
         </div>
         <aside class="notes">ลำดับการ deploy 4 ขั้น: (1) eval ผ่านเกณฑ์แล้ว (2) สร้าง infrastructure บน Google Cloud อัตโนมัติด้วย agents-cli infra single-project ซึ่งรัน terraform init และ plan ให้ (3) deploy agent ด้วย agents-cli deploy แพ็กโค้ดและตั้งค่าบริการที่จำเป็น (4) agent พร้อมใช้งานบน Agent Runtime ของ Google Cloud ใช้เวลาประมาณ 5–10 นาที</aside>
@@ -2516,23 +2671,27 @@ agent = Agent(..., before_model_callback=guard)
       <!-- Deploy: Terraform (blog screenshots) -->
       <section data-title="Infra · Terraform plan">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
+          <div class="in" style="padding:32px 56px">
             <div class="eyebrow">Way 1 · step 6 · agents-cli infra single-project</div>
-            <h2 style="margin-bottom:18px">Agents CLI prepares Terraform <span class="hk-grad">for GCP</span></h2>
+            <h2 style="margin-bottom:14px">Agents CLI prepares Terraform <span class="hk-grad">for GCP</span></h2>
             <div class="shot-row">
               <div class="shot-col">
-                <div class="shot" style="width:533px; height:237px"><img src="../images/agents-cli-slides/blog/20-infra-terraform-1.webp" alt="Terminal: agents-cli infra single-project runs terraform init and installs the Google provider"></div>
+                <div class="shot" style="width:530px; height:233px; border:0; border-radius:10px; background:#000"><img src="../images/agents-cli-slides/blog/20-infra-terraform-1.webp" alt="Terminal: agents-cli infra single-project runs terraform init and installs the Google provider"></div>
                 <p class="shot-cap"><code>terraform init</code> in <code>deployment/terraform/single-project</code></p>
               </div>
               <div class="shot-col fragment">
-                <div class="shot" style="width:533px; height:237px"><img src="../images/agents-cli-slides/blog/21-infra-terraform-2.webp" alt="Terminal: Terraform plan, 36 to add, outputs for agent runtime, service account, logs bucket and telemetry dataset"></div>
+                <div class="shot" style="width:530px; height:233px; border:0; border-radius:10px; background:#000"><img src="../images/agents-cli-slides/blog/21-infra-terraform-2.webp" alt="Terminal: Terraform plan, 36 to add, outputs for agent runtime, service account, logs bucket and telemetry dataset"></div>
                 <p class="shot-cap">Plan: <b>36 to add</b>: service account, logs bucket, BigQuery telemetry…</p>
               </div>
             </div>
-            <div class="cmd fragment" style="width:1088px; margin-top:16px; padding:10px 16px; font-size:15px">agents-cli infra single-project --apply   # when the plan looks right</div>
+            <div class="inf-cmds fragment">
+              <div class="inf-row"><div class="cmd">agents-cli infra single-project --project &lt;PROJECT_ID&gt;</div><span><b class="b">plan</b>Preview only, creates nothing</span></div>
+              <div class="inf-row"><div class="cmd">agents-cli infra single-project --project &lt;PROJECT_ID&gt; --apply</div><span><b class="g">apply</b>Create it for real</span></div>
+              <div class="inf-row"><div class="cmd">agents-cli infra show</div><span><b class="y">show</b>See what was created</span></div>
+            </div>
           </div>
         </div>
-        <aside class="notes">ภาพ terminal ตอนรัน agents-cli infra single-project: (ซ้าย) CLI รัน terraform init ในโฟลเดอร์ deployment/terraform/single-project ดาวน์โหลด provider ของ Google • (คลิก 1 ขวา) ได้ plan: 36 to add เช่น service account ของแอป, bucket เก็บ log, BigQuery connection และ dataset สำหรับ telemetry • (คลิก 2) ดู plan แล้วโอเคค่อยรันซ้ำพร้อม --apply ตามที่ terminal แนะนำ</aside>
+        <aside class="notes">ภาพ terminal ตอนรัน agents-cli infra single-project: (ซ้าย) CLI รัน terraform init ในโฟลเดอร์ deployment/terraform/single-project ดาวน์โหลด provider ของ Google • (คลิก 1 ขวา) ได้ plan: 36 to add เช่น service account ของแอป, bucket เก็บ log, BigQuery connection และ dataset สำหรับ telemetry • (คลิก 2) 3 คำสั่งที่ใช้จริง: infra single-project --project <PROJECT_ID> ดู plan อย่างเดียว ไม่สร้างอะไร / ใส่ --apply เพื่อสร้างจริง เมื่อ plan ดูโอเคแล้ว / infra show ดูว่าสร้างอะไรไปแล้ว เช่น service account, bucket และชื่อ resource ที่ deploy</aside>
       </section>
 
       <!-- Deploy: done (blog screenshots) -->
@@ -2727,57 +2886,57 @@ agent = Agent(..., before_model_callback=guard)
         <aside class="notes">ตั้งค่า skills ใน Antigravity (AGY): (คลิก 1) รัน uvx google-agents-cli setup คำสั่งนี้ติดตั้ง CLI และตรวจเจอ coding agent ที่มีในเครื่อง รวมถึง Antigravity แล้วติดตั้ง 7 skills ให้แบบ global (คลิก 2) เช็กว่า link แล้วด้วย ls ~/.gemini/config/skills ต้องเห็นโฟลเดอร์ google-agents-cli-* แล้วปิดเปิด Antigravity ใหม่ (คลิก 3) เปิด Agent panel ถามว่ามี Agents CLI skills อะไรบ้าง • skills ตัวจริงเก็บที่ ~/.agents/skills แล้ว setup จะ link เข้า ~/.gemini/config/skills สำหรับ IDE และ ~/.gemini/antigravity-cli/skills สำหรับ CLI • ถ้าอยากติดตั้งเฉพาะโปรเจกต์ใช้ --workspace • อัปเดตด้วย uv tool upgrade google-agents-cli แล้วรัน setup อีกรอบ</aside>
       </section>
 
-      <!-- Way 2: open Claude Code + check skills (blog screenshots) -->
-      <section data-title="Open Claude Code, check skills">
+      <!-- Antigravity CLI: /skills -->
+      <section data-title="Check skills in Antigravity CLI">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 2 · steps 1–2 · after <code>uvx google-agents-cli setup</code></div>
-            <h2 style="margin-bottom:18px">Open Claude Code, check the skills are <span class="hk-grad">there</span></h2>
-            <div class="shot-row">
-              <div class="shot-col">
-                <div class="cmd">claude</div>
-                <div class="shot" style="width:533px; height:305px"><img src="../images/agents-cli-slides/blog/25-claude-open.webp" alt="Claude Code welcome screen in the terminal"></div>
+          <div class="in" style="padding:32px 56px">
+            <div class="eyebrow">Way 2 · Antigravity CLI (agy) · check the skills</div>
+            <h2 style="margin-bottom:18px">Type <code class="sc-cmd">/skills</code> to see what it <span class="hk-grad">knows</span></h2>
+            <div class="ak">
+              <div class="ak-left">
+                <div class="shot" style="width:430px; height:150px; border:0; border-radius:12px; background:#000"><img src="../images/agents-cli-slides/agy-skills-cmd.webp" alt="Antigravity CLI 1.5.24 started with agy, then the /skills command"></div>
+                <ol class="sp-steps">
+                  <li><strong class="as-t">Start <code>agy</code></strong><span>Antigravity CLI opens in your terminal</span></li>
+                  <li><strong class="as-t">Type <code>/skills</code></strong><span>Lists every skill it can load, with its description</span></li>
+                  <li class="fragment" data-fragment-index="2"><strong class="as-t">Find <code>google-agents-cli-*</code></strong><span>Skills live in <code>~/.agents/skills</code> and <code>~/.gemini/antigravity-cli/skills</code></span></li>
+                </ol>
               </div>
-              <div class="shot-col fragment">
-                <div class="cmd">/skills</div>
-                <div class="shot" style="width:533px; height:276px"><img src="../images/agents-cli-slides/blog/26-claude-skills.webp" alt="Claude Code /skills: all 7 google-agents-cli skills are on"></div>
-              </div>
+              <div class="shot fragment" data-fragment-index="1" style="width:634px; height:364px; border:0; border-radius:12px; background:#000"><img src="../images/agents-cli-slides/agy-skills-list.webp" alt="Antigravity CLI /skills view: 124 skills, where to create new skills, and the workspace skills list with descriptions"></div>
             </div>
-            <p class="shot-cap fragment" style="margin-top:14px">All 7 <code>google-agents-cli-*</code> skills show <b style="color:var(--h-green)">✓ on</b>: ready to prompt</p>
           </div>
         </div>
-        <aside class="notes">4.1 หลังติดตั้ง Agents CLI ด้วย uvx google-agents-cli setup แล้ว เปิด Claude Code ผ่าน terminal ด้วยคำสั่ง claude • (คลิก 1) 4.2 ก่อนสั่งให้สร้าง agent ต้องเช็กก่อนว่า Claude Code มี Agents CLI skills ครบ พิมพ์ /skills • (คลิก 2) ต้องเห็น google-agents-cli ครบ 7 ตัว ขึ้น on ทั้งหมด: adk-code, deploy, eval, observability, publish, scaffold, workflow</aside>
+        <aside class="notes">เช็กว่า Antigravity CLI เห็น skills แล้วหรือยัง: เปิด terminal พิมพ์ agy แล้วพิมพ์ /skills • (คลิก 1) ขวา: จะเห็นรายการ skill ทั้งหมดพร้อมคำอธิบาย ในเครื่องเรามี 124 skills และบอกที่สร้าง skill ใหม่ด้วย ทั้ง workspace (~/.agents/skills), global (~/.gemini/antigravity-cli/skills) และ shared • (คลิก 2) เลื่อนหา google-agents-cli-* ทั้ง 7 ตัว ถ้าเห็นแปลว่าพร้อมใช้ ไม่ต้องจำคำสั่ง แค่สั่งด้วยภาษาธรรมชาติ</aside>
       </section>
 
       <section data-title="One prompt, one agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:38px 56px">
-            <div class="eyebrow">Way 2 · Claude Code + Agents CLI skills</div>
-            <h2 style="margin-bottom:16px; font-size:40px">Describe the agent, not <span class="hk-grad">the commands</span></h2>
-            <div style="display:flex; gap:24px; width:1088px; align-items:flex-start">
-              <div style="width:310px; flex:none; display:grid; gap:10px">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
-                  <div class="cmd" style="padding:9px 12px; font-size:14px; text-align:center">claude</div>
-                  <div class="cmd" style="padding:9px 12px; font-size:14px; text-align:center">/skills</div>
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Way 2 · Antigravity CLI + Agents CLI skills</div>
+            <h2 style="margin-bottom:18px">Describe the agent, not <span class="hk-grad">the commands</span></h2>
+            <div class="dp">
+              <div class="dp-left">
+                <div class="dp-bubble">
+                  <div class="dp-row"><div class="cmd">agy</div><img src="../images/agents-cli-slides/logos/antigravity.png" alt="Antigravity"></div>
+                  <div class="dp-row"><div class="cmd is-prompt">/skills</div><span class="dp-term">&gt;_</span></div>
                 </div>
-                <p class="muted" style="font-size:14.5px; margin:0; line-height:1.35">Open Claude Code, check the Agents CLI skills are installed, then send the prompt</p>
+                <img class="dp-art" src="../images/agents-cli-slides/chars/gde-agent-pointing.webp" alt="The presenter pointing next to a happy robot at a laptop">
+                <p class="dp-cap">Open Antigravity CLI with <code>agy</code>, check the Agents CLI skills with <code>/skills</code>, then send the prompt</p>
               </div>
-              <pre style="flex:1; min-width:0; font-size:14.5px"><code class="language-markdown" data-trim>
-Create a weight loss assistant using Agents CLI
+              <pre class="dp-pre" data-label="Prompt" style="flex:1; min-width:0; font-size:14px"><div class="dp-code">Create a weight loss assistant using Agents CLI
 
 The agent should:
-- Collect the user's profile and weight-loss goals.
-- Estimate daily calorie needs.
-- Recommend healthy meals with calorie estimates.
-- Support Thai and English.
-- Generate evaluation datasets and tests.
-- Follow Google Agents CLI and ADK best practices.
-- Prepare the project for local testing and deployment to Google Cloud.
-              </code></pre>
+- Collect the user's <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><circle cx="10" cy="8" r="4"/><path d="M3 20c.8-4 3.5-6 7-6s6.2 2 7 6M18 8v6M15 11h6"/></svg><span class="dp-chip" style="--c:#57caff">profile</span> and weight-loss goals.
+- Estimate daily <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span class="dp-chip" style="--c:#57caff">calorie needs</span>.
+- Recommend <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#5cdb6d"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 1-3 2-4M12 9V5M16 9c0-2-1-3-2-4"/></svg><span class="dp-chip" style="--c:#5cdb6d">healthy meals</span> with calorie estimates.
+- Support <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#c58af9"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg><span class="dp-chip" style="--c:#c58af9">Thai and English</span>.
+- Generate <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><span class="dp-chip" style="--c:#57caff">evaluation datasets</span> and tests.
+- Follow Google Agents CLI and ADK <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#5cdb6d"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="dp-chip" style="--c:#5cdb6d">best practices</span>.
+- Prepare the project for local testing and
+  <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#c58af9"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg><span class="dp-chip" style="--c:#c58af9">deployment to Google Cloud</span>.</div></pre>
             </div>
           </div>
         </div>
-        <aside class="notes">เปิด Claude Code ด้วยคำสั่ง claude แล้วพิมพ์ /skills เช็กว่ามี Agents CLI skills ครบ • จากนั้นส่ง prompt อธิบาย agent ที่อยากได้ ตัวอย่างคือ Weight Loss Assistant: เก็บโปรไฟล์และเป้าหมาย ประเมินแคลอรี่ต่อวัน แนะนำเมนูพร้อมแคลอรี่ รองรับไทยและอังกฤษ สร้าง eval dataset และ test ทำตาม best practice ของ Agents CLI และ ADK และเตรียมพร้อม deploy ขึ้น Google Cloud • สังเกตว่าเราเขียนแค่ว่าอยากได้อะไร ไม่ต้องบอกคำสั่ง</aside>
+        <aside class="notes">เปิด Antigravity CLI ด้วยคำสั่ง agy แล้วพิมพ์ /skills เช็กว่ามี Agents CLI skills ครบ • จากนั้นส่ง prompt อธิบาย agent ที่อยากได้ ตัวอย่างคือ Weight Loss Assistant: เก็บโปรไฟล์และเป้าหมาย ประเมินแคลอรี่ต่อวัน แนะนำเมนูพร้อมแคลอรี่ รองรับไทยและอังกฤษ สร้าง eval dataset และ test ทำตาม best practice ของ Agents CLI และ ADK และเตรียมพร้อม deploy ขึ้น Google Cloud • สังเกตว่าเราเขียนแค่ว่าอยากได้อะไร ไม่ต้องบอกคำสั่ง</aside>
       </section>
 
       <!-- Way 2: Claude asks first (blog screenshot) -->
@@ -2946,6 +3105,170 @@ The agent should:
           </div>
         </div>
         <aside class="notes">หลังส่ง prompt: (คลิก 1) Claude Code โหลด skills แล้วถามก่อน เช่น สร้างโปรเจกต์ที่ไหน ใช้ข้อมูลอะไร guardrail ด้านความปลอดภัย (คลิก 2) แนะนำ deployment target พร้อมข้อดีข้อเสีย (คลิก 3) เขียนโค้ดตาม best practice ใน skills (คลิก 4) ทำ eval แล้ว deploy (คลิก 5) สรุป: create → evaluate → deploy ทำผ่าน coding agent ได้แทบทั้งหมด แต่ไม่ได้มาแทนการออกแบบ agent เรายังเป็นเจ้าของ business logic</aside>
+      </section>
+
+      <!-- ADK callbacks: control agent behaviour -->
+      <section data-title="ADK callbacks">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:36px 56px">
+            <div class="eyebrow">Know the toolbox · ADK concepts that make your prompts better</div>
+            <h2 style="margin-bottom:20px">Control agent behavior with <span class="hk-grad">callbacks</span></h2>
+            <div class="shot-row" style="gap:28px">
+              <svg class="ds cb-fig" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="ADK callbacks: before_agent_callback and after_agent_callback around the agent; before_model and after_model callbacks around the model call; before_tool and after_tool callbacks around each tool call">
+<defs><marker id="cb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa0a6"/></marker></defs>
+<rect x="0" y="8" width="178" height="52" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="89.0" y="39" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_agent_callback</text>
+<rect x="222" y="4" width="196" height="60" rx="12" fill="#2a2b2f" stroke="#57caff" stroke-width="2.4"/><g transform="translate(276.0 34.0)"><rect x="-13" y="-12" width="26" height="15" rx="7.5" fill="none" stroke="#57caff" stroke-width="2.4"/><circle cx="-5" cy="-4.5" r="2" fill="#57caff"/><circle cx="5" cy="-4.5" r="2" fill="#57caff"/><rect x="-9" y="6" width="18" height="7" rx="2.5" fill="none" stroke="#57caff" stroke-width="2.4"/></g><text x="332.0" y="40.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Agent</text>
+<rect x="462" y="8" width="178" height="52" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="551.0" y="39" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_agent_callback</text>
+<path d="M180 34H216" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M420 34H456" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M290 66V118H170V172" fill="none" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M350 66V118H470V172" fill="none" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<rect x="50" y="176" width="240" height="58" rx="12" fill="#2a2b2f" stroke="#5cdb6d" stroke-width="2.4"/><text x="170.0" y="211.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Model</text>
+<rect x="350" y="176" width="240" height="58" rx="12" fill="#2a2b2f" stroke="#ff7daf" stroke-width="2.4"/><text x="470.0" y="211.0" font-size="19" font-weight="500" text-anchor="middle" fill="#fff">Tools</text>
+<rect x="50" y="300" width="114" height="86" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="107.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_</text><text class="m" x="107.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">model_</text><text class="m" x="107.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
+<rect x="176" y="300" width="114" height="86" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="233.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_</text><text class="m" x="233.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">model_</text><text class="m" x="233.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
+<rect x="350" y="300" width="114" height="86" rx="12" fill="#2e2a1a" stroke="#ffd427" stroke-width="2"/><text class="m" x="407.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">before_</text><text class="m" x="407.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">tool_</text><text class="m" x="407.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
+<rect x="476" y="300" width="114" height="86" rx="12" fill="#2a2b2f" stroke="#ffd427" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="533.0" y="330" font-size="13.5" text-anchor="middle" fill="#e8eaed">after_</text><text class="m" x="533.0" y="348" font-size="13.5" text-anchor="middle" fill="#e8eaed">tool_</text><text class="m" x="533.0" y="366" font-size="13.5" text-anchor="middle" fill="#e8eaed">callback</text>
+<path d="M107 298V240" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M233 236V294" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M407 298V240" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+<path d="M533 236V294" stroke="#9aa0a6" stroke-width="2.2" marker-end="url(#cb-a)"/>
+</svg>
+              <div class="shot-col" style="gap:12px">
+                <p class="cb-rule"><code>return None</code> → carry on as normal</p>
+                <p class="cb-rule"><code>return</code> a value → skip that step and use yours</p>
+                <p class="muted" style="font-size:14px">Solid outline = before the step · dashed = after it</p>
+                <ul class="bl" style="font-size:15.5px; margin-top:2px">
+                  <li><b>before_model</b>: guardrails, caching</li>
+                  <li><b>after_model</b>: redact or reshape the answer</li>
+                  <li><b>before_tool</b>: check args and permissions</li>
+                  <li><b>agent</b> callbacks: logging, setup, state</li>
+                </ul>
+                <pre style="font-size:13px"><code class="language-python" data-trim>
+def guard(callback_context, llm_request):
+    if "password" in str(llm_request.contents):
+        return LlmResponse(...)  # skip model
+    return None              # carry on
+
+agent = Agent(..., before_model_callback=guard)
+                </code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">ก่อนจบ: ถึง AI จะเขียนโค้ดให้ได้ทั้งหมด แต่เราต้องรู้ว่าใน ADK มีเครื่องมืออะไรบ้าง ถ้ารู้ concept เราจะสั่ง (prompt) ได้ตรงจุด เช่น "ใส่ before_model_callback กันคำขอที่ไม่ปลอดภัย" แทนที่จะสั่งกว้าง ๆ ให้ AI เดาเอง ตัวอย่าง concept สำคัญคือ callbacks • Callbacks คือจุดที่เราเข้าไปควบคุมพฤติกรรมของ agent ได้โดยไม่ต้องแก้ prompt มี 3 คู่: (1) before/after_agent_callback ครอบทั้งการทำงานของ agent ใช้ทำ logging, setup หรือเตรียม state (2) before/after_model_callback ครอบทุกครั้งที่เรียก LLM เช่น before_model ใช้ทำ guardrail กันคำขอไม่ปลอดภัย หรือ cache คำตอบ after_model ใช้แก้หรือปิดข้อมูลในคำตอบ (3) before/after_tool_callback ครอบทุกครั้งที่เรียก tool เช่น before_tool ตรวจ argument และสิทธิ์ก่อนรันจริง after_tool แก้ผลลัพธ์ • กฎสำคัญ: callback คืน None แปลว่าให้ทำงานต่อตามปกติ ถ้าคืนค่า (เช่น LlmResponse หรือ dict) ADK จะข้ามขั้นนั้นแล้วใช้ค่าที่เราคืนแทน • ตัวอย่าง: guard เช็กว่ามีคำว่า password ในคำขอไหม ถ้ามีก็ตอบกลับเองโดยไม่ส่งให้โมเดล • นี่คือ concept ที่ต้องรู้ ถึงจะสั่ง coding agent ให้เขียน agent ที่ควบคุมได้จริง</aside>
+      </section>
+
+      <!-- ADK concept: human in the loop -->
+      <section data-title="ADK concept: human in the loop">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Know the toolbox · ADK concepts that make your prompts better</div>
+            <h2 style="margin-bottom:20px">Human in the loop, <span class="hk-grad">two levels</span></h2>
+            <div class="hil">
+              <div class="hil-c fragment" style="--c:#ffd427">
+                <div class="hil-art hx">
+                  <svg class="hx-lines" viewBox="0 0 490 170"><defs><marker id="hx-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#57caff;stroke:none"/></marker><marker id="hx-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ffd427;stroke:none"/></marker><marker id="hx-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#5cdb6d;stroke:none"/></marker></defs>
+                    <path d="M84 66H136" style="stroke:#57caff;stroke-width:2.5;fill:none" marker-end="url(#hx-b)"/><path d="M136 80H84" style="stroke:#57caff;stroke-width:2.5;fill:none" marker-end="url(#hx-b)"/>
+                    <path d="M282 46Q330 14 382 42" style="stroke:#ffd427;stroke-width:2.5;fill:none;stroke-dasharray:6 5" marker-end="url(#hx-y)"/><path d="M382 108Q330 136 282 108" style="stroke:#5cdb6d;stroke-width:2.5;fill:none" marker-end="url(#hx-g)"/></svg>
+                  <div class="hx-p" style="left:-4px"><svg class="hil-user" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="19" r="7"/><path d="M11 38c2-7 7-10 13-10s11 3 13 10"/></svg><small>Customer</small></div>
+                  <span class="hx-pill" style="left:70px; top:30px; --c:#57caff">chat stays</span>
+                  <div class="hx-p" style="left:150px; width:120px"><img src="../images/agents-cli-slides/chars/agent-coding.webp" alt="" style="height:96px"><small>ADK Agent</small></div>
+                  <span class="hx-pill" style="left:296px; top:4px; --c:#ffd427">1 action</span>
+                  <span class="hx-pill" style="left:306px; top:128px; --c:#5cdb6d">✓ yes</span>
+                  <div class="hx-p" style="left:380px; width:110px"><img src="../images/agents-cli-slides/chars/gde-codereview.webp" alt="" style="height:96px"><small>Supervisor</small></div>
+                </div>
+                <b>Tool-level</b>
+                <p>The <strong>agent</strong> asks a person to approve one action. The user keeps talking to the agent.</p>
+                <div class="hil-chips"><code>require_confirmation</code><code>LongRunningFunctionTool</code></div>
+              </div>
+              <div class="hil-c fragment" style="--c:#57caff">
+                <div class="hil-art hx">
+                  <svg class="hx-lines" viewBox="0 0 490 170"><defs><marker id="hx-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#5cdb6d;stroke:none"/></marker></defs>
+                    <path d="M96 84Q240 168 372 80" style="stroke:#5cdb6d;stroke-width:3;fill:none" marker-end="url(#hx-g2)"/></svg>
+                  <div class="hx-p" style="left:22px"><svg class="hil-user" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="19" r="7"/><path d="M11 38c2-7 7-10 13-10s11 3 13 10"/></svg><small>Customer</small></div>
+                  <div class="hx-p hx-dim" style="left:190px; top:4px"><img src="../images/agents-cli-slides/chars/agent-thinking.webp" alt="" style="height:70px"></div>
+                  <span class="hx-pill" style="left:190px; top:90px; --c:#ff7daf">steps aside</span>
+                  <span class="hx-pill" style="left:178px; top:132px; --c:#5cdb6d">direct takeover</span>
+                  <div class="hx-p hx-ring" style="left:368px"><img src="../images/agents-cli-slides/chars/gde-explaining.webp" alt=""><small>Human agent</small></div>
+                </div>
+                <b>Conversation-level</b>
+                <p>The <strong>user</strong> wants a person. The agent steps aside and a human takes over the chat.</p>
+                <div class="hil-chips"><code>before_model_callback</code><code>escalate tool</code><code>session state</code></div>
+              </div>
+            </div>
+          </div>
+          <div class="ask fragment"><b>✦ Prompt it</b><span>"Add a refund tool that needs supervisor approval with require_confirmation, and hand off to a human when the user asks for one."</span></div>
+        </div>
+        <aside class="notes">อีก concept ที่ควรรู้คือ Human in the loop (HITL) ใน ADK มี 2 ระดับ • (คลิก 1) Tool-level: agent ขอให้คนอนุมัติ action เดียว เช่นคืนเงิน แล้วผู้ใช้ยังคุยกับ agent ต่อ ใช้ require_confirmation หรือ LongRunningFunctionTool • (คลิก 2) Conversation-level: ผู้ใช้อยากคุยกับคน agent หลบแล้วให้พนักงานรับแชตต่อ ใช้ before_model_callback, tool สำหรับ escalate และเก็บสถานะใน session state • (คลิก 3) พอรู้ชื่อเครื่องมือ เราก็ prompt ได้ตรงจุด เช่น "เพิ่ม refund tool ที่ต้องให้ supervisor อนุมัติด้วย require_confirmation และส่งต่อให้คนเมื่อผู้ใช้ขอ" coding agent จะเลือก API ของ ADK ได้ถูก</aside>
+      </section>
+
+      <!-- ADK concept: Runner -->
+      <section data-title="ADK concept: Runner">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Know the toolbox · ADK concepts that make your prompts better</div>
+            <h2 style="margin-bottom:18px">The ADK <span class="hk-grad">Runner</span> runs one turn</h2>
+            <div class="rn">
+              <div class="rn-flow">
+                <div class="rn-s" style="--c:#57caff"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></span><div><b>User message</b><small><code>new_message</code> + <code>user_id</code> + <code>session_id</code></small></div></div>
+                <i class="rn-arr">↓</i>
+                <div class="rn-s key fragment" data-fragment-index="1" style="--c:#ffd427"><span><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></span><div><b><code>runner.run_async(...)</code></b><small>Loads the session, calls the agent, saves every event</small></div></div>
+                <div class="rn-pair fragment" data-fragment-index="1">
+                  <div class="rn-s" style="--c:#a07cf5"><span><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/></svg></span><div><b>Agent</b><small>model + tools + callbacks</small></div></div>
+                  <div class="rn-s" style="--c:#5cdb6d"><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><div><b>SessionService</b><small>state and history</small></div></div>
+                </div>
+                <i class="rn-arr fragment" data-fragment-index="2">↓</i>
+                <div class="rn-s fragment" data-fragment-index="2" style="--c:#ff7daf"><span><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></span><div><b>A stream of events</b><small><code>function_call</code> · <code>function_response</code> · text · <code>is_final_response()</code></small></div></div>
+              </div>
+              <pre data-label="frontend/server.py" style="flex:1; min-width:0; font-size:13.5px; margin:0"><code class="language-python" data-trim>
+session_service = InMemorySessionService()
+runner = Runner(app=adk_app,
+                session_service=session_service)
+
+async for event in runner.run_async(
+    user_id=user_id,
+    session_id=session_id,
+    new_message=user_content,
+):
+    for part in event.content.parts:
+        if part.function_call:      # tool call
+            ...
+        elif part.function_response:  # tool result
+            ...
+        elif part.text:             # stream to the UI
+            ...
+              </code></pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">อีก concept ที่ต้องรู้คือ ADK Runner ตัวที่รัน agent จริง 1 turn: เราส่งข้อความของผู้ใช้พร้อม user_id และ session_id • (คลิก 1) runner.run_async() โหลด session จาก SessionService เรียก agent (model, tools, callbacks) และบันทึกทุก event กลับลง session • (คลิก 2) ผลที่ได้คือ stream ของ event: function_call (เรียก tool), function_response (ผลจาก tool), ข้อความ และ is_final_response() บอกว่าจบ turn • โค้ดขวาเป็นของจริงจาก frontend/server.py ในโปรเจกต์ my-first-agent • ถ้ารู้ว่ามี Runner เราจะสั่ง coding agent ได้ว่า "ทำ web UI ของเราเองที่เรียก Runner ตรง ๆ แล้ว stream event" ซึ่งคือตัวอย่างหน้าถัดไป</aside>
+      </section>
+
+      <!-- Example: Runner web UI -->
+      <section data-title="Example: a web UI on the Runner">
+        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
+          <div class="in" style="padding:30px 56px">
+            <div class="eyebrow">Example · prompt with the concepts</div>
+            <h2 style="margin-bottom:18px">Your own web UI, straight on the <span class="hk-grad">Runner</span></h2>
+            <div class="rx">
+              <div class="rx-left">
+                <pre data-label="Prompt" style="font-size:13.5px; margin:0"><code class="language-plaintext nohighlight" data-trim>
+Build a custom web UI for my agent
+(theme: Sabaidee Laos) on FastAPI that
+calls the ADK Runner directly with
+InMemorySessionService, streams events
+over SSE and shows the tool calls.
+Then write unit tests.
+                </code></pre>
+                <div class="rx-reply fragment" data-fragment-index="1"><span class="rx-who"><img src="../images/agents-cli-slides/logos/antigravity.png" alt="">Coding agent</span><p>สร้างหน้า Web UI (<code>playground/my-first-agent/frontend/static/index.html</code>) ธีม สบายดีลาว เสร็จแล้วครับ ต่อไปจะเขียน unit tests สำหรับ FastAPI + ADK Runner backend และรันทดสอบทั้งหมดครับ</p></div>
+                <div class="rx-chips fragment" data-fragment-index="2"><code>FastAPI</code><code>Runner.run_async()</code><code>InMemorySessionService</code><code>SSE</code><code>tests/unit</code></div>
+              </div>
+              <div class="shot fragment" data-fragment-index="1" style="width:560px; height:350px; border-radius:12px"><img src="../images/agents-cli-slides/laos-runner-ui.webp" alt="สบายดีลาว Laos Travel Studio web UI powered by ADK Runner: session panel, live agent tools for weather, currency and destination guide, and a chat box"></div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">ตัวอย่างจริงจากโปรเจกต์ my-first-agent: พอรู้ concept ของ Runner เราสั่ง coding agent ได้ตรงจุด เช่น prompt ทางซ้าย ให้ทำ web UI ของเราเองบน FastAPI ที่เรียก ADK Runner ตรง ๆ ใช้ InMemorySessionService, stream event ผ่าน SSE และแสดง tool call • (คลิก 1) coding agent ตอบว่าสร้างหน้า Web UI ธีมสบายดีลาวเสร็จแล้ว และจะเขียน unit test ต่อ ภาพขวาคือหน้าจริง มี model, session, Runner.run_async() และ tools ของ agent (อากาศ, แลกเงินกีบ/บาท, คู่มือที่เที่ยว) • (คลิก 2) คำที่เราใส่ใน prompt คือชื่อ concept ของ ADK ทั้งนั้น นี่คือเหตุผลที่ต้องรู้ toolbox</aside>
       </section>
 
       <!-- Closing thoughts (blog §5) -->
@@ -3388,7 +3711,7 @@ gcloud run services delete customer-support-agent \
       document.querySelectorAll(".reveal .slides pre").forEach((pre) => {
         const code = pre.querySelector("code");
         const lang = (code && (code.className.match(/language-(\w+)/) || [])[1]) || "";
-        const name = { bash: "Terminal", python: "Python", markdown: "Prompt", plaintext: "Prompt", json: "JSON", yaml: "YAML" }[lang] || "Code";
+        const name = pre.dataset.label || { bash: "Terminal", python: "Python", markdown: "Prompt", plaintext: "Prompt", json: "JSON", yaml: "YAML" }[lang] || "Code";
         const bar = document.createElement("div"); bar.className = "cw-bar";
         bar.innerHTML = "<i></i><i></i><i></i><span>" + name + "</span>";
         if (!printing) bar.appendChild(button(pre, "Copy"));
