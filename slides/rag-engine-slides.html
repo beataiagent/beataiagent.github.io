@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vertex AI RAG Engine — Ingest, Retrieve, Generate</title>
+  <title>Agent Platform RAG Engine — Ingest, Retrieve, Generate</title>
   <!-- favicon: official GDG mark (same as gdg.community.dev / DevFest Bangkok 2026 event page) -->
   <link rel="icon" type="image/svg+xml" href="../images/shared/logos/b-favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/shared/logos/b-favicon-32.png">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/devfest-base.css" />
   <link rel="stylesheet" href="css/devfest-dark.css" />
   <style>
-    /* ---------- Vertex AI RAG Engine deck extras ---------- */
+    /* ---------- Agent Platform RAG Engine deck extras ---------- */
     .rg-div-art { position: absolute; left: 57px; top: 244px; width: 256px; height: 256px; border-radius: 28px; overflow: hidden; border: 2.5px solid var(--c, var(--dk-line)); background: #202124; box-sizing: border-box; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
     .reveal .slides .rg-div-art img { width: 100%; height: 100%; object-fit: contain; display: block; margin: 0; }
     .rg-ty-art { position: absolute; left: 880px; top: 186px; width: 320px; height: 320px; border-radius: 36px; overflow: hidden; border: 2.5px solid var(--h-yellow); background: #202124; box-sizing: border-box; box-shadow: 0 14px 36px rgba(0,0,0,.45); }
@@ -70,7 +70,7 @@
     .reveal table.zt-tbl td.hi-y { color: var(--h-yellow); }
   </style>
 </head>
-<body data-deck="Vertex AI RAG Engine">
+<body data-deck="Agent Platform RAG Engine">
   <!-- line-icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="ch-r" viewBox="0 0 30 50"><path d="M5 5 L25 25 L5 45" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -89,20 +89,20 @@
     <div class="slides">
 
       <!-- 1. Cover -->
-      <section class="s-cover-dk hx-cover" data-corner="off" data-title="Vertex AI RAG Engine">
+      <section class="s-cover-dk hx-cover" data-corner="off" data-title="Agent Platform RAG Engine">
         <div class="chev-rows">
           <div class="cr"><svg class="ch"><use href="#ch-r"/></svg><span class="w b">Ingest</span><svg class="ch"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg><svg class="ch cb"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch cb"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg></div>
           <div class="cr"><svg class="ch"><use href="#ch-r"/></svg><svg class="ch cg"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg><span class="w g">Retrieve</span><svg class="ch cg"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg><svg class="ch"><use href="#ch-r"/></svg></div>
           <div class="cr"><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch cp"><use href="#ch-l"/></svg><span class="w p">Generate</span><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg><svg class="ch"><use href="#ch-l"/></svg></div>
         </div>
-        <div class="hx-title"><b>Vertex AI RAG Engine</b><span>Build scalable, modular RAG systems on Gemini Enterprise Agent Platform</span></div>
+        <div class="hx-title"><b>Agent Platform RAG Engine</b><span>Build scalable, modular RAG systems on Gemini Enterprise Agent Platform</span></div>
         <div class="hx-chips"><i style="--c:var(--h-blue)"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="">RAG Engine</i><i style="--c:var(--h-green)"><img src="../images/shared/logos/gemini.svg" alt="">Gemini</i><i style="--c:var(--h-yellow)"><img src="../images/shared/logos/googledrive.svg" alt="">GCS &amp; Drive</i></div>
         <div class="hx-orbit"><i style="left:40px; top:52px; background:var(--h-yellow)"></i><i style="right:6px; top:150px; background:var(--h-blue)"></i><i style="left:30px; bottom:62px; background:var(--h-green)"></i><i style="right:70px; bottom:30px; background:var(--h-red)"></i></div>
         <div class="hx-ring"><div><img src="../images/shared/profile.jpeg" alt="Punsiri Boonyakiat"></div></div>
         <div class="hx-who"><b>Punsiri Boonyakiat</b><span>Google Developer Expert, Cloud AI</span></div>
         <div class="top-gdg"><img src="../images/shared/logos/gdg-mark.svg" alt=""><span>Google Developer Group<small>Bangkok · DevFest 2026</small></span></div>
         <img class="top-bwg" src="../images/shared/logos/build-with-gemini-light.png" alt="Build with Gemini">
-        <aside class="notes">สวัสดีครับ/ค่ะ • วันนี้เราจะมาดูวิธีสร้างระบบ RAG ที่ขยายสเกลได้และเป็นโมดูลาร์ด้วย Vertex AI RAG Engine บน Gemini Enterprise Agent Platform ตามตัวอย่าง notebook อย่างเป็นทางการ • 3 ขั้นตอนหลักคือ Ingest (นำเข้าเอกสารจาก Local, GCS, Drive), Retrieve (ค้นหาบริบทที่แม่นยำ), และ Generate (ตอบคำถามด้วย Gemini แบบมีหลักฐานอ้างอิง)</aside>
+        <aside class="notes">สวัสดีครับ/ค่ะ • วันนี้เราจะมาดูวิธีสร้างระบบ RAG ที่ขยายสเกลได้และเป็นโมดูลาร์ด้วย Agent Platform RAG Engine บน Gemini Enterprise Agent Platform ตามตัวอย่าง notebook อย่างเป็นทางการ • 3 ขั้นตอนหลักคือ Ingest (นำเข้าเอกสารจาก Local, GCS, Drive), Retrieve (ค้นหาบริบทที่แม่นยำ), และ Generate (ตอบคำถามด้วย Gemini แบบมีหลักฐานอ้างอิง)</aside>
       </section>
 
       <!-- 2. Agenda -->
@@ -174,7 +174,7 @@
             <div class="rg-head-row" style="margin-bottom:14px">
               <h2>Six stages managed by RAG Engine</h2>
               <div class="rg-lg-badges">
-                <span class="rg-lg-pill"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Vertex AI"></span>RAG Engine</span>
+                <span class="rg-lg-pill"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Agent Platform"></span>RAG Engine</span>
                 <span class="rg-lg-pill"><span class="ev-lg"><img src="../images/shared/logos/gemini.svg" alt="Gemini"></span>Gemini</span>
               </div>
             </div>
@@ -200,7 +200,7 @@
             <div class="rg-head-row" style="margin-bottom:14px">
               <h2>Ingest documents, then query retrieval</h2>
               <div class="rg-lg-badges">
-                <span class="rg-lg-pill"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Vertex AI"></span>RAG Engine</span>
+                <span class="rg-lg-pill"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Agent Platform"></span>RAG Engine</span>
               </div>
             </div>
             <div class="rg-diag">
@@ -361,7 +361,7 @@ for c in corpora:
             <div class="pc red fragment" data-fragment-index="4" style="width:1088px; margin-top:20px; padding:14px 20px; display:flex; align-items:center; gap:16px">
               <span class="ev-lg sm"><img src="../images/shared/logos/gcp-iam.png" alt="IAM"></span>
               <div style="font-size:15.5px; line-height:1.4">
-                <b style="color:var(--h-red)">Required for GCS &amp; Google Drive:</b> Grant <b>Viewer</b> access to the Vertex RAG Data Service Agent:<br>
+                <b style="color:var(--h-red)">Required for GCS &amp; Google Drive:</b> Grant <b>Viewer</b> access to the RAG Engine Data Service Agent:<br>
                 <code style="font-size:14px">service-{project_number}@gcp-sa-vertex-rag.iam.gserviceaccount.com</code>
               </div>
             </div>
@@ -444,9 +444,7 @@ response = client.rag.import_files(
             resource_ids=[
                 types.GoogleDriveSourceResourceId(
                     resource_id=folder_url,
-                    resource_type=(
-                        types.ResourceType.RESOURCE_TYPE_FOLDER
-                    ),
+                    resource_type=types.ResourceType.RESOURCE_TYPE_FOLDER,
                 )
             ]
         ),
@@ -454,8 +452,7 @@ response = client.rag.import_files(
             types.RagFileTransformationConfig(
                 rag_file_chunking_config=(
                     types.RagFileChunkingConfig(
-                        chunk_size=512,
-                        chunk_overlap=50,
+                        chunk_size=512, chunk_overlap=50,
                     )
                 )
             )
@@ -675,7 +672,7 @@ print(response.text)</code></pre>
                 <tr class="fragment">
                   <td>Model Choice</td>
                   <td>Works with any LLM (Gemini, open models, custom endpoints).</td>
-                  <td>Native to Gemini models on Vertex AI / Agent Platform.</td>
+                  <td>Native to Gemini models on Agent Platform.</td>
                 </tr>
                 <tr class="fragment">
                   <td>Best Use Case</td>
@@ -695,7 +692,7 @@ print(response.text)</code></pre>
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:44px 56px">
             <div class="eyebrow">04 · best practices</div>
-            <h2 style="margin-bottom:20px">Production checklist for Vertex AI RAG Engine</h2>
+            <h2 style="margin-bottom:20px">Production checklist for Agent Platform RAG Engine</h2>
             <div class="grid g2" style="width:1088px; gap:18px">
               <ul class="rg-chk">
                 <li class="ok fragment"><i>✓</i><span><b>Grant Service Agent Viewer IAM</b> on every GCS bucket and Drive folder before importing.</span></li>
@@ -732,7 +729,7 @@ print(response.text)</code></pre>
               </div>
               <div class="pc green fragment">
                 <div style="display:flex; gap:8px; margin-bottom:10px">
-                  <span class="ev-lg sm"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Vertex AI"></span>
+                  <span class="ev-lg sm"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Agent Platform"></span>
                   <span class="ev-lg sm"><img src="../images/shared/logos/gcp-iam.png" alt="IAM"></span>
                 </div>
                 <h3>2 · Retrieve</h3>
@@ -771,8 +768,8 @@ print(response.text)</code></pre>
             <div class="grid g2" style="width:1088px; gap:14px">
               <div class="pc yellow rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/python.svg" alt="Colab"></span><div><h3>Colab: Intro to RAG Engine</h3><a class="mono" style="font-size:13.5px" href="https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/intro_rag_engine.ipynb" target="_blank">Open intro_rag_engine.ipynb in Colab</a></div></div>
               <div class="pc blue rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/github.svg" alt="GitHub"></span><div><h3>GitHub Source Notebook</h3><a class="mono" style="font-size:13.5px" href="https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/intro_rag_engine.ipynb" target="_blank">GoogleCloudPlatform/generative-ai</a></div></div>
-              <div class="pc green rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Vertex AI"></span><div><h3>RAG Engine Overview Docs</h3><a class="mono" style="font-size:13.5px" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview" target="_blank">Agent Platform RAG Engine Docs</a></div></div>
-              <div class="pc blue rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/googlecloud.svg" alt="Regions"></span><div><h3>Supported Regions</h3><a class="mono" style="font-size:13.5px" href="https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview#supported-regions" target="_blank">Vertex AI RAG Engine Locations</a></div></div>
+              <div class="pc green rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/gcp-vertex-ai.png" alt="Agent Platform"></span><div><h3>RAG Engine Overview Docs</h3><a class="mono" style="font-size:13.5px" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview" target="_blank">Agent Platform RAG Engine Docs</a></div></div>
+              <div class="pc blue rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/googlecloud.svg" alt="Regions"></span><div><h3>Supported Regions</h3><a class="mono" style="font-size:13.5px" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview#supported-regions" target="_blank">Agent Platform RAG Engine Locations</a></div></div>
               <div class="pc red rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/gemini.svg" alt="Gemini"></span><div><h3>Google Gen AI Python SDK</h3><a class="mono" style="font-size:13.5px" href="https://googleapis.github.io/python-genai/" target="_blank">googleapis.github.io/python-genai/</a></div></div>
               <div class="pc green rg-res-row"><span class="ev-lg"><img src="../images/shared/logos/adk.png" alt="ADK"></span><div><h3>Pair with ADK Agents</h3><a class="mono" style="font-size:13.5px" href="adk-mcp-tools-slides.html">Explore Tools &amp; ADK decks →</a></div></div>
             </div>
@@ -793,7 +790,7 @@ print(response.text)</code></pre>
         <div class="badge" style="right:44px; top:28px; --bk: var(--g-yellow)"><span class="bk">{</span><span class="bw"><b>DevFest</b><i>Bangkok</i></span><span class="bk">}</span></div>
         <div class="rg-ty-art"><img src="../images/rag-engine-slides/thank-you-art.svg" alt="Glowing RAG Engine corpus with Gemini spark"></div>
         <div class="dots" style="left:970px; top:536px; --dc: var(--g-yellow)"><i></i><i></i><i></i></div>
-        <aside class="notes">ขอบคุณทุกคนมากครับ/ค่ะ • เปิดช่วง Q &amp; A สอบถามเรื่อง Vertex AI RAG Engine, การต่อ GCS/Drive หรือการนำไปใช้กับ Gemini และ ADK ได้เลยครับ</aside>
+        <aside class="notes">ขอบคุณทุกคนมากครับ/ค่ะ • เปิดช่วง Q &amp; A สอบถามเรื่อง Agent Platform RAG Engine, การต่อ GCS/Drive หรือการนำไปใช้กับ Gemini และ ADK ได้เลยครับ</aside>
       </section>
 
     </div>
