@@ -877,7 +877,7 @@
     .r6-sep { width: 1.5px; height: 30px; background: var(--dk-line); margin: 0 8px 0 auto; }
     .r6-by { font: 400 18px/1 var(--sans); color: var(--dk-sub); }
     .r6-tag { font: 500 18px/1 var(--sans); color: #fff; padding: 9px 16px; border-radius: 999px; border: 2px solid; }
-    .r6-tag.cc { border-color: #d97757; }
+    .r6-tag.cc { border-color: #8f7cff; }
     .r6-tag.skl { border-color: #4285f4; color: var(--h-green); }
     .r6-main { display: flex; align-items: center; gap: 10px; margin-top: 18px; height: 290px; }
     .r6-you { position: relative; flex: none; width: 136px; height: 290px; }
@@ -1362,6 +1362,24 @@
     .io-term i { font-style: normal; color: #5cdb6d; margin-right: 8px; }
     .reveal img.io-bot { position: absolute; right: -4px; bottom: 10px; width: 176px; height: auto; margin: 0; }
     .r6-agent.io-agent { flex: none; width: 170px; }
+    .agyt { flex: none; box-sizing: border-box; border-radius: 12px; overflow: hidden; background: #000; border: 1.5px solid #3c4043; display: flex; flex-direction: column; }
+    .agyt-bar { flex: none; display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: #f1f3f4; }
+    .agyt-bar b { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .agyt-bar b:nth-child(2) { background: #febc2e; } .agyt-bar b:nth-child(3) { background: #28c840; }
+    .agyt-bar span { margin-left: 10px; font: 600 12.5px/1 var(--sans); color: #5f6368; }
+    .agyt-body { flex: 1; padding: 12px 18px; overflow: hidden; }
+    .reveal .agyt-body p { margin: 0; font: 400 13.5px/1.75 var(--mono); color: #e8eaed; white-space: pre; }
+    .reveal .agyt-body p.a-u { color: #8f7cff; }
+    .reveal .agyt-body p.a-th { color: #bdc1c6; }
+    .agyt-body p.a-ok b, .agyt-body p.a-run b { color: #e3c75a; font-weight: 600; }
+    .reveal .agyt-body p.a-ok::first-letter { color: #5cdb6d; }
+    .reveal .agyt-body p.a-run { color: #e8eaed; } .reveal .agyt-body p.a-run::first-letter { color: #8f7cff; }
+    .agyt-body em { font-style: normal; color: #9aa0a6; }
+    .reveal .agyt-body p.a-op { color: #bdc1c6; }
+    .reveal .agyt-body p.a-op.a-sel { color: #8f7cff; font-weight: 600; }
+    .reveal .agyt-body p.a-hint { color: #9aa0a6; font-size: 12px; margin-top: 6px; }
+    .reveal .agyt-body p.a-tk { color: #bdc1c6; } .reveal .agyt-body p.a-tk.a-done { color: #5cdb6d; }
+    .reveal .agyt-body p.a-cur { color: #8f7cff; margin-top: 6px; }
+    .agyt-body p.a-cur i { display: inline-block; width: 9px; height: 15px; vertical-align: -2px; background: #9aa0a6; }
     html.print-pdf .cp-btn, #ov .cp-btn { display: none !important; }
     @media print { .cp-btn { display: none !important; } }
 
@@ -2598,32 +2616,6 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
         <aside class="notes">วงจรคุณภาพ 5 ขั้น: (คลิก 1) Data เตรียมเคส เริ่มแค่ 1–2 เคส หรือให้ eval dataset synthesize จำลองบทสนทนา (คลิก 2) Run ให้ agent ตอบ dataset ได้ traces (คลิก 3) Grade ให้คะแนน traces (คลิก 4) Analyze จัดกลุ่มเคสที่พัง (คลิก 5) Fix แก้ prompt หรือ tool หรือใช้ eval optimize ซึ่งใช้เวลาและค่าใช้จ่ายสูง ใช้ตอนท้าย • (คลิก 6) คำสั่งจริง: eval run คือ generate + grade และ eval compare เช็กว่าแก้แล้วตัวอื่นไม่แย่ลง วนจนผ่าน • (คลิก 7) prompt สำหรับสั่ง coding agent</aside>
       </section>
 
-      <!-- Fix -->
-      <section data-title="When a score fails">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Step 4 · Evaluate · eval-fix loop</div>
-            <h2 style="margin-bottom:16px">When a score fails, fix <span class="hk-grad">the agent</span></h2>
-            <div style="display:flex; gap:24px; width:1088px; align-items:flex-start">
-              <div style="width:734px; flex:none; display:grid; gap:14px">
-                <div class="grid g2" style="width:734px; gap:14px">
-                  <div class="pc fragment" style="padding:13px 16px; font-size:16.5px"><b>Task success low</b><br>Fix orchestration, missing or wrong tool calls</div>
-                  <div class="pc fragment" style="padding:13px 16px; font-size:16.5px"><b>Tool use low</b><br>Fix tool descriptions and parameter docstrings</div>
-                  <div class="pc fragment" style="padding:13px 16px; font-size:16.5px"><b>Hallucination low</b><br>Keep answers grounded in tool output</div>
-                  <div class="pc fragment" style="padding:13px 16px; font-size:16.5px"><b>Safety low</b><br>Add guardrails to the instructions</div>
-                </div>
-                <p class="pc red fragment" style="padding:13px 16px; font-size:16.5px"><b>Never</b> lower the threshold to make it pass, and don't delete a flaky case: it's telling you something.</p>
-              </div>
-              <div class="ed-art red" style="width:330px; height:350px">
-                <img src="../images/agents-cli-slides/when-score-fails.svg" alt="Diagnostic eval-fix loop: low score report, inspect judge rationale, fix agent and re-eval to pass">
-              </div>
-            </div>
-          </div>
-          <div class="ask fragment"><b>✦ Ask your agent</b><span>"Tool use scored low. Read the grade results, fix the tool docstrings, rerun the evals and compare with the last run."</span></div>
-        </div>
-        <aside class="notes">ดูผลใน artifacts/grade_results มีเหตุผลของกรรมการทุกเคส ถ้าคะแนนไม่ผ่านให้แก้ตามสาเหตุ: (คลิก 1) task success ต่ำ แก้ลำดับการทำงาน tool ที่ขาดหรือเรียกผิด (คลิก 2) tool use ต่ำ แก้คำอธิบาย tool และ docstring (คลิก 3) hallucination ต่ำ บังคับให้ตอบจากผล tool (คลิก 4) safety ต่ำ เพิ่ม guardrail ใน instruction (คลิก 5) ห้ามลด threshold ให้ผ่าน และอย่าลบเคสที่ผลไม่นิ่ง (คลิก 6) prompt สำหรับสั่ง coding agent ให้แก้แล้วรัน eval ใหม่</aside>
-      </section>
-
       <!-- Section 04 -->
       <section class="bg-red" data-title="04 · Deploy, publish &amp; observe">
         <div class="numbox" style="left:40px; top:40px; width:290px; height:112px">04</div>
@@ -2974,13 +2966,20 @@ The agent should:
       </section>
 
       <!-- Way 2: Claude asks first (blog screenshot) -->
-      <section data-title="Claude asks before it builds">
+      <section data-title="agy asks before it builds">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 2 · step 3 · it loads the skills, then asks</div>
             <h2 style="margin-bottom:18px">It asks before <span class="hk-grad">it builds</span></h2>
             <div class="shot-row">
-              <div class="shot" style="width:700px; height:362px"><img src="../images/agents-cli-slides/blog/27-claude-thinking.webp" alt="Claude Code: skill loaded, user answered questions about project location, calorie data source and safety guardrails, now thinking"></div>
+              <div class="agyt" style="width:700px; height:362px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-th">○ Thought for 14s</p>
+<p class="a-ok">● <b>Explored</b> 2 files (google-agents-cli-workflow/SKILL.md, design.md)</p>
+<p class="a-tx">Before I scaffold anything, a few decisions:</p>
+<p class="a-tx">  1. Where should the project live?  <em>→ ~/weight-loss-assistant</em></p>
+<p class="a-tx">  2. Where do calorie numbers come from?  <em>→ estimated by the LLM</em></p>
+<p class="a-tx">  3. Which safety limits for health advice?  <em>→ standard wellness rules</em></p>
+<p class="a-tx">  4. Prototype first, or a deployment target now?</p>
+<p class="a-cur">&gt; <i></i></p></div></div>
               <div class="shot-col">
                 <div class="pc fragment" style="padding:12px 16px; font-size:16px"><b>Where?</b><br><code>~/weight-loss-assistant</code></div>
                 <div class="pc blue fragment" style="padding:12px 16px; font-size:16px"><b>What data?</b><br>Calories estimated by the LLM</div>
@@ -2990,37 +2989,52 @@ The agent should:
             </div>
           </div>
         </div>
-        <aside class="notes">หลังส่ง prompt Claude Code โหลด Agents CLI skills (Successfully loaded skill) แล้ววิเคราะห์ requirement และถามเราก่อนสร้างจริง: (คลิก 1) จะสร้างโปรเจกต์ที่ไหน ตอบ ~/weight-loss-assistant (คลิก 2) ข้อมูลแคลอรี่เอามาจากไหน เลือกให้ LLM ประมาณเอง (คลิก 3) guardrail ด้านความปลอดภัย เพราะเป็นคำแนะนำเรื่องสุขภาพ เลือก standard wellness guardrails • (คลิก 4) ถามก่อนแบบนี้ทำให้โปรเจกต์ตั้งต้นตาม best practice ลดการแก้ทีหลัง ในภาพจะเห็น Claude กำลัง thinking วางแผนสร้าง agent ทีละขั้น</aside>
+        <aside class="notes">หลังส่ง prompt ใน agy มันอ่าน workflow skill แล้วถามเราก่อนสร้างจริง เป็นรอบ ๆ ตามที่ skill กำหนด (ภาพซ้ายเป็นหน้าจอ agy ที่จำลองจากขั้นตอนจริง): (คลิก 1) จะสร้างโปรเจกต์ที่ไหน ตอบ ~/weight-loss-assistant (คลิก 2) ข้อมูลแคลอรี่เอามาจากไหน เลือกให้ LLM ประมาณเอง (คลิก 3) guardrail ด้านความปลอดภัย เพราะเป็นคำแนะนำเรื่องสุขภาพ เลือก standard wellness guardrails • (คลิก 4) ถามก่อนแบบนี้ทำให้โปรเจกต์ตั้งต้นตาม best practice ลดการแก้ทีหลัง และจะยังไม่ scaffold จนกว่าเราจะตอบ</aside>
       </section>
 
       <!-- Way 2: deployment target (blog screenshot) -->
-      <section data-title="Claude suggests a target">
+      <section data-title="agy suggests a target">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 2 · step 3 · choose where it runs</div>
             <h2 style="margin-bottom:18px">It explains the deployment <span class="hk-grad">options</span></h2>
             <div class="shot-row">
-              <div class="shot" style="width:660px; height:341px"><img src="../images/agents-cli-slides/blog/28-claude-deploy-choice.webp" alt="Claude Code asks for the deployment target: Agent Runtime (recommended), Cloud Run, GKE or prototype only"></div>
+              <div class="agyt" style="width:660px; height:341px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-ok">● <b>Explored</b> 1 file (google-agents-cli-deploy/SKILL.md)</p>
+<p class="a-tx">Where should the agent run?</p>
+<p class="a-op">    Agent Runtime   <em>fully managed, sessions built in</em></p>
+<p class="a-op a-sel">  › Cloud Run       <em>containers, you control networking</em></p>
+<p class="a-op">    GKE             <em>Kubernetes, most control</em></p>
+<p class="a-op">    Prototype only  <em>build and test locally first</em></p>
+<p class="a-hint">↑/↓ choose · enter confirm</p></div></div>
               <div class="shot-col">
-                <div class="pc green fragment" style="padding:12px 16px; font-size:16px"><b>Agent Runtime</b> (recommended): fully managed, sessions built in, fastest to deploy</div>
-                <div class="pc blue fragment" style="padding:12px 16px; font-size:16px"><b>Cloud Run</b>: more control, you manage session storage</div>
+                <div class="pc green fragment" style="padding:12px 16px; font-size:16px"><b>Agent Runtime</b>: fully managed, sessions built in, fastest to deploy</div>
+                <div class="pc blue fragment" style="padding:12px 16px; font-size:16px"><b>Cloud Run</b> (today’s pick): more control, you manage session storage</div>
                 <div class="pc yellow fragment" style="padding:12px 16px; font-size:16px"><b>GKE</b>: most control, if you already run Kubernetes</div>
                 <div class="pc fragment" style="padding:12px 16px; font-size:16px"><b>Prototype only</b>: build and test locally, deploy later</div>
               </div>
             </div>
           </div>
         </div>
-        <aside class="notes">จากนั้น Claude Code แนะนำ deployment target พร้อมอธิบายข้อดีแต่ละตัว ช่วยเลือกสถาปัตยกรรมที่เหมาะ: (คลิก 1) Agent Runtime แนะนำ จัดการให้หมด มี session ในตัว เร็วที่สุดจาก prototype ถึง deploy (คลิก 2) Cloud Run เป็น container คุม scaling และ network เองได้มากกว่า แต่ต้องจัดการ session เอง เช่น Cloud SQL (คลิก 3) GKE คุมได้มากสุด เหมาะถ้ามี workload อื่นบน GKE อยู่แล้ว (คลิก 4) หรือ prototype อย่างเดียว ข้ามการตั้งค่า deploy ไปก่อน • ข้อมูลตรงกับสไลด์ deployment target ที่เราเห็นในช่วงที่ 4</aside>
+        <aside class="notes">จากนั้น agy อ่าน deploy skill แล้วให้เลือก deployment target พร้อมอธิบายข้อดีแต่ละตัว วันนี้เราเลือก Cloud Run: (คลิก 1) Agent Runtime จัดการให้หมด มี session ในตัว เร็วที่สุดจาก prototype ถึง deploy (คลิก 2) Cloud Run เป็น container คุม scaling และ network เองได้มากกว่า แต่ต้องจัดการ session เอง เช่น Cloud SQL (คลิก 3) GKE คุมได้มากสุด เหมาะถ้ามี workload อื่นบน GKE อยู่แล้ว (คลิก 4) หรือ prototype อย่างเดียว ข้ามการตั้งค่า deploy ไปก่อน • ข้อมูลตรงกับสไลด์ deployment target ที่เราเห็นในช่วงที่ 4</aside>
       </section>
 
       <!-- Way 2: writes the code (blog screenshot) -->
-      <section data-title="Claude writes the agent">
+      <section data-title="agy writes the agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 2 · step 3 · build</div>
             <h2 style="margin-bottom:18px">It writes the agent, following <span class="hk-grad">the skills</span></h2>
             <div class="shot-row">
-              <div class="shot" style="width:640px; height:378px"><img src="../images/agents-cli-slides/blog/29-claude-writing-code.webp" alt="Claude Code editing agent.py: bilingual Thai and English instruction, calculate_daily_calories tool, and a task list"></div>
+              <div class="agyt" style="width:640px; height:378px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-ok">● <b>Ran</b> agents-cli scaffold create weight-loss-assistant --prototype</p>
+<p class="a-ok">● <b>Edited</b> app/agent.py  <em>bilingual instruction (Thai / English)</em></p>
+<p class="a-ok">● <b>Edited</b> app/tools.py  <em>get_weather → calculate_daily_calories</em></p>
+<p class="a-ok">● <b>Ran</b> agents-cli run "I am 30, 70 kg, want to lose 5 kg"</p>
+<p class="a-tx">Tasks</p>
+<p class="a-tk a-done">  ✓ Scaffold the project</p>
+<p class="a-tk a-done">  ✓ Instruction, profile schema and calorie tool</p>
+<p class="a-tk">  ○ Eval dataset + agents-cli eval run</p>
+<p class="a-tk">  ○ pytest unit tests</p>
+<p class="a-tk">  ○ Deploy to Cloud Run</p></div></div>
               <div class="shot-col">
                 <ul class="bl">
                   <li class="fragment">Replaces the sample <code>get_weather</code> with a <code>calculate_daily_calories</code> tool</li>
@@ -3031,24 +3045,30 @@ The agent should:
             </div>
           </div>
         </div>
-        <aside class="notes">พอได้ requirement ครบ Claude Code เริ่มเขียน AI agent ตาม best practice ใน skills ของ Agents CLI • (คลิก 1) ในภาพ: ลบ tool get_weather ตัวอย่างออก เปลี่ยนเป็น calculate_daily_calories (คลิก 2) เขียน instruction สองภาษา ตอบตามภาษาที่ผู้ใช้พิมพ์ ไทยหรืออังกฤษ ไม่ปนกันในคำตอบเดียว และไม่ให้คำแนะนำทางการแพทย์ (คลิก 3) ด้านล่างมี task list: smoke test ด้วย agents-cli run, เขียนและรัน eval dataset, เพิ่ม pytest, เตรียม deploy • เป็นลำดับเดียวกับที่เราทำเองในทางที่ 1</aside>
+        <aside class="notes">พอได้ requirement ครบ agy เริ่ม scaffold และเขียน AI agent ตาม best practice ใน skills ของ Agents CLI • (คลิก 1) ในภาพ: ลบ tool get_weather ตัวอย่างออก เปลี่ยนเป็น calculate_daily_calories (คลิก 2) เขียน instruction สองภาษา ตอบตามภาษาที่ผู้ใช้พิมพ์ ไทยหรืออังกฤษ ไม่ปนกันในคำตอบเดียว และไม่ให้คำแนะนำทางการแพทย์ (คลิก 3) ด้านล่างมี task list: smoke test ด้วย agents-cli run, เขียนและรัน eval dataset, เพิ่ม pytest, เตรียม deploy • เป็นลำดับเดียวกับที่เราทำเองในทางที่ 1</aside>
       </section>
 
       <!-- Way 2: deploys (blog screenshot) -->
-      <section data-title="Claude deploys it">
+      <section data-title="agy deploys it">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 2 · step 3 · deploy</div>
             <h2 style="margin-bottom:18px">Then it runs <code style="font-size:.8em">agents-cli deploy</code> itself</h2>
-            <div class="shot" style="width:1088px; height:340px; margin-bottom:16px"><img src="../images/agents-cli-slides/blog/30-claude-deploying.webp" alt="Claude Code running agents-cli deploy for weight-loss-assistant; tasks scaffold and implement are done"></div>
-            <p class="shot-cap fragment" style="font-size:17px">Scaffold ✓ · instruction, profile schema and calorie tool ✓ · now deploying to <b>Agent Runtime</b></p>
+            <div class="agyt" style="width:1088px; height:300px; margin-bottom:16px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-ok">● <b>Ran</b> agents-cli eval run  <em>all cases pass</em></p>
+<p class="a-ok">● <b>Ran</b> agents-cli scaffold enhance . --deployment-target cloud_run --yes</p>
+<p class="a-tx">Ready to deploy weight-loss-assistant to Cloud Run (us-central1). Proceed? <em>yes</em></p>
+<p class="a-run">⠸ <b>Running</b> agents-cli deploy --project YOUR_PROJECT_ID --region us-central1</p>
+<p class="a-tx">  Building container from source …</p>
+<p class="a-tx">  Deploying revision weight-loss-assistant-00001 …</p>
+<p class="a-tk">  ○ Smoke test the deployed service</p></div></div>
+            <p class="shot-cap fragment" style="font-size:17px">Evals pass ✓ · <code>scaffold enhance</code> adds Cloud Run ✓ · asks before it deploys · now deploying to <b>Cloud Run</b></p>
           </div>
         </div>
-        <aside class="notes">ภาพนี้คือ Claude Code กำลัง deploy agent ของเราขึ้น Agent Runtime: มันรัน cd ~/weight-loss-assistant && agents-cli deploy เอง • (คลิก) งานที่เสร็จแล้ว: scaffold โปรเจกต์ weight-loss-assistant, เขียน instruction, profile schema และ calorie tool • ทั้งหมดนี้เราไม่ได้พิมพ์คำสั่งเองเลย</aside>
+        <aside class="notes">ภาพนี้คือ agy กำลัง deploy agent ของเราขึ้น Cloud Run: รัน eval ผ่าน, เพิ่ม deployment target ด้วย scaffold enhance --deployment-target cloud_run, ถามเราก่อน แล้วรัน agents-cli deploy เอง • (คลิก) งานที่เสร็จแล้ว: scaffold โปรเจกต์, instruction, profile schema, calorie tool และ eval • ทั้งหมดนี้เราไม่ได้พิมพ์คำสั่งเองเลย</aside>
       </section>
 
       <!-- Way 2: result (blog image) -->
-      <section data-title="Built by Claude Code + skills">
+      <section data-title="Built by agy + skills">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:36px 56px">
             <div class="eyebrow">Way 2 · step 4 · the result</div>
@@ -3057,10 +3077,10 @@ The agent should:
               <div class="r6-top">
                 <span class="r6-brand"><img src="../images/agents-cli-slides/logos/agents-cli.png" alt=""><code>agents-cli</code></span>
                 <b class="r6-plus">+</b>
-                <span class="r6-brand"><img src="../images/agents-cli-slides/logos/claude.png" alt=""><span>Claude Code</span></span>
+                <span class="r6-brand"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""><span>Antigravity CLI</span></span>
                 <i class="r6-sep"></i>
                 <span class="r6-by">Created by</span>
-                <span class="r6-tag cc">Claude Code</span>
+                <span class="r6-tag cc">agy</span>
                 <b class="r6-plus">+</b>
                 <span class="r6-tag skl">Agents CLI Skills</span>
               </div>
@@ -3071,7 +3091,7 @@ The agent should:
                 </div>
                 <div class="r6-term">
                   <div class="r6-bar"><i></i><i></i><i></i></div>
-                  <p class="p">&gt; Claude</p>
+                  <p class="p">&gt; agy</p>
                   <p><i class="ok">✓</i>Initializing project</p>
                   <p><i class="ok">✓</i>Installing Agents CLI skills</p>
                   <p><i class="ok">✓</i>Generating ADK agent</p>
@@ -3090,10 +3110,10 @@ The agent should:
                 <div class="r6-pipe"><div class="r6-step"><img src="../images/agents-cli-slides/result/code.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Create</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/clip.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Evaluate</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/rocket.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg><span>Deploy</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/gcloud.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg><span>Run on<br>Google Cloud</span></span></div></div>
               </div>
             </div>
-            <p class="bquote fragment" style="border-color:var(--h-yellow); margin-top:16px">Almost all of it through Claude Code and the skills. I hadn't touched the code or the command line yet!</p>
+            <p class="bquote fragment" style="border-color:var(--h-yellow); margin-top:16px">Almost all of it through agy and the skills. I hadn't touched the code or the command line yet!</p>
           </div>
         </div>
-        <aside class="notes">4.4 AI agent ที่สร้างโดย Claude Code + Agents CLI Skills: เราบอกแค่ว่า "สร้าง AI agent บน Google Cloud ให้หน่อย" Claude Code โหลด skills แล้วเริ่มโปรเจกต์ ติดตั้ง skills สร้าง ADK agent ตั้งค่า tools และรัน eval จนพร้อม deploy ได้ agent ที่มี tools, knowledge, memory แล้วไล่ไปตั้งแต่ create → evaluate → deploy → รันบน Google Cloud • (คลิก) มาถึงตรงนี้แทบตกใจ เพราะทำผ่าน Claude Code ร่วมกับ Agents CLI skills ได้แทบทั้งหมด ยังไม่ได้แตะโค้ดและ command line เลย</aside>
+        <aside class="notes">AI agent ที่สร้างโดย Antigravity CLI (agy) + Agents CLI Skills: เราบอกแค่ว่า "สร้าง AI agent บน Google Cloud ให้หน่อย" agy โหลด skills แล้วเริ่มโปรเจกต์ ติดตั้ง skills สร้าง ADK agent ตั้งค่า tools และรัน eval จนพร้อม deploy ได้ agent ที่มี tools, knowledge, memory แล้วไล่ไปตั้งแต่ create → evaluate → deploy → รันบน Google Cloud • (คลิก) มาถึงตรงนี้แทบตกใจ เพราะทำผ่าน agy ร่วมกับ Agents CLI skills ได้แทบทั้งหมด ยังไม่ได้แตะโค้ดและ command line เลย</aside>
       </section>
 
       <!-- Way 2: in the console (blog screenshot) -->
@@ -3105,7 +3125,7 @@ The agent should:
             <div class="shot" style="width:1088px; height:390px"><img src="../images/agents-cli-slides/blog/32-agent-listed.webp" alt="Deployments on Agent Runtime: weight-loss-assistant in asia-southeast1 next to my-first-agent, both using google-adk"></div>
           </div>
         </div>
-        <aside class="notes">มาทดสอบกัน เปิด Google Cloud console ที่ Agent Platform → Agents → Deployments จะเห็น AI agent ตัวใหม่ weight-loss-assistant ที่ Claude Code สร้างและ deploy ให้ (กรอบแดง) อยู่ asia-southeast1 ข้าง ๆ คือ my-first-agent ที่เราสร้างเองด้วย command line ในทางที่ 1 • ทั้งคู่ framework google-adk และเปิด telemetry ไว้</aside>
+        <aside class="notes">มาทดสอบกัน เปิด Google Cloud console ที่ Agent Platform → Agents → Deployments จะเห็น AI agent ตัวใหม่ weight-loss-assistant ที่ coding agent สร้างและ deploy ให้ (กรอบแดง ภาพนี้มาจากรอบที่ deploy บน Agent Runtime ในบทความ) อยู่ asia-southeast1 ข้าง ๆ คือ my-first-agent ที่เราสร้างเองด้วย command line ในทางที่ 1 • ทั้งคู่ framework google-adk และเปิด telemetry ไว้</aside>
       </section>
 
       <!-- Way 2: chat (blog screenshots) -->
@@ -3134,11 +3154,11 @@ The agent should:
           <div class="in" style="padding:36px 56px">
             <div class="eyebrow">Way 2 · what happens next</div>
             <h2 style="margin-bottom:22px">From prompt to a deployed <span class="hk-grad">agent</span></h2>
-            <div class="cd-row"><div class="cd-card fragment" data-fragment-index="1" style="--c:#57caff"><span class="cd-n">1</span><img src="../images/agents-cli-slides/chars/agent-thinking.webp" alt=""><b>Asks</b><p>Project location, data sources, safety guardrails</p></div><i class="cd-arr fragment" data-fragment-index="2">→</i><div class="cd-card fragment" data-fragment-index="2" style="--c:#a07cf5"><span class="cd-n">2</span><img src="../images/agents-cli-slides/chars/agent-planning.webp" alt=""><b>Suggests</b><p>Agent Runtime, Cloud Run or GKE, with trade-offs</p></div><i class="cd-arr fragment" data-fragment-index="3">→</i><div class="cd-card fragment" data-fragment-index="3" style="--c:#ffd427"><span class="cd-n">3</span><img src="../images/agents-cli-slides/chars/agent-coding.webp" alt=""><b>Builds</b><p>Scaffold + ADK code, following the skills</p></div><i class="cd-arr fragment" data-fragment-index="4">→</i><div class="cd-card fragment" data-fragment-index="4" style="--c:#5cdb6d"><span class="cd-n">4</span><img src="../images/agents-cli-slides/chars/agent-deploying.webp" alt=""><b>Ships</b><p>Evals, then deploy to Agent Runtime</p></div></div>
+            <div class="cd-row"><div class="cd-card fragment" data-fragment-index="1" style="--c:#57caff"><span class="cd-n">1</span><img src="../images/agents-cli-slides/chars/agent-thinking.webp" alt=""><b>Asks</b><p>Project location, data sources, safety guardrails</p></div><i class="cd-arr fragment" data-fragment-index="2">→</i><div class="cd-card fragment" data-fragment-index="2" style="--c:#a07cf5"><span class="cd-n">2</span><img src="../images/agents-cli-slides/chars/agent-planning.webp" alt=""><b>Suggests</b><p>Cloud Run, Agent Runtime or GKE, with trade-offs</p></div><i class="cd-arr fragment" data-fragment-index="3">→</i><div class="cd-card fragment" data-fragment-index="3" style="--c:#ffd427"><span class="cd-n">3</span><img src="../images/agents-cli-slides/chars/agent-coding.webp" alt=""><b>Builds</b><p>Scaffold + ADK code, following the skills</p></div><i class="cd-arr fragment" data-fragment-index="4">→</i><div class="cd-card fragment" data-fragment-index="4" style="--c:#5cdb6d"><span class="cd-n">4</span><img src="../images/agents-cli-slides/chars/agent-deploying.webp" alt=""><b>Ships</b><p>Evals, then deploy to Cloud Run</p></div></div>
             <div class="cd-sum fragment" data-fragment-index="5"><img src="../images/agents-cli-slides/chars/gde-architecting.webp" alt="The presenter thinking about the architecture"><p><b>Create → Evaluate → Deploy</b> almost entirely through the coding agent, without touching code or the command line. It doesn’t replace agent design: <b class="y">you still own the business logic.</b></p></div>
           </div>
         </div>
-        <aside class="notes">หลังส่ง prompt: (คลิก 1) Claude Code โหลด skills แล้วถามก่อน เช่น สร้างโปรเจกต์ที่ไหน ใช้ข้อมูลอะไร guardrail ด้านความปลอดภัย (คลิก 2) แนะนำ deployment target พร้อมข้อดีข้อเสีย (คลิก 3) เขียนโค้ดตาม best practice ใน skills (คลิก 4) ทำ eval แล้ว deploy (คลิก 5) สรุป: create → evaluate → deploy ทำผ่าน coding agent ได้แทบทั้งหมด แต่ไม่ได้มาแทนการออกแบบ agent เรายังเป็นเจ้าของ business logic</aside>
+        <aside class="notes">หลังส่ง prompt: (คลิก 1) agy โหลด skills แล้วถามก่อน เช่น สร้างโปรเจกต์ที่ไหน ใช้ข้อมูลอะไร guardrail ด้านความปลอดภัย (คลิก 2) แนะนำ deployment target พร้อมข้อดีข้อเสีย (คลิก 3) เขียนโค้ดตาม best practice ใน skills (คลิก 4) ทำ eval แล้ว deploy (คลิก 5) สรุป: create → evaluate → deploy ทำผ่าน coding agent ได้แทบทั้งหมด แต่ไม่ได้มาแทนการออกแบบ agent เรายังเป็นเจ้าของ business logic</aside>
       </section>
 
       <!-- ADK callbacks: control agent behaviour -->
