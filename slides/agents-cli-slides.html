@@ -1338,6 +1338,30 @@
     .reveal .rx-reply p code { font-size: 12px; }
     .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .reveal .rx-chips code { font: 500 13px/1.2 var(--mono); color: #fff; background: #17181b; border: 1.5px solid #a07cf5; border-radius: 999px; padding: 4px 11px; }
+    .reveal .sl-c.fragment { opacity: 1; visibility: inherit; transform: none; transition: opacity .25s, box-shadow .25s, background .25s; }
+    .sl-panel:has(.sl-c.current-fragment) .sl-c:not(.current-fragment) { opacity: .4; }
+    .reveal .sl-c.fragment.current-fragment { background: color-mix(in srgb, var(--c) 18%, #17181b); box-shadow: 0 0 0 2px var(--c); }
+    .io { display: flex; align-items: center; gap: 12px; width: 1088px; height: 318px; }
+    .io-arr { flex: none; font-style: normal; font-size: 26px; color: #57caff; }
+    .io-idea { position: relative; flex: none; width: 230px; box-sizing: border-box; padding: 22px 14px 14px; border: 2px solid #57caff; border-radius: 18px; background: color-mix(in srgb, #57caff 8%, var(--dk-card)); display: flex; flex-direction: column; align-items: center; }
+    .io-tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px; background: #4285f4; font: 700 13px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .reveal .io-idea img { height: 150px; width: auto; margin: 0; }
+    .reveal .io-idea p { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 15px; line-height: 1.35; color: #fff; }
+    .io-idea p b svg { width: 20px; height: 20px; fill: none; stroke: #ffd427; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .io-mid { position: relative; flex: 1; min-width: 0; height: 318px; }
+    .reveal p.io-bubble { position: absolute; right: 4px; top: 70px; width: 170px; margin: 0; padding: 8px 12px; border: 2px solid #57caff; border-radius: 14px; background: #10141f; font: 500 14px/1.35 var(--sans); color: #fff; text-align: center; }
+    .reveal p.io-bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; background: #10141f; border: 2px solid #57caff; border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
+    .io-term { position: absolute; left: 0; top: 40px; width: 320px; box-sizing: border-box; padding: 0 14px 12px; border: 1.5px solid #3c4a6b; border-radius: 12px; background: #0d1117; }
+    .io-bar { display: flex; align-items: center; gap: 6px; padding: 9px 0 7px; }
+    .io-bar > b { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; } .io-bar > b:nth-child(2) { background: #febc2e; } .io-bar > b:nth-child(3) { background: #28c840; }
+    .io-bar span { display: flex; align-items: center; gap: 5px; margin-left: 8px; font: 600 12px/1 var(--mono); color: #9aa0a6; }
+    .reveal .io-bar img { width: 14px; height: 14px; margin: 0; }
+    .reveal .io-term p { margin: 0; font: 400 12.5px/1.85 var(--mono); color: #e8eaed; white-space: nowrap; }
+    .reveal .io-term p.cmdl { color: #8ab4f8; }
+    .reveal .io-term p.done { color: #5cdb6d; font-weight: 600; }
+    .io-term i { font-style: normal; color: #5cdb6d; margin-right: 8px; }
+    .reveal img.io-bot { position: absolute; right: -4px; bottom: 10px; width: 176px; height: auto; margin: 0; }
+    .r6-agent.io-agent { flex: none; width: 170px; }
     html.print-pdf .cp-btn, #ov .cp-btn { display: none !important; }
     @media print { .cp-btn { display: none !important; } }
 
@@ -1791,18 +1815,31 @@
         <aside class="notes">พูดง่าย ๆ Agents CLI คือเครื่องมือที่ดูแล Agent Development Lifecycle (ADLC) ของ agent ที่สร้างด้วย ADK • (คลิก 1) Create สร้าง agent (คลิก 2) Evaluate วัดผล (คลิก 3) Deploy ส่งขึ้นจริง (คลิก 4) รันบน Google Cloud • (คลิก 5) ถ้าแตกละเอียดคือ Build → Run → Evaluate → Deploy → Observe ทุกขั้นมีคำสั่งและ skill รองรับ</aside>
       </section>
 
-      <!-- 7 skills -->
-      <section data-title="7 Agent Skills">
+      <!-- Skills inside your coding agent (blog image) -->
+      <section data-title="Skills inside your coding agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:28px 40px">
-            <div class="eyebrow" style="margin-left:16px">Agents CLI · the 7 skills</div>
-            <h2 style="margin:0 0 2px 16px">7 skills cover the whole <span class="hk-grad">lifecycle</span></h2>
-            <p class="sub" style="font-size:18px; margin:0 0 14px 16px">A versatile set of specialized skills · <code style="font-size:15px">google-agents-cli-*</code></p>
-            <div class="s7 r1"><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="3" width="10" height="8" rx="2"/><rect x="4" y="21" width="10" height="8" rx="2"/><rect x="20" y="12" width="10" height="8" rx="2"/><path d="M9 11v10M14 16h6"/></svg></span><b>Workflow</b></div><p>The playbook: development lifecycle, code preservation rules, model selection</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg>Lifecycle</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.5M14 3.5l5 5v3.5M14 3.5v5h5"/><path d="M14.5 18l2 2 4-4.5"/></svg>Code rules</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Model choice</span></div></div><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M12 9l-7 7 7 7M22 9l7 7-7 7"/></svg></span><b>ADK Code</b></div><p>Python API reference for ADK: agents, tools, orchestration, callbacks, state</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/></svg>Agents</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L12 18.9a2.1 2.1 0 0 1-3-3l7.4-7.4a4 4 0 0 1-1.9-2z"/><path d="M14.5 6.5l3-3"/></svg>Tools</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Orchestration</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a5 5 0 0 0 10 0V8"/><path d="M14 11l3-3 3 3"/></svg>Callbacks</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>State</span></div></div><div class="s7-card fragment" style="--c:#c58af9"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M21 5a6 6 0 0 0-7 8L5 22a2.5 2.5 0 0 0 4 4l9-9a6 6 0 0 0 8-7l-4 4-3-1-1-3z"/></svg></span><b>Scaffold</b></div><p>Creates the project for you: structure, config, sample code</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10l3 2.5-3 2.5M12.5 15.5h4.5"/></svg>Command</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Project</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Structure</span></div></div><div class="s7-card fragment" style="--c:#fcad70"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="4" width="24" height="26" rx="3"/><path d="M10 12h6M10 18h6M10 24h6M20 12l2 2 3-4M20 21l2 2 3-4"/></svg></span><b>Evaluation</b></div><p>Evaluation lifecycle with an LLM as the judge</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>Datasets</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V13M10 20V9M15 20V5M20 20V11"/></svg>Metrics</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg>Grade</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg>Compare</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Analyze</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l6-6 4 4 7-8"/><path d="M15.5 7.5h5v5"/></svg>Optimize</span></div></div></div>
-            <div class="s7 r2"><div class="s7-card fragment" style="--c:#57caff"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M20 5c5 1 8 4 9 9l-9 9-8-8zM12 15l-5 1-3 4 6 1M20 23l-1 5-4 3-1-6M7 25l-3 4"/></svg></span><b>Deployment</b></div><p>Ship to Agent Runtime or Cloud Run, with CI/CD and secrets</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Agent Runtime</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg>Cloud Run</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.8-4-5.5-4a4 4 0 0 0 0 8c1.7 0 3.5-1.3 5.5-4s3.8-4 5.5-4a4 4 0 0 1 0 8c-1.7 0-3.5-1.3-5.5-4z"/></svg>CI/CD</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Secrets</span></div></div><div class="s7-card fragment" style="--c:#5cdb6d"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M5 17h24M17 5c4 4 4 20 0 24M17 5c-4 4-4 20 0 24"/></svg></span><b>Publish</b></div><p>Register the agent in Gemini Enterprise for your organization</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5 4.5 8.9 9.5 9.5-5 .6-8.9 4.5-9.5 9.5-.6-5-4.5-8.9-9.5-9.5 5-.6 8.9-4.5 9.5-9.5z"/></svg>Gemini Enterprise</span></div></div><div class="s7-card fragment" style="--c:#ff7daf"><div class="s7-h"><span class="s7-ic"><svg class="si si34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 17s5-9 14-9 14 9 14 9-5 9-14 9S3 17 3 17z"/><circle cx="17" cy="17" r="4"/></svg></span><b>Observability</b></div><p>Watch it in production: Cloud Trace, Cloud Logging, third-party tools</p><div class="s7-chips"><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M7 12h11M10 18h8"/></svg>Cloud Trace</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M8 12.5v-2M10.5 12.5v-4M13 12.5v-3"/></svg>Cloud Logging</span><span><svg class="si " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H5v-3.5a2 2 0 1 0 0-4z"/></svg>Third-party</span></div></div></div>
+          <div class="in" style="padding:30px 40px">
+            <div class="eyebrow" style="margin-left:16px">Agents CLI · the 7 skills · built for agentic coding</div>
+            <h2 style="margin:0 0 16px 16px">7 skills, living inside your AI coding <span class="hk-grad">agent</span></h2>
+            <div class="sl">
+              <div class="sl-panel">
+                <div class="sl-col"><div class="sl-c fragment" data-fragment-index="1" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>workflow</b><p>Development lifecycle, code preservation rules, model selection</p></div></div><div class="sl-c fragment" data-fragment-index="2" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>adk-code</b><p>Python API reference: agents, tools, orchestration, callbacks, state</p></div></div><div class="sl-c fragment" data-fragment-index="3" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>scaffold</b><p>Project scaffolding via Agents CLI</p></div></div></div>
+                <div class="sl-mid">
+                  <img src="../images/agents-cli-slides/chars/agent-hero.webp" alt="A happy robot coding agent">
+                  <div class="sl-term"><div class="sl-bar"><b></b><b></b><b></b></div><p class="cmdl"><u>$</u> ls ~/.agents/skills</p><p><span>google-agents-cli-workflow</span><i>✓</i></p><p><span>google-agents-cli-adk-code</span><i>✓</i></p><p><span>google-agents-cli-scaffold</span><i>✓</i></p><p><span>google-agents-cli-eval</span><i>✓</i></p><p><span>google-agents-cli-deploy</span><i>✓</i></p><p><span>google-agents-cli-publish</span><i>✓</i></p><p><span>google-agents-cli-observability</span><i>✓</i></p></div>
+                  <div class="sl-c fragment" data-fragment-index="7" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>observability</b><p>Cloud Trace, Cloud Logging, third-party</p></div></div>
+                </div>
+                <div class="sl-col"><div class="sl-c fragment" data-fragment-index="4" style="--c:#5cdb6d"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M8.5 10l1.3 1.3L12 9M8.5 15l1.3 1.3L12 14M14 10h2M14 15h2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>eval</b><p>Datasets, metrics, grading, compare, optimize, LLM-as-a-judge</p></div></div><div class="sl-c fragment" data-fragment-index="5" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>deploy</b><p>Agent Runtime, Cloud Run, CI/CD, secrets</p></div></div><div class="sl-c fragment" data-fragment-index="6" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8l1.2 2.6L16 11l-2 2 .5 2.8L12 14.5 9.5 15.8 10 13l-2-2 2.8-.4z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>publish</b><p>Gemini Enterprise registration</p></div></div></div>
+              </div>
+              <div class="sl-side">
+                <div class="sl-why fragment" data-fragment-index="10" data-fragment-index="9" data-fragment-index="8" style="--c:#8ab4f8"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9.5 9l-2 1.5 2 1.5M14.5 9l2 1.5-2 1.5"/></svg></span><p>Install once into <b>Antigravity, Claude Code, Cursor or Codex</b></p></div>
+                <div class="sl-why fragment" style="--c:#57caff"><span><img src="../images/shared/logos/googlecloud.svg" alt=""></span><p>The coding agent now knows <b>how Google Cloud wants agents built</b>, not only what the LLM remembers</p></div>
+                <div class="sl-why fragment" style="--c:#5cdb6d"><span><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><p>Ask in plain language: it can <b>build, test, evaluate and deploy</b> for you</p></div>
+              </div>
+            </div>
           </div>
         </div>
-        <aside class="notes">ไล่ทีละ skill การ์ดขึ้นมาทีละใบ: (คลิก) (1) workflow คือคู่มือหลัก บอกลำดับการพัฒนา กฎการรักษาโค้ดเดิม และวิธีเลือกโมเดล skill นี้เป็นตัวพาไปยัง skill อื่น • (คลิก) (2) adk-code เอกสาร ADK สำหรับ Python ทั้ง agent, tool, multi-agent orchestration, callback และ state ทำให้ AI เขียนโค้ด ADK ได้ถูก • (คลิก) (3) scaffold สร้างโปรเจกต์ให้จากคำสั่งเดียว ได้โครงสร้าง config และโค้ดตัวอย่าง • (คลิก) (4) eval วงจรการประเมิน: dataset → metric → ให้คะแนน (LLM เป็นกรรมการ) → เปรียบเทียบ → วิเคราะห์ → optimize • (คลิก) (5) deploy ขึ้น Agent Runtime หรือ Cloud Run พร้อม CI/CD และจัดการ secrets • (คลิก) (6) publish ลงทะเบียน agent ใน Gemini Enterprise ให้คนในองค์กรใช้ • (คลิก) (7) observability ดู agent ใน production ด้วย Cloud Trace, Cloud Logging และเครื่องมือภายนอก • ทุกตัวชื่อขึ้นต้นด้วย google-agents-cli- เช็กใน Claude Code ด้วย /skills</aside>
+        <aside class="notes">Agents CLI ออกแบบมาเพื่อยุค agentic coding: มี 7 skills ครอบคลุมทั้ง lifecycle ไล่ทีละตัว (การ์ดที่กำลังพูดจะสว่าง): (คลิก 1) workflow คือคู่มือหลัก บอกลำดับการพัฒนา กฎการรักษาโค้ดเดิม และวิธีเลือกโมเดล skill นี้เป็นตัวพาไปยัง skill อื่น (คลิก 2) adk-code เอกสาร ADK สำหรับ Python ทั้ง agent, tool, multi-agent orchestration, callback และ state ทำให้ AI เขียนโค้ด ADK ได้ถูก (คลิก 3) scaffold สร้างโปรเจกต์ให้จากคำสั่งเดียว ได้โครงสร้าง config และโค้ดตัวอย่าง (คลิก 4) eval วงจรการประเมิน: dataset → metric → ให้คะแนน (LLM เป็นกรรมการ) → เปรียบเทียบ → วิเคราะห์ → optimize (คลิก 5) deploy ขึ้น Agent Runtime หรือ Cloud Run พร้อม CI/CD และจัดการ secrets (คลิก 6) publish ลงทะเบียน agent ใน Gemini Enterprise ให้คนในองค์กรใช้ (คลิก 7) observability ดู agent ใน production ด้วย Cloud Trace, Cloud Logging และเครื่องมือภายนอก • ทั้ง 7 ตัวอยู่ใน ~/.agents/skills ตามภาพ terminal ตรงกลาง • (คลิก 8) ติดตั้งครั้งเดียวเข้า AI coding agent ที่เราใช้อยู่ ทั้ง Antigravity, Claude Code, Cursor หรือ Codex (คลิก 9) พอมี skills แล้ว AI จะเข้าใจขั้นตอนสร้าง AI agent บน Google Cloud มากขึ้น ไม่ได้พึ่งแค่ความรู้ที่ LLM จำมา (คลิก 10) สั่งงานด้วยภาษาธรรมชาติ ให้ช่วยสร้าง ทดสอบ ประเมินผล ไปจนถึง deploy ได้เลย</aside>
       </section>
 
       <!-- Anatomy: workflow skill -->
@@ -1920,33 +1957,6 @@ grades each trace with metrics, and writes scores.
           </div>
         </div>
         <aside class="notes">อ่านจากซ้ายไปขวา 3 ช่วง: วางแผน, สร้างและวัดผล, ส่งขึ้นจริงและดูแล • วงสีเหลืองคือ eval loop ระหว่าง Build กับ Evaluate • (คลิก) เส้นล่าง: trace จาก production ย้อนกลับมาเป็นเคส eval ใหม่ • ขั้นตอนตาม Agents CLI 8 ขั้น: (0) ทำความเข้าใจ ตกลง spec ก่อนเขียนโค้ด (1) ดู sample ที่ใกล้เคียง (2) scaffold โปรเจกต์ (3) build และทดสอบเร็ว ๆ ด้วย run หรือ playground (4) evaluate ขั้นสำคัญที่สุด (5) deploy (6) publish ไป Gemini Enterprise ถ้าต้องการ (7) observe ใน production • ขั้น eval ปกติต้องวนแก้ 5–10 รอบขึ้นไป เป็นเรื่องปกติ</aside>
-      </section>
-
-      <!-- Skills inside your coding agent (blog image) -->
-      <section data-title="Skills inside your coding agent">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 40px">
-            <div class="eyebrow" style="margin-left:16px">Built for agentic coding</div>
-            <h2 style="margin:0 0 16px 16px">The skills live inside your AI coding <span class="hk-grad">agent</span></h2>
-            <div class="sl">
-              <div class="sl-panel">
-                <div class="sl-col"><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>workflow</b><p>Development lifecycle, code preservation rules, model selection</p></div></div><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>adk-code</b><p>Python API reference: agents, tools, orchestration, callbacks, state</p></div></div><div class="sl-c" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>scaffold</b><p>Project scaffolding via Agents CLI</p></div></div></div>
-                <div class="sl-mid">
-                  <img src="../images/agents-cli-slides/chars/agent-hero.webp" alt="A happy robot coding agent">
-                  <div class="sl-term"><div class="sl-bar"><b></b><b></b><b></b></div><p class="cmdl"><u>$</u> ls ~/.agents/skills</p><p><span>google-agents-cli-workflow</span><i>✓</i></p><p><span>google-agents-cli-adk-code</span><i>✓</i></p><p><span>google-agents-cli-scaffold</span><i>✓</i></p><p><span>google-agents-cli-eval</span><i>✓</i></p><p><span>google-agents-cli-deploy</span><i>✓</i></p><p><span>google-agents-cli-publish</span><i>✓</i></p><p><span>google-agents-cli-observability</span><i>✓</i></p></div>
-                  <div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>observability</b><p>Cloud Trace, Cloud Logging, third-party</p></div></div>
-                </div>
-                <div class="sl-col"><div class="sl-c" style="--c:#5cdb6d"><span class="sl-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M8.5 10l1.3 1.3L12 9M8.5 15l1.3 1.3L12 14M14 10h2M14 15h2"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>eval</b><p>Datasets, metrics, grading, compare, optimize, LLM-as-a-judge</p></div></div><div class="sl-c" style="--c:#57caff"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>deploy</b><p>Agent Runtime, Cloud Run, CI/CD, secrets</p></div></div><div class="sl-c" style="--c:#a07cf5"><span class="sl-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8l1.2 2.6L16 11l-2 2 .5 2.8L12 14.5 9.5 15.8 10 13l-2-2 2.8-.4z"/></svg></span><div><small class="sl-pre">google-agents-cli-</small><b>publish</b><p>Gemini Enterprise registration</p></div></div></div>
-              </div>
-              <div class="sl-side">
-                <div class="sl-why fragment" style="--c:#8ab4f8"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9.5 9l-2 1.5 2 1.5M14.5 9l2 1.5-2 1.5"/></svg></span><p>Install once into <b>Antigravity, Claude Code, Cursor or Codex</b></p></div>
-                <div class="sl-why fragment" style="--c:#57caff"><span><img src="../images/shared/logos/googlecloud.svg" alt=""></span><p>The coding agent now knows <b>how Google Cloud wants agents built</b>, not only what the LLM remembers</p></div>
-                <div class="sl-why fragment" style="--c:#5cdb6d"><span><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><p>Ask in plain language: it can <b>build, test, evaluate and deploy</b> for you</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">จุดที่น่าสนใจ: Agents CLI ออกแบบมาเพื่อยุค agentic coding โดยเฉพาะ • (คลิก 1) มาพร้อม Agent Skills ที่ติดตั้งเข้า AI coding agent ที่เราใช้อยู่ได้เลย ทั้ง Antigravity, Claude Code, Cursor หรือ Codex • (คลิก 2) พอมี skills แล้ว AI จะเข้าใจขั้นตอนสร้าง AI agent บน Google Cloud มากขึ้น ไม่ได้พึ่งแค่ความรู้ที่ LLM จำมา • (คลิก 3) สั่งงานด้วยภาษาธรรมชาติ ให้ช่วยสร้าง ทดสอบ ประเมินผล ไปจนถึง deploy ได้เลย</aside>
       </section>
 
       <!-- The website: one prompt to start -->
@@ -2794,17 +2804,41 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
       <!-- Way 2 hook (blog image) -->
       <section data-title="Let's let AI build it">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 2 · Claude Code + Agents CLI skills</div>
-            <h2 style="margin-bottom:18px">Your idea in, a deployed <span class="hk-grad">agent out</span></h2>
-            <div class="shot light" style="width:626px; height:300px; margin-bottom:20px"><img src="../images/agents-cli-slides/blog/24-ai-builds-agent.webp" alt="Your idea goes to Claude, which runs agents create and deploys an AI agent with tools, knowledge and memory"></div>
-            <div class="grid g2" style="width:1088px; gap:22px">
+          <div class="in" style="padding:34px 56px">
+            <div class="eyebrow">Way 2 · Antigravity CLI (agy) + Agents CLI skills</div>
+            <h2 style="margin-bottom:16px">Your idea in, a deployed <span class="hk-grad">agent out</span></h2>
+            <div class="io">
+              <div class="io-idea">
+                <span class="io-tag">Your idea</span>
+                <img src="../images/agents-cli-slides/chars/gde-problem.webp" alt="The presenter thinking about an idea">
+                <p><b><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b>“Build me an agent that plans a Laos trip…”</p>
+              </div>
+              <i class="io-arr">→</i>
+              <div class="io-mid">
+                <p class="io-bubble">เดี๋ยวผมช่วยสร้าง AI Agent ให้คุณครับ!</p>
+                <div class="io-term">
+                  <div class="io-bar"><b></b><b></b><b></b><span><img src="../images/agents-cli-slides/logos/antigravity.png" alt="">agy</span></div>
+                  <p class="cmdl">&gt; Build me an agent that…</p><p><i>✓</i>Reading Agents CLI skills</p><p><i>✓</i>Scaffolding the agent</p><p><i>✓</i>Writing tools and code</p><p><i>✓</i>Running evals</p><p><i>✓</i>Deploying to Cloud Run</p>
+                  <p class="done">AI Agent is ready! 🎉</p>
+                </div>
+                <img class="io-bot" src="../images/agents-cli-slides/chars/agent-coding.webp" alt="A robot coding agent at a laptop">
+              </div>
+              <i class="io-arr">→</i>
+              <div class="r6-agent io-agent">
+                <span class="r6-agent-h">AI Agent</span>
+                <img src="../images/agents-cli-slides/result/head.webp" alt="">
+                <span class="r6-row"><svg class="r6-a t" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L12 18.9a2.1 2.1 0 0 1-3-3l7.4-7.4a4 4 0 0 1-1.9-2z"/></svg>Tools</span>
+                <span class="r6-row"><svg class="r6-a k" viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></svg>Knowledge</span>
+                <span class="r6-row"><svg class="r6-a m" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>Memory</span>
+              </div>
+            </div>
+            <div class="grid g2" style="width:1088px; gap:22px; margin-top:16px">
               <div class="pc fragment" style="padding:14px 18px; font-size:17px"><b>Way 1:</b> you remember each command and the order: create, code, test, eval, deploy</div>
-              <div class="pc green fragment" style="padding:14px 18px; font-size:17px"><b>Way 2:</b> describe the agent. Claude Code picks the skills and runs <code>agents-cli</code> for you</div>
+              <div class="pc green fragment" style="padding:14px 18px; font-size:17px"><b>Way 2:</b> describe the agent. <b>agy</b> picks the skills and runs <code>agents-cli</code> for you</div>
             </div>
           </div>
         </div>
-        <aside class="notes">มาให้ AI ช่วยสร้าง AI Agent กันเถอะ • (คลิก 1) ที่ผ่านมาเราต้องรันคำสั่ง Agents CLI เองทีละขั้น ทั้งสร้างโปรเจกต์ เขียนโค้ด ทดสอบ ประเมินผล deploy ถึงจะไม่ซับซ้อน แต่ก็ต้องจำคำสั่งและลำดับ • (คลิก 2) Agents CLI มาพร้อม skills ที่ติดตั้งใน Claude Code, Gemini CLI, Cursor หรือ Codex ได้ ตัวอย่างนี้ใช้ Claude Code สร้าง agent ตั้งแต่ต้น โดยแทบไม่ต้องพิมพ์คำสั่ง agents-cli เองเลย</aside>
+        <aside class="notes">มาให้ AI ช่วยสร้าง AI Agent กันเถอะ: เราแค่บอกไอเดีย Antigravity CLI (agy) ที่มี Agents CLI skills จะอ่าน skills, scaffold, เขียนโค้ดและ tools, รัน eval แล้ว deploy ขึ้น Cloud Run ให้ ได้ agent ที่มี tools, knowledge และ memory • (คลิก 1) ที่ผ่านมาเราต้องรันคำสั่ง Agents CLI เองทีละขั้น ทั้งสร้างโปรเจกต์ เขียนโค้ด ทดสอบ ประเมินผล deploy ถึงจะไม่ซับซ้อน แต่ก็ต้องจำคำสั่งและลำดับ • (คลิก 2) Agents CLI มาพร้อม skills ที่ติดตั้งใน Antigravity, Claude Code, Cursor หรือ Codex ได้ ตัวอย่างวันนี้ใช้ agy สร้าง agent ตั้งแต่ต้น โดยแทบไม่ต้องพิมพ์คำสั่ง agents-cli เองเลย</aside>
       </section>
 
       <!-- Antigravity: app, IDE and CLI -->
