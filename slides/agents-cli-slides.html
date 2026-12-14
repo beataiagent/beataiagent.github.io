@@ -1621,25 +1621,13 @@
           <li class="c2"><b>02</b><div><strong>Meet Agents CLI</strong><span>Command line + Agent Skills · two ways to use it</span></div></li>
           <li class="c3"><b>03</b><div><strong>Build &amp; evaluate</strong><span>Way 1 · login, create, playground, eval</span></div></li>
           <li class="c4"><b>04</b><div><strong>Deploy, publish &amp; observe</strong><span>Way 1 · Terraform, deploy, traces</span></div></li>
-          <li class="c5"><b>05</b><div><strong>Let AI build your agent</strong><span>Way 2 · Claude Code + Agents CLI skills</span></div></li>
+          <li class="c5"><b>05</b><div><strong>Let AI build your agent</strong><span>Way 2 · Antigravity CLI + Agents CLI skills</span></div></li>
         </ol>
         <div class="agd-qr">
           <img src="../images/agents-cli-slides/qr-slides.svg" alt="QR code: open these slides">
           <b>Scan to get the slides</b>
         </div>
-        <aside class="notes">วันนี้มี 5 ช่วง เล่าตามบทความ "ใช้ AI ช่วยสร้าง AI Agent ด้วย Google Cloud Agents CLI": (1) AI เขียนโค้ดให้เราได้แล้ว แล้วสร้าง agent ให้ได้ไหม และช่องว่างระหว่าง prototype กับ production (2) รู้จัก Agents CLI = Command Line + Agent Skills และวิธีใช้ 2 แบบ (3) ทางที่ 1 ลงมือผ่าน terminal: login, create, playground, eval (4) ทางที่ 1 ต่อ: สร้าง infra ด้วย Terraform, deploy ขึ้น Agent Runtime, publish และ observe (5) ทางที่ 2 ให้ Claude Code + Agents CLI skills สร้าง agent ให้ทั้งตัว ตั้งแต่ create ถึง deploy</aside>
-      </section>
-
-      <!-- AI agent architecture -->
-      <section data-title="AI agent architecture">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:34px 56px">
-            <div class="eyebrow">Before we start · how an AI agent works</div>
-            <h2 style="margin-bottom:18px">AI agent <span class="hk-grad">architecture</span></h2>
-            <svg class="ds aa-arch" viewBox="0 0 1088 474" width="1088" height="474" role="img" aria-label="AI agent architecture: the user talks to an AI agent, which uses memory and an LLM; the LLM picks tools, MCP, APIs or skills, or answers directly; the agent acts, checks if the question is answered, plans again if not, and returns the answer if yes"><defs><marker id="aa-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#9aa0a6;stroke:none"/></marker><marker id="aa-gs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:#9aa0a6;stroke:none"/></marker><marker id="aa-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#57caff;stroke:none"/></marker><marker id="aa-bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:#57caff;stroke:none"/></marker><marker id="aa-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ffd427;stroke:none"/></marker><marker id="aa-ys" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:#ffd427;stroke:none"/></marker></defs><g><rect x="0" y="200" width="112" height="52" rx="12" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="56.0" y="232.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">User</text><path d="M112 226.0 L150 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="152" y="200" width="150" height="52" rx="12" style="fill:#16303d;stroke:#57caff;stroke-width:2"/><image href="../images/shared/logos/adk.png" x="162" y="209" width="34" height="34"/><text x="204" y="223" style="fill:#e8eaed;font-size:17px;font-weight:500">AI Agent</text><text x="204" y="241" style="fill:#9aa0a6;font-size:12.5px">built with ADK</text><path d="M302 226.0 L340 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="342" y="200" width="160" height="52" rx="12" style="fill:#16303d;stroke:#57caff;stroke-width:2"/><text x="422.0" y="223.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">LLM</text><text x="422.0" y="241.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">the model decides</text></g><g class="fragment" data-fragment-index="1"><rect x="170" y="112" width="114" height="40" rx="10" style="fill:#202124;stroke:#5f6368;stroke-width:2"/><text x="227.0" y="138.0" text-anchor="middle" style="fill:#bdc1c6;font-size:17px;font-weight:500">Memory</text><path d="M227 155 L227 197" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)" marker-start="url(#aa-gs)"/><rect x="40" y="20" width="130" height="52" rx="10" style="fill:#202124;stroke:#5f6368;stroke-width:2"/><text x="105.0" y="43.0" text-anchor="middle" style="fill:#bdc1c6;font-size:17px;font-weight:500">Short-term</text><text x="105.0" y="61.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">this session</text><rect x="284" y="20" width="130" height="52" rx="10" style="fill:#202124;stroke:#5f6368;stroke-width:2"/><text x="349.0" y="43.0" text-anchor="middle" style="fill:#bdc1c6;font-size:17px;font-weight:500">Long-term</text><text x="349.0" y="61.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">across sessions</text><path d="M205 112 L140 75" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><path d="M250 112 L314 75" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/></g><g class="fragment" data-fragment-index="2"><rect x="346" y="112" width="72" height="40" rx="10" style="fill:#202124;stroke:#5f6368;stroke-width:2"/><text x="382.0" y="138.0" text-anchor="middle" style="fill:#bdc1c6;font-size:17px;font-weight:500">Gemma</text><rect x="426" y="112" width="72" height="40" rx="10" style="fill:#202124;stroke:#5f6368;stroke-width:2"/><text x="462.0" y="138.0" text-anchor="middle" style="fill:#bdc1c6;font-size:17px;font-weight:500">Gemini</text><path d="M382 152 L402 197" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><path d="M462 152 L444 197" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/></g><g class="fragment" data-fragment-index="3"><path d="M502 226.0 L540 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><path d="M540 42 V300 H836 V42" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><path d="M540 42.0 L576 42.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="578" y="22" width="220" height="40" rx="10" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="688.0" y="48.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">3rd-party APIs</text><path d="M798 42.0 L836 42.0" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><path d="M540 94.0 L576 94.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="578" y="74" width="220" height="40" rx="10" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="688.0" y="100.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">MCP tools</text><path d="M798 94.0 L836 94.0" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><path d="M540 152.0 L576 152.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="578" y="126" width="220" height="52" rx="10" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="688.0" y="149.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Function tools</text><text x="688.0" y="167.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">e.g. Google Search, code</text><path d="M798 152.0 L836 152.0" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><path d="M540 226.0 L576 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="578" y="200" width="220" height="52" rx="10" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="688.0" y="223.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Skills</text><text x="688.0" y="241.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">SkillToolset · loaded on demand</text><path d="M798 226.0 L836 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2"/><text x="688.0" y="292" text-anchor="middle" style="fill:#9aa0a6;font-size:13px;font-weight:400">or answer directly</text><path d="M836 226.0 L878 226.0" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><rect x="880" y="200" width="140" height="52" rx="12" style="fill:#16303d;stroke:#57caff;stroke-width:2"/><text x="950.0" y="223.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Action</text><text x="950.0" y="241.0" text-anchor="middle" style="fill:#9aa0a6;font-size:12.5px">run the step</text></g><g class="fragment" data-fragment-index="4"><path d="M950 252 L950 304" style="fill:none;stroke:#9aa0a6;stroke-width:2" marker-end="url(#aa-g)"/><path d="M950 306 L1032 352 L950 398 L868 352z" style="fill:#17181b;stroke:#e8eaed;stroke-width:2"/><text x="950" y="358" text-anchor="middle" style="fill:#e8eaed;font-size:16px;font-weight:500">Answered?</text><path d="M868 352 L766 352" style="fill:none;stroke:#57caff;stroke-width:2" marker-end="url(#aa-b)"/><text x="820" y="342" text-anchor="middle" style="fill:#57caff;font-size:15px;font-weight:500">No</text><rect x="480" y="328" width="284" height="48" rx="12" style="fill:#16303d;stroke:#57caff;stroke-width:2"/><text x="622.0" y="358.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Planning</text><text x="622" y="396" text-anchor="middle" style="fill:#9aa0a6;font-size:13px;font-weight:400">Reflection · chain of thought · subgoal decomposition</text><path d="M480 352 L227 352 L227 255" style="fill:none;stroke:#57caff;stroke-width:2" marker-end="url(#aa-b)"/></g><g class="fragment" data-fragment-index="5"><path d="M950 398 L950 432 L766 432" style="fill:none;stroke:#ffd427;stroke-width:2" marker-end="url(#aa-y)"/><text x="964" y="424" text-anchor="start" style="fill:#ffd427;font-size:15px;font-weight:500">Yes</text><rect x="480" y="408" width="284" height="48" rx="12" style="fill:#16303d;stroke:#57caff;stroke-width:2"/><text x="622.0" y="438.0" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Return the answer</text><path d="M480 432 L56 432 L56 255" style="fill:none;stroke:#ffd427;stroke-width:2" marker-end="url(#aa-y)"/></g></svg>
-          </div>
-        </div>
-        <aside class="notes">โครงสร้างของ AI agent: ผู้ใช้ส่งคำขอให้ AI agent (ที่เราจะสร้างด้วย ADK) agent ส่งต่อให้ LLM ตัดสินใจ • (คลิก 1) Memory: short-term คือสิ่งที่คุยกันใน session นี้ long-term คือความจำข้าม session เช่น Memory Bank • (คลิก 2) LLM ที่ใช้ได้ เช่น Gemini หรือ Gemma • (คลิก 3) LLM เลือกว่าจะใช้อะไร: เรียก 3rd-party API, MCP tools, function tools อย่าง Google Search หรือรันโค้ด, หรือโหลด skill ผ่าน SkillToolset ตอนที่ต้องใช้ หรือจะตอบเลยก็ได้ แล้ว agent ก็ลงมือทำ (Action) • (คลิก 4) เช็กว่าตอบคำถามได้หรือยัง ถ้ายัง ก็วางแผนใหม่ (reflection, chain of thought, แตกเป็นเป้าหมายย่อย) แล้ววนกลับไปที่ agent • (คลิก 5) ถ้าได้แล้ว ส่งคำตอบกลับให้ผู้ใช้ • ทุกส่วนในภาพนี้มีใน ADK และ Agents CLI ช่วยให้ coding agent ประกอบมันเข้าด้วยกันได้ถูกต้อง</aside>
+        <aside class="notes">วันนี้มี 5 ช่วง เล่าตามบทความ "ใช้ AI ช่วยสร้าง AI Agent ด้วย Google Cloud Agents CLI": (1) AI เขียนโค้ดให้เราได้แล้ว แล้วสร้าง agent ให้ได้ไหม และช่องว่างระหว่าง prototype กับ production (2) รู้จัก Agents CLI = Command Line + Agent Skills และวิธีใช้ 2 แบบ (3) ทางที่ 1 ลงมือผ่าน terminal: login, create, playground, eval (4) ทางที่ 1 ต่อ: สร้าง infra ด้วย Terraform, deploy ขึ้น Agent Runtime, publish และ observe (5) ทางที่ 2 ให้ Antigravity CLI (agy) + Agents CLI skills สร้าง agent ให้ทั้งตัว ตั้งแต่ create ถึง deploy</aside>
       </section>
 
       <!-- Section 01 -->
@@ -1691,48 +1679,6 @@
           </div>
         </div>
         <aside class="notes">เปิดเรื่องตามบทความ: ทุกวันนี้นักพัฒนาหลายคนเปิด Antigravity, Cursor, Claude Code หรือ AI coding assistant ทิ้งไว้ตลอดเวลา ใช้เขียนโค้ด สร้าง unit test ไปจนถึง refactor (คลิก 1) • (คลิก 2) แต่ถ้าเรากำลังจะสร้าง AI Agent เองล่ะ ยังต้องทำทุกอย่างเองอยู่ไหม ในยุคที่ AI เขียนโค้ดได้ ก็ถึงเวลาให้ AI ช่วยสร้าง AI Agent บ้าง • (คลิก 3) งาน Google Cloud Next '26 วันที่ 22 เม.ย. 2026 Google เปิดตัว Agents CLI ใช้ได้ 2 แบบ คือเราสั่งเอง หรือให้ AI ใช้เป็น tools เพื่อสร้าง agent ให้เรา • วันนี้จะพาไปรู้จักและลองใช้จริงทั้ง 2 แบบ</aside>
-      </section>
-
-      <!-- The old way: building an agent used to take long -->
-      <section data-title="The old way">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Before Agents CLI → now</div>
-            <h2 style="margin-bottom:20px">Building an agent used to take a <span class="hk-grad">long time</span></h2>
-            <div class="shot-row" style="gap:28px; align-items:stretch">
-              <div class="bn">
-                <div class="bn-boxes">
-                  <div class="bn-box before fragment" data-fragment-index="1">
-                    <div class="bn-h"><span class="bn-pill">Before</span><small>Building an agent took a long time</small></div>
-                    <div class="bn-body">
-                      <div class="bn-chips"><span><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>Write code</span><span><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M4 12h3M11 12h9"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/><circle cx="9" cy="12" r="0.01"/></svg>Tune prompts</span><span><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></svg>Learn the framework</span></div>
-                      <div class="bn-scene"><img src="../images/agents-cli-slides/oldway/before.webp" alt="A stressed developer at a laptop surrounded by notes"><i class="bn-note y">Try ↻</i><i class="bn-note p">Retry ↻</i></div>
-                    </div>
-                  </div>
-                  <div class="bn-box now fragment" data-fragment-index="2">
-                    <div class="bn-h"><span class="bn-pill">Now</span><small>With Agents CLI + skills, it’s fast and focused</small></div>
-                    <div class="bn-bubble"><svg viewBox="0 0 24 24"><path d="M6 8l4 4-4 4M12.5 16.5h5.5"/></svg><div><b>Agents CLI + skills</b><small>AI handles the busywork</small></div></div>
-                    <div class="bn-scene wide"><img src="../images/agents-cli-slides/oldway/now.webp" alt="A relaxed developer while a robot on screen does the work"><div class="bn-flow"><span><svg viewBox="0 0 24 24"><path d="M4 12a8 7 0 1 1 3.5 5.8L4 19l1-3.3A6.8 6.8 0 0 1 4 12z"/></svg>Describe</span><i>→</i><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Review</span><i>→</i><span><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg>Ship</span></div></div>
-                  </div>
-                </div>
-              </div>
-              <div class="ow">
-                <div class="ow-before fragment" data-fragment-index="1" style="display:flex; flex-direction:column; gap:16px">
-                <p class="ow-tag b">Before · time spent</p>
-                <div class="ow-row"><span>Writing the code</span><div class="ow-track"><i class="b" style="left:0; width:48%"></i></div></div>
-                <div class="ow-row"><span>Prompt tuning <em>↻ try, retry</em></span><div class="ow-track"><i class="b loop" style="left:22%; width:58%"></i></div></div>
-                <div class="ow-row"><span>Learning the framework</span><div class="ow-track"><i class="b" style="left:0; width:100%"></i></div></div>
-                <div class="ow-axis">time →</div>
-                </div>
-                <div class="ow-now fragment" data-fragment-index="2">
-                  <p class="ow-tag g">Now · Agents CLI + skills</p>
-                  <div class="ow-row"><span>Describe → review → ship</span><div class="ow-track"><i class="g" style="left:0; width:26%"></i></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">(คลิก 1) สมัยก่อนการจะสร้าง agent สักตัวใช้เวลานานมาก (ภาพซ้ายฝั่ง BEFORE และแถบสีชมพูด้านขวา): ต้องเขียนโค้ดเองทั้ง tool การต่อแต่ละส่วน session และสคริปต์ deploy • ต้อง prompt tuning ลอง แก้ ทดสอบ วนซ้ำไม่จบ • และต้องทำความเข้าใจโครงสร้างของ agent framework ทั้ง agent, tool, callback, runner และอ่านเอกสารอีกเยอะ ซึ่งต้องทำไปตลอดทาง • (คลิก 2) ตอนนี้ (ภาพฝั่ง NOW และแถบสีเขียว) มี Agents CLI กับ skills ให้ AI รับงานซ้ำ ๆ ไป เราแค่ describe อธิบายสิ่งที่ต้องการ → review ตรวจผล → ship ส่งขึ้นจริง ใช้เวลาสั้นลงมาก • แต่ยังต้องเข้าใจ concept ของ framework อยู่ ซึ่งจะกลับมาพูดอีกทีใน Final thoughts ตอนท้าย</aside>
       </section>
 
       <!-- Meme: us, now -->
@@ -1860,308 +1806,6 @@
         <aside class="notes">Agents CLI ออกแบบมาเพื่อยุค agentic coding: มี 7 skills ครอบคลุมทั้ง lifecycle ไล่ทีละตัว (การ์ดที่กำลังพูดจะสว่าง): (คลิก 1) workflow คือคู่มือหลัก บอกลำดับการพัฒนา กฎการรักษาโค้ดเดิม และวิธีเลือกโมเดล skill นี้เป็นตัวพาไปยัง skill อื่น (คลิก 2) adk-code เอกสาร ADK สำหรับ Python ทั้ง agent, tool, multi-agent orchestration, callback และ state ทำให้ AI เขียนโค้ด ADK ได้ถูก (คลิก 3) scaffold สร้างโปรเจกต์ให้จากคำสั่งเดียว ได้โครงสร้าง config และโค้ดตัวอย่าง (คลิก 4) eval วงจรการประเมิน: dataset → metric → ให้คะแนน (LLM เป็นกรรมการ) → เปรียบเทียบ → วิเคราะห์ → optimize (คลิก 5) deploy ขึ้น Agent Runtime หรือ Cloud Run พร้อม CI/CD และจัดการ secrets (คลิก 6) publish ลงทะเบียน agent ใน Gemini Enterprise ให้คนในองค์กรใช้ (คลิก 7) observability ดู agent ใน production ด้วย Cloud Trace, Cloud Logging และเครื่องมือภายนอก • ทั้ง 7 ตัวอยู่ใน ~/.agents/skills ตามภาพ terminal ตรงกลาง • (คลิก 8) ติดตั้งครั้งเดียวเข้า AI coding agent ที่เราใช้อยู่ ทั้ง Antigravity, Claude Code, Cursor หรือ Codex (คลิก 9) พอมี skills แล้ว AI จะเข้าใจขั้นตอนสร้าง AI agent บน Google Cloud มากขึ้น ไม่ได้พึ่งแค่ความรู้ที่ LLM จำมา (คลิก 10) สั่งงานด้วยภาษาธรรมชาติ ให้ช่วยสร้าง ทดสอบ ประเมินผล ไปจนถึง deploy ได้เลย</aside>
       </section>
 
-      <!-- Anatomy: workflow skill -->
-      <section data-title="Anatomy of a skill: workflow">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow" target="_blank" rel="noopener">Inside one skill · google-agents-cli-workflow on GitHub ↗</a>
-            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">workflow</span></h2>
-            <div class="shot-row" style="gap:24px; align-items:flex-start">
-              <div style="width:470px; flex:none; display:grid; gap:12px">
-                <div class="pc ftree" style="width:470px; box-sizing:border-box; font-size:14.5px; line-height:1.65; padding:12px 18px">
-<div class="d">google-agents-cli-workflow/</div>
-<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>the stage plan · 111 lines</em></div>
-<div><i>└── </i><span class="d">references/</span></div>
-<div><i>    ├── </i><span class="f-gen">design.md</span><em>interview rounds, spec</em></div>
-<div><i>    └── </i><span class="f-gen">extension.md</span><em>other frameworks</em></div>
-                </div>
-                <div class="wf2 fragment"><p class="wf2-h">The conductor: one stage, one skill</p><div class="wf2-r me"><b>1</b><span>Detect language &amp; framework</span><code>this one</code></div><div class="wf2-r me"><b>2</b><span>Design &amp; spec</span><code>this one + design.md</code></div><div class="wf2-r"><b>3</b><span>Scaffold</span><code>scaffold</code></div><div class="wf2-r"><b>4</b><span>Build</span><code>adk-code</code></div><div class="wf2-r"><b>5</b><span>Evaluate</span><code>eval</code></div><div class="wf2-r"><b>6</b><span>Deploy, infra, CI/CD</span><code>deploy</code></div><div class="wf2-r"><b>7</b><span>Publish</span><code>publish</code></div><div class="wf2-r"><b>8</b><span>Observe</span><code>observability</code></div></div>
-              </div>
-              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:13.5px"><code class="language-plaintext nohighlight" data-trim>
----
-name: google-agents-cli-workflow
-description: >
-  Plans and builds new agents with agents-cli,
-  in ADK or a framework with an agents-cli
-  extension. Use when the user wants to build
-  a new agent, even with no framework named;
-  add memory, document search, OAuth, human
-  approval, moderation or a schedule; resume
-  from .agents-cli-spec.md; run it locally ...
-metadata:
-  author: Google
-  version: 1.17.0
----
-
-# Build an agent with agents-cli
-
-Work through the stages in order. At the start
-of each stage, call the Skill tool with the
-skill in its row.
-              </code></pre>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">skill หนึ่งตัวคือโฟลเดอร์ธรรมดา เริ่มจาก skill หลัก google-agents-cli-workflow (กดป้ายด้านบนเพื่อเปิดบน GitHub) • โครงสร้างเล็กมาก: SKILL.md ประมาณ 111 บรรทัด และ references/ มี design.md (คู่มือสัมภาษณ์ผู้ใช้เป็นรอบ ๆ แล้วเขียน spec) กับ extension.md (ถ้าใช้ framework อื่นที่ไม่ใช่ ADK) • description บอกว่าใช้เมื่อผู้ใช้อยากสร้าง agent ใหม่ หรือเพิ่ม memory, document search, OAuth ฯลฯ • (คลิก) หัวใจคือตารางขั้นตอน: workflow เป็นวาทยกร แต่ละขั้นจะเรียก skill ที่ถูกต้อง: ตรวจภาษา/framework และออกแบบ spec ทำเอง, scaffold ใช้ skill scaffold, build ใช้ adk-code, evaluate ใช้ eval, deploy ใช้ deploy, publish และ observability ตามลำดับ และจะไม่ scaffold จนกว่าผู้ใช้อนุมัติ spec</aside>
-      </section>
-      <!-- Anatomy of a skill (real google-agents-cli-eval files) -->
-      <section data-title="Anatomy of a skill">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <a class="eyebrow" href="https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-eval" target="_blank" rel="noopener">Inside one skill · google-agents-cli-eval on GitHub ↗</a>
-            <h2 style="margin-bottom:16px">Anatomy of a skill: <span class="hk-grad">eval</span></h2>
-            <div class="shot-row" style="gap:26px">
-              <div style="width:430px; flex:none; display:grid; gap:16px">
-                <div class="pc ftree" style="width:430px; box-sizing:border-box; font-size:15px; line-height:1.75; padding:16px 20px">
-<div class="d">google-agents-cli-eval/</div>
-<div><i>├── </i><span style="color:var(--h-yellow); font-weight:500">SKILL.md</span><em>required</em></div>
-<div><i>├── </i><span class="d">references/</span><em>read only when needed</em></div>
-<div><i>│   ├── </i><span class="f-gen">metrics-guide.md</span></div>
-<div><i>│   ├── </i><span class="f-gen">dataset_schema.md</span></div>
-<div><i>│   ├── </i><span class="f-gen">hillclimb.md</span></div>
-<div><i>│   └── </i><span class="f-gen">user-simulation.md … (7 files)</span></div>
-<div style="opacity:.6"><i>├── </i><span class="d">scripts/</span><em>optional · code it can run</em></div>
-<div style="opacity:.6"><i>└── </i><span class="d">assets/</span><em>optional · templates, files</em></div>
-                </div>
-                <div class="fragment" style="display:grid; gap:10px; font-size:17px; line-height:1.4; color:var(--dk-sub)">
-                  <p><b style="color:var(--h-yellow)">description</b> decides <b style="color:#fff">when</b> the skill loads</p>
-                  <p><b style="color:#fff">The body</b> says <b style="color:#fff">how</b>: steps, rules, commands</p>
-                  <p><b style="color:#fff">references/</b> keep it short: details load on demand</p>
-                </div>
-              </div>
-              <pre data-label="SKILL.md" style="flex:1; min-width:0; font-size:14px"><code class="language-plaintext nohighlight" data-trim>
----
-name: google-agents-cli-eval
-description: >
-  Evaluates agents with agents-cli: eval cases,
-  LLM-judge metrics, scores and the fix loop.
-  Use when the user wants to evaluate or test
-  the agent's answers, write eval cases, measure
-  hallucination or tool use, compare runs after
-  a change, group failures, or auto-tune its
-  instructions.
-metadata:
-  author: Google
-  version: 1.17.0
-  requires:
-    bins: [agents-cli]
----
-
-# Agent evaluation
-
-An eval runs the agent over a dataset of cases,
-grades each trace with metrics, and writes scores.
-</code></pre>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">อีกตัวอย่างคือ skill จริงที่ติดตั้งในเครื่องเรา google-agents-cli-eval (กดป้ายด้านบนเพื่อเปิดบน GitHub) • ไฟล์ที่ต้องมีคือ SKILL.md ส่วนบนเป็น frontmatter มี name และ description ด้านล่างเป็นเนื้อหาว่าทำงานยังไง • references/ เก็บรายละเอียดเช่น metrics-guide, dataset_schema ที่ AI จะเปิดอ่านเฉพาะตอนต้องใช้ ส่วน scripts/ และ assets/ เป็นแบบ optional skill นี้ไม่มี • (คลิก) จุดสำคัญ: description เป็นตัวตัดสินว่า AI จะโหลด skill นี้เมื่อไหร่ เช่นเมื่อเราพูดว่า "evaluate my ADK agent" และบอกด้วยว่าเมื่อไหร่ไม่ควรใช้ ส่วน body บอกวิธีทำ และ references ทำให้ SKILL.md สั้น โหลดรายละเอียดเมื่อจำเป็น ประหยัด context</aside>
-      </section>
-
-      <!-- Lifecycle -->
-      <section data-title="The agent lifecycle">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <div class="pg-eyebrow" style="font-size:17px; padding:6px 16px">The workflow</div>
-            <h2 style="margin-bottom:18px">From prompt to production in <span class="hk-grad">8 steps</span></h2>
-            <div class="wf-phases"><span style="grid-column:1 / span 2; --c:#57caff">Plan</span><span style="grid-column:3 / span 3; --c:#a07cf5">Build &amp; evaluate</span><span style="grid-column:6 / span 3; --c:#57caff">Ship &amp; run</span></div>
-            <div class="wf">
-              <svg class="wf-lines" viewBox="0 0 1088 330" aria-hidden="true"><defs><marker id="wf-ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#ffd427;stroke:none"/></marker><marker id="wf-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b39cf8;stroke:none"/></marker></defs><path d="M68 112H1020" style="fill:none;stroke:#57caff;stroke-width:3;opacity:.55"/><path d="M598 62 Q544.0 12 498 60" style="fill:none;stroke:#ffd427;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ay)"/><g class="fragment" data-fragment-index="1"><path d="M1020 248V296H612V262" style="fill:none;stroke:#b39cf8;stroke-width:2.5;stroke-dasharray:7 6" marker-end="url(#wf-ap)"/></g></svg>
-              <span class="wf-loop" style="left:544px">5–10+ loops</span>
-              <div class="wf-step" style="left:0px; --c:#57caff"><span class="wf-n">0</span><span class="wf-c"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v2H9z"/><path d="M8 10l1.3 1.3L11.5 9M8 15l1.3 1.3 2.2-2.3M13.5 10.5h3M13.5 15.5h3"/></svg></span><b>Understand</b><small>Agree the spec<br>first</small></div><div class="wf-step" style="left:136px; --c:#57caff"><span class="wf-n">1</span><span class="wf-c"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><b>Samples</b><small>Find one that<br>matches</small></div><div class="wf-step" style="left:272px; --c:#a07cf5"><span class="wf-n">2</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span><b>Scaffold</b><small>Project, evals,<br>config</small><code class="wf-cmd">scaffold create</code></div><div class="wf-step" style="left:408px; --c:#8ab4f8"><span class="wf-n">3</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><b>Build</b><small>Code it, try it</small><code class="wf-cmd">playground</code></div><div class="wf-step key" style="left:544px; --c:#ffd427"><span class="wf-n">4</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20v-11M20 20V4"/></svg></span><b>Evaluate</b><small>Score it, fix it</small><code class="wf-cmd">eval run</code></div><div class="wf-step" style="left:680px; --c:#57caff"><span class="wf-n">5</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8M4 20l3-3"/></svg></span><b>Deploy</b><small>After a human OK</small><code class="wf-cmd">deploy</code></div><div class="wf-step" style="left:816px; --c:#a07cf5"><span class="wf-n">6</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/><path d="M12 16v-6M9.5 12.5L12 10l2.5 2.5"/></svg></span><b>Publish</b><small>To Gemini<br>Enterprise</small><code class="wf-cmd">publish</code></div><div class="wf-step" style="left:952px; --c:#8ab4f8"><span class="wf-n">7</span><span class="wf-c"><svg viewBox="0 0 24 24"><path d="M3 18l5.5-6 4 3.5L20 7"/><circle cx="3" cy="18" r="1.2"/><circle cx="8.5" cy="12" r="1.2"/><circle cx="12.5" cy="15.5" r="1.2"/><circle cx="20" cy="7" r="1.2"/></svg></span><b>Observe</b><small>Traces, logs,<br>analytics</small></div>
-              <span class="wf-back fragment" data-fragment-index="1" style="left:646px; width:340px">production traces become new eval cases</span>
-            </div>
-            <div class="wf-bar"><img src="../images/agents-cli-slides/hook/robot-laptop.webp" alt=""><p><b>Evaluate is the step that matters most.</b> Expect 5–10+ rounds before a case passes.</p></div>
-          </div>
-        </div>
-        <aside class="notes">อ่านจากซ้ายไปขวา 3 ช่วง: วางแผน, สร้างและวัดผล, ส่งขึ้นจริงและดูแล • วงสีเหลืองคือ eval loop ระหว่าง Build กับ Evaluate • (คลิก) เส้นล่าง: trace จาก production ย้อนกลับมาเป็นเคส eval ใหม่ • ขั้นตอนตาม Agents CLI 8 ขั้น: (0) ทำความเข้าใจ ตกลง spec ก่อนเขียนโค้ด (1) ดู sample ที่ใกล้เคียง (2) scaffold โปรเจกต์ (3) build และทดสอบเร็ว ๆ ด้วย run หรือ playground (4) evaluate ขั้นสำคัญที่สุด (5) deploy (6) publish ไป Gemini Enterprise ถ้าต้องการ (7) observe ใน production • ขั้น eval ปกติต้องวนแก้ 5–10 รอบขึ้นไป เป็นเรื่องปกติ</aside>
-      </section>
-
-      <!-- The website: one prompt to start -->
-      <section data-title="Start with one prompt">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:44px 56px 0">
-            <a class="eyebrow site-link" href="https://google.github.io/agents-cli/" target="_blank" rel="noopener">google.github.io/agents-cli ↗</a>
-            <h2 style="font-size:40px; margin-bottom:22px">Build AI agents that meet your <span style="color:var(--h-blue)">production standards</span></h2>
-            <div style="display:flex; gap:26px; width:1088px; align-items:flex-start">
-              <a href="https://google.github.io/agents-cli/" target="_blank" rel="noopener" style="display:block; flex:none"><img src="../images/agents-cli-slides/agents-cli-site.webp" alt="Agents CLI website: Build AI agents that meet your production standards, with the Follow setup.md prompt and a Copy prompt button" style="width:730px; height:auto; border-radius:14px; border:2px solid var(--dk-line); display:block; margin:0"></a>
-              <div style="flex:1; display:flex; flex-direction:column; gap:16px">
-                <p style="font-size:20px; line-height:1.4">Agents CLI teaches your <b>coding agent</b> how to ship agents on Google Cloud.</p>
-                <div class="pc yellow fragment" style="padding:16px 18px">
-                  <span class="tag">Paste into your coding agent</span>
-                  <p style="font:400 17px/1.45 var(--mono); margin-top:14px; color:#fff">Follow <a href="https://google.github.io/agents-cli/setup.md" target="_blank" rel="noopener" class="pc-url">google.github.io/<wbr>agents&#8209;cli/<wbr>setup.md</a> to build my first agent</p>
-                </div>
-                <div class="works fragment">
-                  <p class="muted">Works with</p>
-                  <div class="works-row">
-                    <a href="https://antigravity.google/" target="_blank" rel="noopener"><img src="../images/agents-cli-slides/logos/antigravity.png" alt="">Antigravity</a>
-                    <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener"><img src="../images/agents-cli-slides/logos/claude.png" alt="">Claude Code</a>
-                    <a href="https://openai.com/codex/" target="_blank" rel="noopener"><img src="../images/agents-cli-slides/logos/codex.png" alt="">Codex</a>
-                    <a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener"><img src="../images/agents-cli-slides/logos/gemini-cli.png" alt="">Gemini CLI</a>
-                  </div>
-                  <p class="muted" style="font-size:14px">&amp; any coding agent that reads skills</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">นี่คือหน้าเว็บของ Agents CLI ที่ google.github.io/agents-cli • ข้อความหลัก: Build AI agents that meet your production standards คือสร้าง agent ที่ได้มาตรฐาน production • Agents CLI สอน coding agent ของเราว่าต้อง ship agent ขึ้น Google Cloud ยังไง • (คลิก 1) วิธีเริ่มง่ายที่สุด: ก็อป prompt บรรทัดเดียว "Follow google.github.io/agents-cli/setup.md to build my first agent" ไปวางใน coding agent ที่ใช้อยู่ มันจะอ่านขั้นตอน setup แล้วทำให้เอง (คลิก 2) ใช้ได้กับ Antigravity, Claude Code, Codex, Gemini CLI และ coding agent ตัวอื่นที่อ่าน skills ได้ (กดโลโก้เพื่อเปิดเว็บแต่ละตัว, กดลิงก์ด้านบนหรือภาพเพื่อเปิดเว็บ Agents CLI)</aside>
-      </section>
-
-      <!-- After sending the prompt -->
-      <section data-title="After you send the prompt">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Paste it into your coding agent · here: Antigravity CLI</div>
-            <h2 style="margin-bottom:18px">After you send <span class="hk-grad">the prompt</span></h2>
-            <div style="display:flex; gap:26px; width:1088px; align-items:flex-start">
-              <div class="shot" style="width:600px; height:439px; flex:none; border:0; border-radius:14px; background:#000"><img src="../images/agents-cli-slides/agy-setup-prompt.webp" alt="Antigravity CLI running the prompt Follow google.github.io/agents-cli/setup.md to build my first agent: it explores the skill files, fetches setup.md, searches for it, then checks for a spec file and the gcloud config"></div>
-              <ol class="sp-steps">
-                <li class="fragment"><strong class="as-t">Reads the skills first</strong><span>It opens the installed Agents CLI <code>SKILL.md</code> files before doing anything</span></li>
-                <li class="fragment"><strong class="as-t">Follows setup.md</strong><span>Fetches the setup guide; when the fetch fails it searches for it instead</span></li>
-                <li class="fragment"><strong class="as-t">Checks your machine</strong><span>Looks for an <code>.agents-cli-spec.md</code> and your <code>gcloud</code> project, then asks what agent you want</span></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">หลังวาง prompt "Follow google.github.io/agents-cli/setup.md to build my first agent" ลงใน Antigravity CLI (agy) ดูว่ามันทำอะไรเอง: (คลิก 1) อ่านไฟล์ SKILL.md ของ Agents CLI ที่ติดตั้งไว้ก่อน (คลิก 2) พยายามดึง setup.md ถ้าดึงไม่ได้ก็ค้นหาแทน แล้วทำตามขั้นตอนในนั้น (คลิก 3) เช็กเครื่องเรา ว่ามีไฟล์ spec หรือยัง และ gcloud ตั้งค่าโปรเจกต์ไว้ไหม จากนั้นจะถามว่าอยากได้ agent แบบไหน • เราไม่ต้องพิมพ์คำสั่งเองเลย</aside>
-      </section>
-
-      <!-- Try it: install skills, then prompt -->
-      <section data-title="Try it: skills, then prompt">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:44px 56px 0">
-            <div class="eyebrow">Try it yourself · about 5 minutes</div>
-            <h2 style="font-size:40px; margin-bottom:24px">Install the skills, then <span class="hk-grad">prompt</span></h2>
-            <div class="tool-logos" aria-label="Works with">
-              <small>Works with</small>
-              <span><img src="../images/agents-cli-slides/logos/antigravity.png" alt="">Antigravity</span>
-              <span><img src="../images/agents-cli-slides/logos/claude.png" alt="">Claude Code</span>
-            </div>
-            <div class="grid g4 ag-steps st4" style="width:1088px; gap:16px">
-              <div class="pc blue fragment">
-                <span class="num">1</span>
-                <h3 style="margin:0">Get uv</h3>
-                <div class="cmd">curl -LsSf https://astral.sh/<wbr>uv/install.sh | sh</div>
-                <p>Skip if <code>uvx</code> already works</p>
-              </div>
-              <div class="pc green fragment">
-                <span class="num">2</span>
-                <h3 style="margin:0">Install CLI + skills</h3>
-                <div class="cmd">uvx google-agents-cli setup</div>
-                <p>Adds <code>agents-cli</code> + 7 skills to all your coding agents. Add <code style="white-space:nowrap">--workspace</code> for this project only</p>
-              </div>
-              <div class="pc yellow fragment">
-                <span class="num">3</span>
-                <h3 style="margin:0">Check</h3>
-                <div class="cmd">"Which Agents CLI skills can you use?"</div>
-                <p>Restart your coding agent and ask. In Claude Code you can also type <code>/skills</code></p>
-              </div>
-              <div class="pc red fragment">
-                <span class="num">4</span>
-                <h3 style="margin:0">Prompt</h3>
-                <div class="cmd">"Build me an agent that …"</div>
-                <p>Describe your agent in plain language. The <b>workflow</b> skill takes it from spec → build → eval</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ask fragment"><b>Shortcut</b><span class="ask-2l"><i>Skip 1–3: ask your coding agent to install the CLI + skills for you</i>Follow google.github.io/agents-cli/setup.md to build my first agent</span></div>
-        <aside class="notes">ทำตามได้เลย ใช้เวลาประมาณ 5 นาที: (คลิก 1) ติดตั้ง uv ถ้ายังไม่มี ถ้าพิมพ์ uvx แล้วใช้ได้อยู่แล้วข้ามได้ (คลิก 2) รัน uvx google-agents-cli setup คำสั่งนี้ติดตั้ง agents-cli และ 7 skills เข้า coding agent ทุกตัวในเครื่อง และเช็กว่า login Google Cloud แล้วหรือยัง ถ้าอยากให้อยู่แค่ในโปรเจกต์ใส่ --workspace ถ้าอยากดูก่อนว่าจะรันอะไรใส่ --dry-run (คลิก 3) ปิดเปิด coding agent ใหม่ แล้วถามว่ามี Agents CLI skills อะไรบ้าง ใน Claude Code พิมพ์ /skills ได้ (คลิก 4) พิมพ์ prompt อธิบาย agent ที่อยากได้ workflow skill จะพาไปตั้งแต่ตกลง spec สร้าง และ eval • (คลิก 5) ทางลัด: ไม่ต้องติดตั้งเอง ให้ coding agent ติดตั้ง agents-cli + skills ให้แทน (ข้าม 1–3) แค่วาง prompt "Follow google.github.io/agents-cli/setup.md to build my first agent" coding agent จะถามเราก่อนแล้วรัน setup ให้เอง จากนั้นอ่าน workflow skill และทำต่อ</aside>
-      </section>
-
-      <!-- Agent Platform in the console (user's screenshot) -->
-      <section data-title="Agent Platform in the console">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <div class="eyebrow">Google Cloud console · Agent Platform</div>
-            <h2 style="margin-bottom:16px"><img class="gpf-gem" src="../images/shared/logos/gemini.svg" alt="">Gemini Enterprise <span class="hk-grad">Agent Platform</span></h2>
-            <div class="gpf">
-              <div class="shot" style="width:600px; height:378px; border-radius:14px"><img src="../images/agents-cli-slides/gemini-platform-console.webp" alt="Google Cloud console: Welcome to Gemini Platform, with Authenticate, Guides, Build and Production cards"></div>
-              <div class="gpf-side"><div class="gpf-g fragment" data-fragment-index="1" style="--c:#57caff"><p class="gpf-h">Build</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 21v-6M12 15c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M8 21h8"/></svg></span><div><b>Agent Garden</b><small>Pre-built agent library</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="8" rx="4"/><path d="M9.5 8h.01M14.5 8h.01M9 15l-2 2.5L9 20M15 15l2 2.5-2 2.5"/></svg></span><div><b>ADK</b><small>Agent developer toolkit</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 18h8M7.5 16.5l9-9M18 8v8"/></svg></span><div><b>MCP Servers</b><small>External agent capabilities</small></div></div></div></div><div class="gpf-g fragment" data-fragment-index="2" style="--c:#5cdb6d"><p class="gpf-h">Scale</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><b>Deployments</b><small>Agent execution engine</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><div><b>Memory Bank</b><small>Long-term agent context</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg></span><div><b>Sessions</b><small>Active interaction state</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M7 8h2M7 12h2M15 8h2M15 12h2"/></svg></span><div><b>Evaluation</b><small>Logic and accuracy testing</small></div></div></div></div><div class="gpf-g fragment" data-fragment-index="3" style="--c:#ffd427"><p class="gpf-h">Govern</p><div class="gpf-items"><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="7" rx="3.5"/><path d="M5 14h14M5 18h14"/></svg></span><div><b>Agent Registry</b><small>Central agent catalog</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div><b>Policies</b><small>Guardrails and rules</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="7" y="5" width="10" height="14" rx="1"/><path d="M3 9v6M21 9v6M10 12h4M12 10v4"/></svg></span><div><b>Gateways</b><small>Access and traffic control</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></span><div><b>Security</b><small>Data and identity protection</small></div></div><div class="gpf-it"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><div><b>Topology</b><small>Workflow and logic mapping</small></div></div></div></div></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">นี่คือหน้า Agent Platform ใน Google Cloud console (Vertex AI เปลี่ยนชื่อเป็น Agent Platform และหน้าแรกตอนนี้ขึ้นว่า Welcome to Gemini Platform) • หน้า Welcome มีขั้นตอน authenticate, การ์ด Guides, Build (เริ่ม environment ด้วย CLI) และ Production ที่ลิงก์ไปหา Agents CLI โดยตรง • ฝั่งขวาคือบริการหลัก: (คลิก 1) Build: Agent Garden คลัง agent สำเร็จรูป, ADK toolkit สร้าง agent, MCP Servers เพิ่มความสามารถจากภายนอก (คลิก 2) Scale: Deployments ที่รัน agent, Memory Bank ความจำระยะยาว, Sessions สถานะการคุย, Evaluation ทดสอบความถูกต้อง (คลิก 3) Govern: Agent Registry แคตตาล็อก agent, Policies guardrail และกฎ, Gateways คุมการเข้าถึง, Security ปกป้องข้อมูลและตัวตน, Topology แผนผัง workflow • สไลด์ถัดไปดูภาพรวมทั้ง 4 เสา</aside>
-      </section>
-
-      <!-- Gemini Enterprise Agent Platform -->
-      <section data-title="Gemini Enterprise Agent Platform">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:44px 56px 0">
-            <div style="display:flex; align-items:center; justify-content:space-between; width:1088px; margin-bottom:22px">
-              <h2 style="font-size:40px"><span style="color:var(--g-blue)">✦</span> Gemini Enterprise Agent Platform</h2>
-              <div class="gp-pills">
-                <span style="background:linear-gradient(90deg,#d94b4b,#6a3fd8)">Build</span>
-                <span style="background:linear-gradient(90deg,#3b78f2,#4fb0c6)">Scale</span>
-                <span style="background:linear-gradient(90deg,#d89bd0,#6a3fd8)">Govern</span>
-                <span style="background:linear-gradient(90deg,#3f9b52,#4fb0a6)">Optimize</span>
-              </div>
-            </div>
-            <div class="gp">
-              <div class="pc blue fragment">
-                <div class="gp-h"><i>1</i><div><b>Build</b><span>Create agents</span></div></div>
-                <div class="gp-it">Agent Studio (low-code)</div>
-                <div class="gp-it">Agent Development Kit</div>
-                <div class="gp-it">Agent Garden templates</div>
-                <div class="gp-it">Multimodal streaming</div>
-              </div>
-              <div class="pc green fragment">
-                <div class="gp-h"><i>2</i><div><b>Scale</b><span>Run them reliably</span></div></div>
-                <div class="gp-it">Agent Runtime</div>
-                <div class="gp-it">Memory Bank</div>
-                <div class="gp-it">Agent Sessions</div>
-                <div class="gp-it">Agent orchestration (A2A)</div>
-              </div>
-              <div class="pc yellow fragment">
-                <div class="gp-h"><i>3</i><div><b>Govern</b><span>Keep them safe</span></div></div>
-                <div class="gp-it">Agent Identity</div>
-                <div class="gp-it">Agent Registry</div>
-                <div class="gp-it">Agent Gateway + Model Armor</div>
-                <div class="gp-it">Threat &amp; anomaly detection</div>
-              </div>
-              <div class="pc red fragment">
-                <div class="gp-h"><i>4</i><div><b>Optimize</b><span>Make them better</span></div></div>
-                <div class="gp-it">Agent Simulation</div>
-                <div class="gp-it">Agent Evaluation</div>
-                <div class="gp-it">Agent Observability</div>
-                <div class="gp-it">Agent Optimizer</div>
-              </div>
-            </div>
-            <div class="ac-strip fragment" style="width:1088px; margin-top:34px">
-              <img src="../images/agents-cli-slides/logos/agents-cli.png" alt="">
-              <span class="ac-name">agents-cli</span><span class="ac-plus">+ Skills</span>
-              <div class="ac-arrow">
-                <img src="../images/agents-cli-slides/logos/antigravity.png" alt="Antigravity">
-                <img src="../images/agents-cli-slides/logos/claude.png" alt="Claude Code">
-                <img src="../images/agents-cli-slides/logos/codex.png" alt="Codex">
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">Agents CLI ทำงานอยู่บน Gemini Enterprise Agent Platform ซึ่งแบ่งเป็น 4 เสา: (คลิก 1) Build สร้าง agent ด้วย Agent Studio แบบ low-code หรือเขียนโค้ดด้วย ADK มี template จาก Agent Garden และรองรับ multimodal streaming (ฝั่ง agents-cli ไม่ได้มีแค่ ADK Python: scaffold ได้ทั้ง ADK Python, Go, Java, TypeScript, Kotlin มี extension สำหรับ LangChain และ Claude Agent SDK และดึง template จาก git repo อย่าง Agent Garden ได้ ส่วน skill adk-code ก็ครอบคลุม Live streaming ด้วย มีแค่ Agent Studio ที่เป็น low-code บน console) (คลิก 2) Scale รันให้เสถียรด้วย Agent Runtime, Memory Bank, Agent Sessions และ orchestration แบบ A2A (คลิก 3) Govern ดูแลความปลอดภัย: Agent Identity, Agent Registry, Agent Gateway + Model Armor, ตรวจจับ threat และความผิดปกติ (คลิก 4) Optimize ทำให้ดีขึ้น: simulation, evaluation, observability, optimizer • (คลิก 5) จุดสำคัญ: agents-cli + Skills คือทางเข้าเดียวที่เชื่อมทุกเสานี้เข้ากับ AI coding agent ที่เราใช้ ไม่ว่าจะเป็น Antigravity, Claude Code หรือ Codex</aside>
-      </section>
-
-      <!-- Architecture: any AI coding assistant -->
-      <section data-title="Build with any AI coding assistant">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:44px 56px 0">
-            <h2 style="font-size:40px; margin-bottom:12px">Build your agent with any AI coding <span class="hk-grad">assistant</span></h2>
-            <div class="ac-strip" style="width:1088px; height:58px; margin-bottom:22px">
-              <img src="../images/agents-cli-slides/logos/agents-cli.png" alt="" style="height:52px">
-              <span class="ac-name" style="font-size:26px">agents-cli</span><span class="ac-plus" style="font-size:26px">+ Skills</span>
-              <div class="ac-arrow">
-                <img src="../images/agents-cli-slides/logos/antigravity.png" alt="Antigravity" style="height:50px">
-                <img src="../images/agents-cli-slides/logos/claude.png" alt="Claude Code" style="height:50px">
-                <img src="../images/agents-cli-slides/logos/codex.png" alt="Codex" style="height:50px">
-              </div>
-            </div>
-            <svg class="arch2" viewBox="0 0 1088 412" width="1088" height="412" role="img" aria-label="Production stack of an agent: user and client, deployment on Agent Runtime, Cloud Run or GKE, agent orchestration with ADK and A2A, LLMs from Model Garden, Agent Platform Evaluation, data, observability, IaC and CI/CD"><defs><marker id="arch-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8eaed"/></marker></defs><g class="fragment" data-fragment-index="1"><text class="ah" x="82.8" y="87.9" text-anchor="middle">User</text><circle cx="82.8" cy="128.8" r="29.6" fill="#4285f4"/><g transform="translate(82.8 128.8)"><circle cx="0" cy="-8" r="8.5" fill="#fff"/><path d="M-16 15c2.5-8.5 8.5-11.5 16-11.5s13.5 3 16 11.5z" fill="#fff"/></g><path class="aa" d="M82.8 158.8L82.8 311.7" marker-end="url(#arch-a)"/><rect x="16.9" y="315.9" width="131.8" height="77.7" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="82.8" y="359.9" text-anchor="middle" style="font-size:17px">Client</text></g><g class="fragment" data-fragment-index="2"><path class="aa" d="M149.5 352.7L183.3 352.7" marker-end="url(#arch-a)"/><rect x="185.0" y="294.8" width="531.3" height="98.8" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="318.5">Deployment</text><rect x="197.7" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="343.4" r="4.6" fill="#6dd58c"/><text class="ai" x="227.2" y="348.0">Agent Runtime</text><text class="ao" x="369.1" y="348.0" text-anchor="middle">OR</text><rect x="391.1" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="406.3" cy="343.4" r="4.6" fill="#7cc4fa"/><text class="ai" x="420.7" y="348.0">Cloud Run</text><rect x="553.3" y="328.6" width="149.5" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="568.5" cy="343.4" r="4.6" fill="#7cc4fa"/><text class="ai" x="582.9" y="348.0">GKE</text></g><g class="fragment" data-fragment-index="3"><rect x="185.0" y="161.3" width="531.3" height="81.9" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="185.0">Agent Orchestration</text><rect x="197.7" y="195.1" width="505.1" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="209.9" r="4.6" fill="#6dd58c"/><text class="ai" x="227.2" y="214.5">Build with Google's ADK and A2A, with the option to use ready-made samples</text><path class="aa" d="M448.5 244.1L448.5 290.6" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="4"><rect x="457.0" y="9.3" width="259.3" height="96.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="469.7" y="32.9">LLMs</text><rect x="469.7" y="43.1" width="233.1" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="484.9" cy="57.9" r="4.6" fill="#7cc4fa"/><text class="ai" x="499.2" y="62.5">Model Garden</text><path class="aa" d="M584.5 106.4L584.5 157.1" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="5"><rect x="185.0" y="9.3" width="255.1" height="96.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="197.7" y="32.9">Evaluation</text><rect x="197.7" y="43.1" width="228.9" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="212.9" cy="57.9" r="4.6" fill="#fdd663"/><text class="ai" x="227.2" y="62.5">Agent Platform Evaluation</text><path class="aa" d="M312.5 106.4L312.5 157.1" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="6"><rect x="783.1" y="9.3" width="267.8" height="123.3" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="32.9">Data</text><rect x="795.7" y="43.1" width="117.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="57.9" r="4.6" fill="#7cc4fa"/><text class="ai" x="825.3" y="62.5">Vector Store</text><rect x="919.9" y="43.1" width="118.3" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="935.1" cy="57.9" r="4.6" fill="#f48fb1"/><text class="ai" x="949.5" y="62.5">Monitoring</text><rect x="795.7" y="74.3" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="89.1" r="4.6" fill="#fdd663"/><text class="ai" x="825.3" y="93.69999999999999">Data storage &amp; analysis</text><path class="aa" d="M782.2 65.5L718.0 65.5" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="7"><rect x="783.1" y="152.0" width="267.8" height="114.0" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="175.7">Observability</text><rect x="795.7" y="185.8" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="200.6" r="4.6" fill="#f48fb1"/><text class="ai" x="825.3" y="205.2">OpenTelemetry tracing</text><rect x="795.7" y="223.0" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="237.8" r="4.6" fill="#f48fb1"/><text class="ai" x="825.3" y="242.4">Logging</text><path class="aa" d="M916.5 151.2L916.5 134.3" marker-end="url(#arch-a)"/></g><g class="fragment" data-fragment-index="8"><rect x="783.1" y="285.5" width="267.8" height="108.1" rx="11" fill="#2a2b2f" stroke="#5f6368" stroke-width="1.8"/><text class="ah" x="795.7" y="309.2">IaC &amp; CI/CD</text><rect x="795.7" y="319.3" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="334.1" r="4.6" fill="#c58af9"/><text class="ai" x="825.3" y="338.70000000000005">CI/CD</text><rect x="795.7" y="355.6" width="242.4" height="29.6" rx="7" fill="#202124" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="810.9" cy="370.4" r="4.6" fill="#c58af9"/><text class="ai" x="825.3" y="375.0">Infrastructure as code</text><path class="aa" d="M916.5 284.7L916.5 267.8" marker-end="url(#arch-a)"/><path class="aa" d="M782.2 352.7L718.0 352.7" marker-end="url(#arch-a)"/></g></svg>
-          </div>
-        </div>
-        <aside class="notes">ภาพรวม production stack ของ agent หนึ่งตัว ดูทีละส่วน: (คลิก 1) ผู้ใช้เข้ามาผ่าน Client (คลิก 2) Client ส่ง request ไปที่ Deployment เลือกได้ว่าจะรันบน Agent Runtime, Cloud Run หรือ GKE (คลิก 3) ตรงกลางคือ Agent Orchestration สร้างด้วย ADK และ A2A มี sample ให้เริ่มได้ทันที แล้วแพ็กไปรันใน Deployment (คลิก 4) LLMs ดึงโมเดลจาก Model Garden มาให้ agent คิด (คลิก 5) Evaluation วัดคุณภาพด้วย Agent Platform Evaluation ก่อนปล่อยจริง (คลิก 6) Data: vector store, monitoring, data storage และการวิเคราะห์ ป้อนข้อมูลให้ LLM (คลิก 7) Observability: OpenTelemetry tracing และ logging ส่งข้อมูลไปเก็บใน Data (คลิก 8) IaC และ CI/CD สร้าง infrastructure ด้วยโค้ดและ deploy ผ่าน pipeline • ข้อความหลัก: agents-cli + Skills ทำให้ coding agent ตัวไหนก็ได้ ทั้ง Antigravity, Claude Code, Codex สร้างครบทั้ง stack นี้ ไม่ใช่แค่โค้ดของ agent</aside>
-      </section>
-
       <!-- Two ways to use it -->
       <section data-title="Two ways to use it">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
@@ -2229,35 +1873,6 @@ grades each trace with metrics, and writes scores.
         <aside class="notes">2.1 ใช้งานผ่าน command line • คำสั่งเดียว uvx google-agents-cli setup ทำ 3 อย่างตามหมุดบนภาพ: (1) Authentication เช็กว่า login gcloud แล้วและใช้ project ไหน warning เรื่อง quota project ไม่เป็นไร (2) CLI installation ติดตั้งด้วย uv tool install ได้คำสั่ง agents-cli (3) Skills installation โคลน repo google/agents-cli แล้วติดตั้ง skills เข้า coding agent ทุกตัวที่เจอในเครื่อง • บรรทัดสุดท้าย Found 7 skills / Installing all 7 skills คือเสร็จ ปิดเปิด coding agent ใหม่ให้มันโหลด skills</aside>
       </section>
 
-      <!-- Way 1: --help (screenshot + infographic) -->
-      <section data-title="Way 1 · agents-cli --help">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Way 1 · from the command line</div>
-            <h2 style="margin-bottom:6px">Then ask what it <span class="hk-grad">can do</span></h2>
-            <div class="cmd" style="display:inline-block; padding:8px 16px; font-size:16px; margin-bottom:16px">agents-cli --help</div>
-            <div class="shot-row" style="align-items:stretch">
-              <div class="shot pinned" style="width:576px; height:416px"><img src="../images/agents-cli-slides/blog/07-help-output.webp" alt="Terminal output of agents-cli --help: quick start and the list of commands">
-                <span class="pin" style="top:19%">A</span><span class="pin" style="top:52%">B</span>
-              </div>
-              <div class="ig-map">
-                <p class="ig-h"><b>A</b> Quick start: the happy path in 7 lines</p>
-                <p class="ig-h"><b>B</b> Every command, by lifecycle stage</p>
-                <div class="hs">
-                  <div class="hs-row fragment"><div class="hs-top"><em>Set up</em><span><code>setup</code><code>update</code><code>login</code></span></div><div class="hs-x"><div><code>setup</code><span>Install agents-cli + the skills into your coding agents</span></div><div><code>update</code><span>Force-reinstall the skills (after an upgrade)</span></div><div><code>login</code><span>Sign in to Google Cloud or AI Studio</span></div></div></div>
-                  <div class="hs-row fragment"><div class="hs-top"><em>Create</em><span><code>create</code><code>scaffold</code><code>install</code></span></div><div class="hs-x"><div><code>create</code><span>New agent project from a template</span></div><div><code>scaffold</code><span>Enhance or upgrade a project: deploy target, CI/CD</span></div><div><code>install</code><span>Install the project’s dependencies</span></div></div></div>
-                  <div class="hs-row fragment"><div class="hs-top"><em>Try</em><span><code>playground</code><code>run</code></span></div><div class="hs-x"><div><code>playground</code><span>Chat with your agent in a local web UI</span></div><div><code>run</code><span>One prompt, no UI: good for scripts</span></div></div></div>
-                  <div class="hs-row fragment"><div class="hs-top"><em>Evaluate</em><span><code>eval</code></span></div><div class="hs-x"><div><code>eval</code><span>Run eval cases, grade the traces, compare runs</span></div></div></div>
-                  <div class="hs-row fragment"><div class="hs-top"><em>Ship</em><span><code>infra</code><code>deploy</code><code>publish</code></span></div><div class="hs-x"><div><code>infra</code><span>Provision the cloud infrastructure (Terraform)</span></div><div><code>deploy</code><span>Deploy to Agent Runtime, Cloud Run or GKE</span></div><div><code>publish</code><span>Publish to Gemini Enterprise</span></div></div></div>
-                  <div class="hs-row fragment"><div class="hs-top"><em>Check</em><span><code>info</code><code>lint</code></span></div><div class="hs-x"><div><code>info</code><span>Project config, paths and CLI version</span></div><div><code>lint</code><span>Run code quality checks</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">หลังติดตั้งแล้ว รัน agents-cli --help (กด copy ได้) • (A) ส่วน Quick start คือเส้นทางหลัก 7 บรรทัด: setup → create → playground → eval generate/grade → scaffold enhance → deploy • (B) ส่วน Commands คือคำสั่งทั้งหมด จัดกลุ่มตามขั้นของ lifecycle ทางขวา กดทีละขั้นเพื่ออธิบายทีละคำสั่ง: (คลิก 1) Set up: setup ติดตั้ง agents-cli และ skills เข้า coding agent, update ติดตั้ง skills ใหม่ทับหลังอัปเกรด, login ล็อกอิน Google Cloud หรือ AI Studio (คลิก 2) Create: create สร้างโปรเจกต์จาก template, scaffold เพิ่ม/อัปเกรดโปรเจกต์ เช่น deploy target และ CI/CD, install ลง dependencies (คลิก 3) Try: playground คุยกับ agent ผ่านเว็บในเครื่อง, run ส่ง prompt เดียวไม่มี UI เหมาะกับสคริปต์ (คลิก 4) Evaluate: eval รัน eval cases ให้คะแนน trace และเทียบผลแต่ละรอบ (คลิก 5) Ship: infra สร้าง infrastructure ด้วย Terraform, deploy ขึ้น Agent Runtime, Cloud Run หรือ GKE, publish ขึ้น Gemini Enterprise (คลิก 6) Check: info ดู config, path และเวอร์ชัน, lint ตรวจคุณภาพโค้ด • ครบตั้งแต่สร้างจนถึง production</aside>
-      </section>
-
       <!-- Section 03 -->
       <section class="bg-green" data-title="03 · Build &amp; evaluate">
         <div class="numbox" style="left:40px; top:40px; width:290px; height:112px">03</div>
@@ -2278,37 +1893,6 @@ grades each trace with metrics, and writes scores.
           </div>
         </div>
         <aside class="notes">ช่วงที่ 3 • ทางที่ 1 ลองใช้ผ่าน command line ก่อน ถึง Agents CLI จะออกแบบมาให้ทำงานกับ AI coding agent ได้ดี แต่ทุกคำสั่งรันจาก terminal ได้ตรง ๆ เหมาะกับคนที่อยากคุมเองทุกขั้น • ไล่ตามบทความ: ติดตั้ง → login → create → playground → eval แล้วช่วงถัดไปคือ deploy</aside>
-      </section>
-
-      <!-- CLI walkthrough -->
-      <section data-title="Hands-on from the terminal">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:38px 56px">
-            <div class="eyebrow">Way 1 · from the command line</div>
-            <h2 style="margin-bottom:18px; font-size:40px">Your first agent in five <span class="hk-grad">commands</span></h2>
-            <div style="display:flex; gap:22px; width:1088px; align-items:flex-start">
-              <pre style="width:676px; flex:none; font-size:14px"><code class="language-bash" data-trim>
-# 1 · install the CLI and skills
-uvx google-agents-cli setup
-
-# 2 · sign in and pick a Google Cloud project
-gcloud auth login
-gcloud config set project PROJECT_ID
-agents-cli login -i
-
-# 3 · create a project ready for Agent Runtime
-agents-cli create my-first-agent -y \
-  --deployment-target agent_runtime
-
-# 4 · install dependencies and chat in the web playground
-cd my-first-agent &amp;&amp; agents-cli install \
-  &amp;&amp; agents-cli playground
-              </code></pre>
-              <div class="shot-col"><div class="shot" style="width:390px; height:310px"><img src="../images/agents-cli-slides/blog/13-playground-web.webp" alt="Where the 5 commands end: the ADK web playground chatting with the agent"></div></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ลองจาก terminal (ตามบทความ Medium ของเรา): (1) ติดตั้ง CLI และ skills (2) login กับ Google Cloud ด้วย gcloud ตั้ง project แล้ว agents-cli login -i ให้ CLI รู้ว่าใช้ project ไหน (3) agents-cli create สร้างโปรเจกต์พร้อมค่าสำหรับ Agent Runtime ทั้งโครงไฟล์ deployment และ config (4) agents-cli install ติดตั้ง dependency แล้ว agents-cli playground เปิดหน้าเว็บ ADK คุยกับ agent ได้ทันที • ต่อไป eval run วัดผล แล้ว infra single-project และ deploy ขึ้น Agent Runtime</aside>
       </section>
 
       <!-- 3.2 Login (blog screenshot) -->
@@ -2350,82 +1934,6 @@ cd my-first-agent &amp;&amp; agents-cli install \
         <aside class="notes">3.3 สร้างโปรเจกต์ใหม่ด้วย agents-cli create my-first-agent -y --deployment-target agent_runtime • คำสั่งนี้สร้างโครงโปรเจกต์ให้พร้อมใช้ ทั้งไฟล์ การตั้งค่า deployment และ config ที่ Agent Runtime ต้องใช้ • ภาพซ้าย: Success! Your agent project is ready. พร้อมบอกคำสั่งถัดไปให้เลย • (คลิก 1) โครงสร้างที่ได้: app/agent.py คือ logic หลักของ agent, fast_api_app.py backend server, app_utils, tests สำหรับ unit/integration/load test, GEMINI.md คู่มือให้ AI ช่วยพัฒนา และ pyproject.toml • (คลิก 2) สไลด์ถัดไปดูรายละเอียดของ scaffold</aside>
       </section>
 
-      <!-- Scaffold -->
-      <section data-title="Scaffold a project">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:32px 56px">
-            <div class="pg-eyebrow" style="font-size:16px; padding:6px 16px">Step 2 · Scaffold</div>
-            <h2 style="margin-bottom:16px">Start with a <span class="hk-grad">scaffold</span>, prototype first</h2>
-            <div class="sf">
-              <div class="sf-left">
-                <div class="sf-stage" style="--c:#57caff">
-                  <div class="sf-h"><span class="sf-badge">1</span><b>Prototype</b><small>get the agent working first</small></div>
-                  <div class="cmd">agents-cli scaffold create my-agent --agent adk --prototype</div>
-                  <div class="sf-chips"><span>app/</span><span>tests/eval/</span><span>GEMINI.md</span></div>
-                </div>
-                <div class="sf-link"><i>↓</i><code>scaffold enhance</code><small>when the agent works</small></div>
-                <div class="sf-stage" style="--c:#5cdb6d">
-                  <div class="sf-h"><span class="sf-badge">2</span><b>Ready to deploy</b><small>add a target, infra and CI/CD</small></div>
-                  <div class="cmd">agents-cli scaffold enhance . --deployment-target cloud_run</div>
-                  <div class="sf-chips"><span>app/</span><span class="add">+ Terraform</span><span class="add">+ CI/CD</span></div>
-                </div>
-              </div>
-              <div class="sf-get">
-                <p class="sf-title">You get</p>
-                <ul>
-                  <li><span style="--c:#57caff"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span>ADK agent code, A2A built in</li>
-                  <li><span style="--c:#5cdb6d"><svg viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20v-11M20 20V4"/></svg></span><code>tests/eval/</code> dataset + config</li>
-                  <li><span style="--c:#ffd427"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg></span>Terraform &amp; CI/CD when you add a target</li>
-                  <li><span style="--c:#ff7daf"><svg viewBox="0 0 24 24"><path d="M4 5.5c3-1 6-1 8 1 2-2 5-2 8-1V19c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6.5V20"/></svg></span>A guidance file for your coding agent</li>
-                </ul>
-                <img src="../images/agents-cli-slides/chars/gde-building.webp" alt="The presenter building on a laptop">
-              </div>
-            </div>
-            <div class="sf-why fragment" data-fragment-index="1"><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><p><b>Why scaffold?</b> Setting up by hand misses the eval boilerplate, CI/CD config and project conventions.</p></div>
-          </div>
-          <div class="ask fragment" data-fragment-index="2"><b>✦ Ask your agent</b><span>"Scaffold a new ADK agent called my-agent in prototype mode. Skip deployment for now."</span></div>
-        </div>
-        <aside class="notes">เริ่มด้วย scaffold create เลือก template adk และ --prototype เพื่อข้าม CI/CD และ Terraform ไปก่อน โฟกัสให้ agent ทำงานได้ • พอ agent ใช้ได้แล้วค่อยเพิ่ม deployment ด้วย scaffold enhance . --deployment-target (ในแล็บใช้ cloud_run; มี agent_runtime และ gke ด้วย) • ได้โค้ด ADK พร้อม A2A, โฟลเดอร์ eval พร้อม dataset และ config, Terraform กับ CI/CD เมื่อเพิ่ม target และไฟล์คำแนะนำให้ coding agent (GEMINI.md, CLAUDE.md หรือ AGENTS.md) • (คลิก 1) ทำไมต้อง scaffold: ตั้งค่าเองมักพลาด eval boilerplate, CI/CD และ convention ของโปรเจกต์ (คลิก 2) prompt สำหรับสั่ง coding agent</aside>
-      </section>
-
-      <!-- Scaffold: project structure -->
-      <section data-title="What scaffold creates">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:32px 56px">
-            <div class="pg-eyebrow" style="font-size:16px; padding:6px 16px">Step 2 · Scaffold · project structure</div>
-            <h2 style="margin-bottom:16px">What <code class="sc-cmd">scaffold create</code> gives you</h2>
-            <div class="scf">
-              <div class="sc-win">
-                <div class="sc-bar"><b></b><b></b><b></b><span>my-agent · project tree</span></div>
-                <div class="sc-tree"><div class="sc-l" data-g="d"><i></i><span>my-agent/</span></div><div class="sc-l" data-g="d"><i>├── </i><span>app/</span></div><div class="sc-l" data-g="you"><i>│   ├── </i><span>agent.py</span><em>root_agent: instruction, tools, model</em></div><div class="sc-l" data-g="you"><i>│   ├── </i><span>tools.py</span><em>your tool functions</em></div><div class="sc-l" data-g="gen"><i>│   ├── </i><span>__init__.py</span><em>App(name="app")</em></div><div class="sc-l" data-g="gen"><i>│   ├── </i><span>fast_api_app.py</span><em>serving</em></div><div class="sc-l" data-g="gen"><i>│   └── </i><span>app_utils/</span><em>a2a.py · services.py</em></div><div class="sc-l" data-g="d"><i>├── </i><span>tests/</span></div><div class="sc-l" data-g="eval"><i>│   ├── </i><span>eval/eval_config.yaml</span><em>metrics &amp; thresholds</em></div><div class="sc-l" data-g="eval"><i>│   ├── </i><span>eval/datasets/basic-dataset.json</span></div><div class="sc-l" data-g="gen"><i>│   └── </i><span>unit/ · integration/</span></div><div class="sc-l" data-g="you"><i>├── </i><span>.env</span><em>project ID, location, keys</em></div><div class="sc-l" data-g="gen"><i>├── </i><span>Dockerfile · Makefile · pyproject.toml</span></div><div class="sc-l" data-g="gen"><i>├── </i><span>agents-cli-manifest.yaml</span></div><div class="sc-l" data-g="guide"><i>├── </i><span>CLAUDE.md</span><em>or GEMINI.md / AGENTS.md</em></div><div class="sc-l" data-g="enh"><i>├── </i><span>deployment/terraform/</span><em>after enhance</em></div><div class="sc-l" data-g="enh"><i>└── </i><span>.github/workflows/</span><em>after enhance (CI/CD)</em></div></div>
-              </div>
-              <div class="sc-cards"><div class="sc-card fragment" data-fragment-index="1" data-g="you" style="--c:#57caff"><span class="sc-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Edit these</b><p><code>agent.py</code>, <code>tools.py</code>, <code>.env</code>: your agent's behavior</p></div></div><div class="sc-card fragment" data-fragment-index="2" data-g="gen" style="--c:#9aa0a6"><span class="sc-ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Generated, don't hand-edit</b><p>Serving, sessions, A2A, container, the manifest the CLI reads</p></div></div><div class="sc-card fragment" data-fragment-index="3" data-g="eval" style="--c:#5cdb6d"><span class="sc-ic"><svg viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20v-11M20 20V4"/></svg></span><div><b>Evals from day one</b><p>Dataset + config, ready for <code>agents-cli eval run</code></p></div></div><div class="sc-card fragment" data-fragment-index="4" data-g="guide" style="--c:#ff7daf"><span class="sc-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5c3-1 6-1 8 1 2-2 5-2 8-1V19c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6.5V20"/></svg></span><div><b>Guidance file</b><p>Tells your coding agent the project rules</p></div></div><div class="sc-card fragment" data-fragment-index="5" data-g="enh" style="--c:#ffd427"><span class="sc-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><div><b>Added later</b><p><code>scaffold enhance</code> adds Terraform and CI/CD</p></div></div></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">โครงสร้างโปรเจกต์ที่ scaffold create สร้างให้ • (คลิก 1) สีฟ้าคือไฟล์ที่เราแก้: app/agent.py กำหนด root_agent ทั้ง instruction, tools, model / app/tools.py ฟังก์ชัน tool / .env ใส่ project ID, location และ key • (คลิก 2) สีเทาคือไฟล์ที่สร้างให้ อย่าแก้เอง: __init__.py (ชื่อ App ต้องตรงกับชื่อโฟลเดอร์), fast_api_app.py สำหรับ serving, app_utils สำหรับ A2A และ session, Dockerfile, Makefile และ agents-cli-manifest.yaml ที่ CLI อ่าน • (คลิก 3) สีเขียวคือ eval มีตั้งแต่วันแรก eval_config.yaml กับ dataset ตัวอย่าง • (คลิก 4) ไฟล์คำแนะนำให้ coding agent ชื่อตาม tool ที่ใช้: CLAUDE.md, GEMINI.md หรือ AGENTS.md • (คลิก 5) สีเหลืองคือส่วนที่เพิ่มทีหลังด้วย scaffold enhance: Terraform ใน deployment/ และ CI/CD เช่น GitHub Actions • ข้อมูลโครงสร้างอ้างจาก skill ของ agents-cli</aside>
-      </section>
-
-      <!-- Targets -->
-      <section data-title="Choose a deployment target">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in ed-tight" style="padding:34px 56px">
-            <div class="eyebrow">Scaffold · --deployment-target · all three are container-based</div>
-            <h2 style="margin-bottom:12px">Choose a deployment <span class="hk-grad">target</span></h2>
-            <div class="cmd" style="display:inline-block; padding:8px 16px; font-size:15px; margin-bottom:12px">agents-cli scaffold enhance . --deployment-target cloud_run</div>
-            <div class="ed-art" style="width:1088px; height:116px; margin:22px 0 30px">
-              <svg class="ds" viewBox="0 0 1088 116" width="1088" height="116" role="img" aria-label="Deployment control spectrum: Agent Runtime (less to manage), Cloud Run, GKE (more control)"><defs><marker id="dt-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#5f6368;stroke:none"/></marker></defs><path d="M60 62 L1028 62" style="fill:none;stroke:#5f6368;stroke-width:2" marker-end="url(#dt-a)" marker-start="url(#dt-a)"/><text x="40" y="110" text-anchor="start" style="fill:#9aa0a6;font-size:13px">less to manage</text><text x="1048" y="110" text-anchor="end" style="fill:#9aa0a6;font-size:13px">more control</text><circle cx="200" cy="62" r="10" style="fill:#2a2b2f;stroke:#9aa0a6;stroke-width:2"/><text x="200" y="32" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Agent Runtime</text><text x="200" y="92" text-anchor="middle" style="fill:#bdc1c6;font-size:13px">managed · sessions built in</text><circle cx="544" cy="62" r="10" style="fill:#2a2b2f;stroke:#9aa0a6;stroke-width:2"/><text x="544" y="32" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">Cloud Run</text><text x="544" y="92" text-anchor="middle" style="fill:#bdc1c6;font-size:13px">containers · your networking</text><circle cx="888" cy="62" r="10" style="fill:#2a2b2f;stroke:#9aa0a6;stroke-width:2"/><text x="888" y="32" text-anchor="middle" style="fill:#e8eaed;font-size:17px;font-weight:500">GKE</text><text x="888" y="92" text-anchor="middle" style="fill:#bdc1c6;font-size:13px">Kubernetes · full control</text><g class="fragment current-visible" data-fragment-index="1"><circle cx="200" cy="62" r="20" style="fill:#5cdb6d;opacity:.18"/><circle cx="200" cy="62" r="11" style="fill:#5cdb6d;stroke:#5cdb6d;stroke-width:2"/><rect x="80" y="12" width="240" height="26" style="fill:var(--dk-bg)"/><text x="200" y="32" text-anchor="middle" style="fill:#5cdb6d;font-size:17px;font-weight:500">Agent Runtime</text><rect x="80" y="78" width="240" height="20" style="fill:var(--dk-bg)"/><text x="200" y="92" text-anchor="middle" style="fill:#5cdb6d;font-size:13px;font-weight:500">managed · sessions built in</text></g><g class="fragment current-visible" data-fragment-index="2"><circle cx="544" cy="62" r="20" style="fill:#4285f4;opacity:.18"/><circle cx="544" cy="62" r="11" style="fill:#4285f4;stroke:#4285f4;stroke-width:2"/><rect x="424" y="12" width="240" height="26" style="fill:var(--dk-bg)"/><text x="544" y="32" text-anchor="middle" style="fill:#4285f4;font-size:17px;font-weight:500">Cloud Run</text><rect x="424" y="78" width="240" height="20" style="fill:var(--dk-bg)"/><text x="544" y="92" text-anchor="middle" style="fill:#4285f4;font-size:13px;font-weight:500">containers · your networking</text></g><g class="fragment current-visible" data-fragment-index="3"><circle cx="888" cy="62" r="20" style="fill:#a07cf5;opacity:.18"/><circle cx="888" cy="62" r="11" style="fill:#a07cf5;stroke:#a07cf5;stroke-width:2"/><rect x="768" y="12" width="240" height="26" style="fill:var(--dk-bg)"/><text x="888" y="32" text-anchor="middle" style="fill:#a07cf5;font-size:17px;font-weight:500">GKE</text><rect x="768" y="78" width="240" height="20" style="fill:var(--dk-bg)"/><text x="888" y="92" text-anchor="middle" style="fill:#a07cf5;font-size:13px;font-weight:500">Kubernetes · full control</text></g></svg>
-            </div>
-            <div class="dtc-grid">
-              <div class="dtc fragment" data-fragment-index="1" style="--c:#5cdb6d"><span class="dtc-rec">Recommended</span><div class="dtc-h"><span class="dtc-ic"><img src="../images/shared/logos/gcp-vertex-ai.png" alt=""></span><div><b>Agent Runtime</b><code>agent_runtime</code></div></div><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Managed, built for agents</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Sessions handled for you</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Lowest ops, not billed when idle</span></li></ul></div>
-              <div class="dtc fragment" data-fragment-index="2" style="--c:#4285f4"><div class="dtc-h"><span class="dtc-ic"><img src="../images/shared/logos/gcp-run.png" alt=""></span><div><b>Cloud Run</b><code>cloud_run</code></div></div><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Full networking control</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Pub/Sub &amp; Eventarc triggers</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Cloud SQL or managed sessions</span></li></ul></div>
-              <div class="dtc fragment" data-fragment-index="3" style="--c:#a07cf5"><div class="dtc-h"><span class="dtc-ic"><img src="../images/shared/logos/gcp-kubernetes-engine.png" alt=""></span><div><b>GKE</b><code>gke</code></div></div><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Full Kubernetes control</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Autopilot cluster</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>Needs Kubernetes skills</span></li></ul></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ตอน scaffold enhance เราต้องบอก --deployment-target ว่าจะ deploy ไปที่ไหน (ในแล็บวันนี้ใช้ cloud_run) มีให้เลือก 3 แบบ ทุกแบบเป็น container: (คลิก 1) Agent Runtime (จุดบนเส้นไฮไลต์ตามการ์ดที่กำลังพูด) จัดการให้หมด มี session ในตัว ไม่คิดเงินตอนว่าง (คลิก 2) Cloud Run คุม network ได้เต็มที่ ต่อ Pub/Sub, Eventarc ได้ ใช้ Cloud SQL หรือ managed sessions ในเดโมวันนี้เราใช้ตัวนี้ (คลิก 3) GKE คุม Kubernetes ได้เต็มที่ แต่ต้องมีความรู้ Kubernetes</aside>
-      </section>
-
       <!-- Build with ADK -->
       <section data-title="Build with ADK">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
@@ -2465,30 +1973,6 @@ root_agent = Agent(
         <aside class="notes">AI agent คืออะไร: มันไม่ได้แค่สร้างข้อความ แต่รับรู้ คิด และใช้ tool ลงมือทำ • การ์ดบน: สมอง คือ agent ใช้ LLM อย่าง Gemini คิดและตัดสินใจ ในโค้ดคือ Agent(...) ที่มี model กับ instruction • (คลิก 1) การ์ดล่าง: มือ คือ tools ทั้งฟังก์ชัน API และ MCP server agent ตัดสินใจเองว่าจะเรียก tool ไหน ในโค้ดคือ tools=[get_weather] และ docstring สำคัญมาก เพราะโมเดลอ่านเพื่อตัดสินใจว่าจะเรียก tool ไหน • model ให้ใช้ค่าที่ scaffold ตั้งไว้ ไม่ต้องเปลี่ยนเอง • ทดสอบเร็วด้วย agents-cli run "prompt" (ใส่ -v ดู event แบบ JSON เช่น tool call) หรือเปิด playground คุยผ่านเว็บ • (คลิก 2) prompt สำหรับสั่ง coding agent ให้เพิ่ม tool แล้ว smoke test</aside>
       </section>
 
-      <!-- Gemini API key from AI Studio -->
-      <section data-title="Get a Gemini API key">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:30px 56px">
-            <div class="eyebrow">Before the playground · Google AI Studio</div>
-            <h2 style="margin-bottom:16px">Get a Gemini API key from <span class="hk-grad">AI Studio</span></h2>
-            <div class="ak2">
-              <div class="shot" style="width:600px; height:382px; border:0; border-radius:12px"><img src="../images/agents-cli-slides/aistudio-api-key.webp" alt="Google AI Studio API keys page: Create a new key dialog, name Gemini API Key, imported project data-beat-labs"></div>
-              <div class="ak2-side">
-                <a class="ak2-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><img src="../images/shared/logos/aistudio.svg" alt="Google AI Studio"><span><b>Google AI Studio</b><small>aistudio.google.com/apikey ↗</small></span></a>
-                <ol class="sp-steps ak2-steps">
-                  <li class="fragment"><strong class="as-t">Create API key</strong><span>Name it, pick your Google Cloud project, then copy the key</span></li>
-                  <li class="fragment"><strong class="as-t">Put it in <code>.env</code></strong><span>In the project root, then turn off Gemini platform mode</span></li>
-                </ol>
-                <pre data-label=".env" class="fragment" style="font-size:14px; margin:0"><code class="language-bash">GEMINI_API_KEY=YOUR_API_KEY
-GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
-                <p class="ak2-note fragment">Or run <code>agents-cli login -i</code>: it opens AI Studio for you. Never commit the key.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ก่อนลอง playground ต้องมี key ให้ agent เรียก Gemini ได้ วิธีง่ายสุดคือ Gemini API key จาก Google AI Studio (กดการ์ดโลโก้เพื่อเปิด aistudio.google.com/apikey) • (คลิก 1) กด Create API key ตั้งชื่อ เลือกโปรเจกต์ Google Cloud แล้วก๊อป key (คลิก 2) เปิดไฟล์ .env ในโฟลเดอร์โปรเจกต์ (คลิก 3) ใส่ GEMINI_API_KEY และตั้ง GOOGLE_GENAI_USE_ENTERPRISE=false เพราะโปรเจกต์ที่ scaffold มาจะตั้งเป็นโหมด Gemini platform (Vertex) ไว้ ถ้าไม่ปิด key จะไม่ถูกใช้ (คลิก 4) หรือรัน agents-cli login -i จะเปิด AI Studio และบอกขั้นตอนให้ • อย่า commit key ขึ้น git</aside>
-      </section>
-
       <!-- 3.4 Playground (blog screenshots) -->
       <section data-title="Step · try it in the playground">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
@@ -2511,26 +1995,6 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
         <aside class="notes">3.4 ติดตั้ง dependency แล้วลองใช้ผ่าน playground: cd my-first-agent && agents-cli install && agents-cli playground • install ติดตั้ง package และเตรียม environment • playground เปิด web interface ให้คุยกับ agent ได้ทันที ภาพซ้ายคือ terminal บอกว่าเปิดที่ 127.0.0.1:8080/dev-ui • (คลิก) ภาพขวาคือ ADK web playground: ถามเป็นภาษาไทยว่าอากาศวันนี้ที่กรุงเทพเป็นอย่างไร จะเห็น agent เรียก tool get_weather("Bangkok") แล้วตอบกลับ และเห็นกราฟ root_agent กับ tools ด้านซ้าย</aside>
       </section>
 
-      <!-- run vs pytest vs eval -->
-      <section data-title="Smoke test, unit test, eval">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Know the difference</div>
-            <h2 style="margin-bottom:14px">Three ways to test, three <span class="hk-grad">different jobs</span></h2>
-            <div class="ed-art" style="width:1088px; height:166px; margin-bottom:16px">
-              <img src="../images/agents-cli-slides/testing-pyramid.svg" alt="3-tier testing pyramid comparing Smoke test run, Pytest unit checks, and LLM-judge Evals">
-            </div>
-            <div class="grid g3" style="width:1088px; gap:18px">
-              <div class="pc fragment" style="padding:14px 18px; font-size:17px"><h3><code>agents-cli run</code></h3>Quick <b>smoke test</b> while you code. One prompt, one answer.</div>
-              <div class="pc blue fragment" style="padding:14px 18px; font-size:17px"><h3><code>uv run pytest</code></h3>Tests <b>code correctness</b>: imports, types, API contracts.</div>
-              <div class="pc green fragment" style="padding:14px 18px; font-size:17px"><h3><code>agents-cli eval</code></h3>Tests <b>agent behaviour</b>: answer quality, tool use, safety.</div>
-            </div>
-            <p class="pc red fragment" style="margin-top:16px; width:1088px; padding:14px 18px; font-size:17px"><b>Don't</b> write pytest that checks what the LLM says. Outputs are non-deterministic: use eval with an LLM judge instead.</p>
-          </div>
-        </div>
-        <aside class="notes">แยกให้ชัด 3 แบบ: (คลิก 1) run ใช้ลองเร็ว ๆ ระหว่างเขียน (คลิก 2) pytest ทดสอบความถูกต้องของโค้ด เช่น import, type (คลิก 3) eval ทดสอบพฤติกรรม agent คุณภาพคำตอบ การใช้ tool ความปลอดภัย • (คลิก 4) อย่าเขียน pytest เช็กว่า LLM ตอบคำนี้หรือไม่ เพราะผลไม่แน่นอน ใช้ eval ที่มี LLM เป็นกรรมการแทน</aside>
-      </section>
-
       <!-- 3.5 Eval: LLM as a judge (blog image) -->
       <section data-title="Step · evaluate with a judge">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
@@ -2541,31 +2005,6 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
           </div>
         </div>
         <aside class="notes">3.5 ประเมินคุณภาพของ agent แบบ LLM as a judge • คอลัมน์แรกคือ eval case 3 ข้อจาก dataset: greeting, weather_query, capital_lookup • (คลิก 1) agent ของเราตอบแต่ละข้อ (คลิก 2) ground truth คือคำตอบที่คาดหวัง มีหรือไม่มีก็ได้ สองข้อแรกไม่มี ข้อสุดท้ายคาดว่า "The capital of France is Paris." (คลิก 3) judge ซึ่งเป็น LLM อีกตัวเทียบคำตอบกับเกณฑ์และ reference แล้วอธิบายเหตุผล (คลิก 4) ได้คะแนนพร้อม feedback: 5/5, 4/5 และ 0/5 • สังเกตข้อสุดท้าย: ความหมายเหมือนกันแต่ judge ให้ 0 เพราะตั้งเกณฑ์ให้เทียบกับ reference แบบเข้ม บทเรียนคือเกณฑ์และ reference ที่เราเขียนมีผลกับคะแนนโดยตรง ต้องออกแบบให้ดี</aside>
-      </section>
-
-      <!-- 3.5 Eval: dataset + run (blog screenshots) -->
-      <section data-title="Step · dataset and eval run">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 1 · step 5 · evaluate</div>
-            <h2 style="margin-bottom:18px">Write the cases, then <span class="hk-grad">run them</span></h2>
-            <div class="shot-row">
-              <div class="shot-col">
-                <div class="shot" style="width:491px; height:400px"><img src="../images/agents-cli-slides/blog/15-ground-truth-dataset.webp" alt="JSON ground truth dataset with eval cases greeting, weather_query and capital_lookup with a reference answer"></div>
-                <p class="shot-cap">Ground truth dataset: add more test cases any time</p>
-              </div>
-              <div class="shot-col fragment">
-                <div class="cmd">agents-cli eval run</div>
-                <div class="shot" style="width:546px; height:183px"><img src="../images/agents-cli-slides/blog/16-eval-terminal.webp" alt="Terminal: Evaluation Summary, 3 cases, mean score 5.0, results saved as JSON and HTML"></div>
-                <ul class="bl">
-                  <li>Summary per metric: cases, <b>mean score</b>, std dev</li>
-                  <li>Full results saved as <b>JSON and HTML</b></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ภาพซ้ายคือไฟล์ ground truth dataset ที่ใช้วัดความถูกต้อง แต่ละเคสมี eval_case_id, prompt และ reference คำตอบที่ถูก (ถ้ามี) เพิ่ม test case เข้าไปได้เรื่อย ๆ • (คลิก) จากนั้นรัน agents-cli eval run ภาพขวาคือผล Evaluation Summary: custom_response_quality ครบ 3 เคส mean score 5.0 และเซฟผลเต็มเป็นทั้ง JSON และ HTML ไว้ที่ artifacts/grade_results</aside>
       </section>
 
       <!-- 3.5 Eval report (blog screenshot) -->
@@ -2586,34 +2025,6 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
           </div>
         </div>
         <aside class="notes">หลังรัน eval Agents CLI สร้าง Evaluation Report เป็น HTML ให้ด้วย เปิดดูในเบราว์เซอร์ได้เลย • (คลิก 1) ด้านบนคือ summary metrics (คลิก 2) ด้านล่างคือผลรายเคส มี prompt คำตอบ และเหตุผลของกรรมการ (คลิก 3) ไฟล์อยู่ใน artifacts/grade_results • ช่วยให้เราที่เป็น AI engineer ทำงานง่ายขึ้น อ่าน report แก้ แล้วรันใหม่ ต่อไปดูว่าวงจรนี้ทำยังไงให้เป็นระบบ • (คลิก 4) สรุป: ลดงานจุกจิกของ AI engineer อ่าน report แก้ แล้วรันใหม่</aside>
-      </section>
-
-      <!-- Quality flywheel -->
-      <section data-title="The quality flywheel">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:44px 56px">
-            <div class="eyebrow">Step 4 · Evaluate</div>
-            <h2 style="margin-bottom:26px">The quality <span class="hk-grad">flywheel</span></h2>
-            <div class="flow tight" style="width:1088px">
-              <div data-fragment-index="1" class="fragment pc blue node"><b>1 · Data</b>1–2 cases first<br><code>eval dataset synthesize</code></div>
-              <svg data-fragment-index="2" class="fragment ico arr" viewBox="0 0 46 24"><use href="#i-next"/></svg>
-              <div data-fragment-index="2" class="fragment pc node"><b>2 · Run</b>Agent → traces<br><code>eval generate</code></div>
-              <svg data-fragment-index="3" class="fragment ico arr" viewBox="0 0 46 24"><use href="#i-next"/></svg>
-              <div data-fragment-index="3" class="fragment pc yellow node"><b>3 · Grade</b>Score traces<br><code>eval grade</code></div>
-              <svg data-fragment-index="4" class="fragment ico arr" viewBox="0 0 46 24"><use href="#i-next"/></svg>
-              <div data-fragment-index="4" class="fragment pc red node"><b>4 · Analyze</b>Cluster failures<br><code>eval analyze</code></div>
-              <svg data-fragment-index="5" class="fragment ico arr" viewBox="0 0 46 24"><use href="#i-next"/></svg>
-              <div data-fragment-index="5" class="fragment pc green node"><b>5 · Fix</b>Prompts, tools<br><code>eval optimize</code></div>
-            </div>
-            <div data-fragment-index="6" class="grid g2 fragment" style="width:1000px; gap:20px; margin-top:28px">
-              <div class="cmd">agents-cli eval run</div>
-              <div class="cmd">agents-cli eval compare old.json new.json</div>
-            </div>
-            <p data-fragment-index="6" class="muted fragment" style="font-size:16px; margin-top:12px"><code>eval run</code> = generate + grade · <code>eval compare</code> checks a fix didn't break other metrics · loop until it passes</p>
-          </div>
-          <div data-fragment-index="7" class="ask fragment"><b>✦ Ask your agent</b><span>"Write 2 eval cases for weather questions, run the evals and tell me which metrics fail."</span></div>
-        </div>
-        <aside class="notes">วงจรคุณภาพ 5 ขั้น: (คลิก 1) Data เตรียมเคส เริ่มแค่ 1–2 เคส หรือให้ eval dataset synthesize จำลองบทสนทนา (คลิก 2) Run ให้ agent ตอบ dataset ได้ traces (คลิก 3) Grade ให้คะแนน traces (คลิก 4) Analyze จัดกลุ่มเคสที่พัง (คลิก 5) Fix แก้ prompt หรือ tool หรือใช้ eval optimize ซึ่งใช้เวลาและค่าใช้จ่ายสูง ใช้ตอนท้าย • (คลิก 6) คำสั่งจริง: eval run คือ generate + grade และ eval compare เช็กว่าแก้แล้วตัวอื่นไม่แย่ลง วนจนผ่าน • (คลิก 7) prompt สำหรับสั่ง coding agent</aside>
       </section>
 
       <!-- Section 04 -->
@@ -2654,46 +2065,7 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
             </div>
           </div>
         </div>
-        <aside class="notes">เมื่อ agent ผ่านการทดสอบแล้ว deploy ขึ้น Google Cloud ได้ทันทีผ่าน Agents CLI • (คลิก 1) ตอน deploy จะสร้าง technology stack บน GCP ของเราด้วย Terraform แบบ infrastructure as code (คลิก 2) เลือกได้ว่าจะรันบน Agent Runtime, Cloud Run หรือ GKE (คลิก 3) ได้ observability และ logging มาด้วย • ภาพนี้คือ stack เดียวกับที่เห็นตอนต้นในสไลด์สถาปัตยกรรม แต่คราวนี้ CLI สร้างให้จริง</aside>
-      </section>
-
-      <!-- Deploy: steps (blog image) -->
-      <section data-title="Deploy in four steps">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 1 · step 6 · deploy</div>
-            <h2 style="margin-bottom:20px">Infra first, then <span class="hk-grad">the agent</span></h2>
-            <div class="ifr"><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">1</span><b>Evaluation passed</b><img src="../images/agents-cli-slides/infra/s1.webp" alt=""><p>Your agent met its eval thresholds</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#57caff"><span class="ifr-n">2</span><b>Create infrastructure</b><img src="../images/agents-cli-slides/infra/s2.webp" alt=""><div class="cmd">agents-cli infra single-project</div><p>Terraform builds the Google Cloud resources</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#a07cf5"><span class="ifr-n">3</span><b>Deploy agent</b><img src="../images/agents-cli-slides/infra/s3.webp" alt=""><div class="cmd">agents-cli deploy</div><p>Packages the agent and sets up its services</p></div><i class="ifr-arr">→</i><div class="ifr-card" style="--c:#5cdb6d"><span class="ifr-n">4</span><b>Agent deployed</b><img src="../images/agents-cli-slides/infra/s4.webp" alt=""><p>Live on Agent Runtime, ready on Google Cloud</p></div></div>
-            <div class="ifr-bar"><img src="../images/agents-cli-slides/infra/gde.webp" alt="The presenter pointing at the note"><p><code>infra single-project</code> runs <code>terraform init</code> and <code>plan</code> for you ·<br>Agent Runtime deploys take <b>5–10 min</b>.</p></div>
-          </div>
-        </div>
-        <aside class="notes">ลำดับการ deploy 4 ขั้น: (1) eval ผ่านเกณฑ์แล้ว (2) สร้าง infrastructure บน Google Cloud อัตโนมัติด้วย agents-cli infra single-project ซึ่งรัน terraform init และ plan ให้ (3) deploy agent ด้วย agents-cli deploy แพ็กโค้ดและตั้งค่าบริการที่จำเป็น (4) agent พร้อมใช้งานบน Agent Runtime ของ Google Cloud ใช้เวลาประมาณ 5–10 นาที</aside>
-      </section>
-
-      <!-- Deploy: Terraform (blog screenshots) -->
-      <section data-title="Infra · Terraform plan">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:32px 56px">
-            <div class="eyebrow">Way 1 · step 6 · agents-cli infra single-project</div>
-            <h2 style="margin-bottom:14px">Agents CLI prepares Terraform <span class="hk-grad">for GCP</span></h2>
-            <div class="shot-row">
-              <div class="shot-col">
-                <div class="shot" style="width:530px; height:233px; border:0; border-radius:10px; background:#000"><img src="../images/agents-cli-slides/blog/20-infra-terraform-1.webp" alt="Terminal: agents-cli infra single-project runs terraform init and installs the Google provider"></div>
-                <p class="shot-cap"><code>terraform init</code> in <code>deployment/terraform/single-project</code></p>
-              </div>
-              <div class="shot-col fragment">
-                <div class="shot" style="width:530px; height:233px; border:0; border-radius:10px; background:#000"><img src="../images/agents-cli-slides/blog/21-infra-terraform-2.webp" alt="Terminal: Terraform plan, 36 to add, outputs for agent runtime, service account, logs bucket and telemetry dataset"></div>
-                <p class="shot-cap">Plan: <b>36 to add</b>: service account, logs bucket, BigQuery telemetry…</p>
-              </div>
-            </div>
-            <div class="inf-cmds fragment">
-              <div class="inf-row"><div class="cmd">agents-cli infra single-project --project &lt;PROJECT_ID&gt;</div><span><b class="b">plan</b>Preview only, creates nothing</span></div>
-              <div class="inf-row"><div class="cmd">agents-cli infra single-project --project &lt;PROJECT_ID&gt; --apply</div><span><b class="g">apply</b>Create it for real</span></div>
-              <div class="inf-row"><div class="cmd">agents-cli infra show</div><span><b class="y">show</b>See what was created</span></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ภาพ terminal ตอนรัน agents-cli infra single-project: (ซ้าย) CLI รัน terraform init ในโฟลเดอร์ deployment/terraform/single-project ดาวน์โหลด provider ของ Google • (คลิก 1 ขวา) ได้ plan: 36 to add เช่น service account ของแอป, bucket เก็บ log, BigQuery connection และ dataset สำหรับ telemetry • (คลิก 2) 3 คำสั่งที่ใช้จริง: infra single-project --project <PROJECT_ID> ดู plan อย่างเดียว ไม่สร้างอะไร / ใส่ --apply เพื่อสร้างจริง เมื่อ plan ดูโอเคแล้ว / infra show ดูว่าสร้างอะไรไปแล้ว เช่น service account, bucket และชื่อ resource ที่ deploy</aside>
+        <aside class="notes">เมื่อ agent ผ่านการทดสอบแล้ว deploy ขึ้น Google Cloud ได้ทันทีผ่าน Agents CLI • (คลิก 1) ตอน deploy จะสร้าง technology stack บน GCP ของเราด้วย Terraform แบบ infrastructure as code (คลิก 2) เลือกได้ว่าจะรันบน Agent Runtime, Cloud Run หรือ GKE (คลิก 3) ได้ observability และ logging มาด้วย</aside>
       </section>
 
       <!-- Deploy: done (blog screenshots) -->
@@ -2780,9 +2152,9 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
         <div class="nc" style="left:356px; top:40px; width:884px; height:640px" data-br="340x112">
           <div class="in" style="display:flex; flex-direction:column; justify-content:center; padding:0 56px 40px">
             <h1 style="font-size:80px; line-height:1.04">Let AI build<br>your <span class="d2-grad">AI agent</span></h1>
-            <p class="sub" style="margin-top:26px">Claude Code or Antigravity<br>+ Agents CLI skills, from one prompt</p>
+            <p class="sub" style="margin-top:26px">Antigravity CLI (agy)<br>+ Agents CLI skills, from one prompt</p>
             <div class="d5-row">
-              <div class="d5-c" style="--c:#57caff"><span class="d5-logos"><img src="../images/agents-cli-slides/logos/claude.png" alt=""><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""></span><b>Claude Code<br>or Antigravity</b></div>
+              <div class="d5-c" style="--c:#57caff"><span class="d5-logos"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""></span><b>Antigravity<br>CLI</b></div>
               <i>+</i>
               <div class="d5-c" style="--c:#5cdb6d"><span class="d5-logos"><img src="../images/agents-cli-slides/logos/agents-cli.png" alt=""></span><b>Agents CLI<br>Skills</b></div>
               <i>→</i>
@@ -2790,7 +2162,7 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
             </div>
           </div>
         </div>
-        <aside class="notes">ช่วงที่ 5 • ทางที่ 2: ให้ AI ช่วยสร้าง AI agent • ในตัวอย่างใช้ Claude Code กับ Agents CLI skills แทบไม่ต้องพิมพ์คำสั่ง agents-cli เองเลย • ใช้กับ Antigravity ได้เหมือนกัน</aside>
+        <aside class="notes">ช่วงที่ 5 • ทางที่ 2: ให้ AI ช่วยสร้าง AI agent • ในตัวอย่างใช้ Antigravity CLI (agy) กับ Agents CLI skills แทบไม่ต้องพิมพ์คำสั่ง agents-cli เองเลย • ใช้กับ coding agent ตัวอื่นอย่าง Claude Code หรือ Codex ได้เหมือนกัน</aside>
       </section>
 
       <!-- Way 2 hook (blog image) -->
@@ -2833,107 +2205,6 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
         <aside class="notes">มาให้ AI ช่วยสร้าง AI Agent กันเถอะ: เราแค่บอกไอเดีย Antigravity CLI (agy) ที่มี Agents CLI skills จะอ่าน skills, scaffold, เขียนโค้ดและ tools, รัน eval แล้ว deploy ขึ้น Cloud Run ให้ ได้ agent ที่มี tools, knowledge และ memory • (คลิก 1) ที่ผ่านมาเราต้องรันคำสั่ง Agents CLI เองทีละขั้น ทั้งสร้างโปรเจกต์ เขียนโค้ด ทดสอบ ประเมินผล deploy ถึงจะไม่ซับซ้อน แต่ก็ต้องจำคำสั่งและลำดับ • (คลิก 2) Agents CLI มาพร้อม skills ที่ติดตั้งใน Antigravity, Claude Code, Cursor หรือ Codex ได้ ตัวอย่างวันนี้ใช้ agy สร้าง agent ตั้งแต่ต้น โดยแทบไม่ต้องพิมพ์คำสั่ง agents-cli เองเลย</aside>
       </section>
 
-      <!-- Antigravity: app, IDE and CLI -->
-      <section data-title="Antigravity: app, IDE and CLI">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:38px 56px">
-            <div class="eyebrow">Your AI coding agent · Antigravity (AGY)</div>
-            <h2 style="margin-bottom:22px">One coding agent, three ways to <span class="hk-grad">use it</span></h2>
-            <div class="agy-row">
-              <div class="agy-col">
-                <div class="agy-head"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""><b>Antigravity</b><span>the app</span></div>
-                <div class="agy-win app"><img src="../images/agents-cli-slides/antigravity-app.webp" alt="Antigravity app: pick a project, ask anything, choose Gemini 3.5 Flash, run Local or in a New Worktree"></div>
-                <ul class="bl">
-                  <li>Open a project and just ask, no editor needed</li>
-                  <li>Pick the model, e.g. Gemini 3.5 Flash</li>
-                  <li>Run each task <b>Local</b> or in a <b>New Worktree</b></li>
-                </ul>
-              </div>
-              <div class="agy-col">
-                <div class="agy-head"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""><b>Antigravity IDE</b><span>in your editor</span></div>
-                <div class="agy-win">
-                  <div class="agy-bar"><i></i><i></i><i></i><em>app/agent.py</em></div>
-                  <div class="agy-code"><span><u>1</u>from google.adk.agents import Agent</span><span><u>2</u>root_agent = Agent(</span><span><u>3</u>  tools=[calculate_calories],</span></div>
-                  <div class="agy-panel"><p class="me">Add an eval dataset for Thai prompts</p><p class="it">Plan ready · 3 files to change</p></div>
-                </div>
-                <ul class="bl">
-                  <li>The agent works beside your code</li>
-                  <li>Review its plan and diffs, then accept</li>
-                  <li>Skills: <code>~/.gemini/config/skills</code></li>
-                </ul>
-              </div>
-              <div class="agy-col">
-                <div class="agy-head"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""><b>Antigravity CLI</b><span><code>agy</code></span></div>
-                <div class="agy-win app cli"><img src="../images/agents-cli-slides/antigravity-cli.webp" alt="Antigravity CLI: welcome screen with the pixel A logo, and AGY proposing a diff that adds a greet function"></div>
-                <ul class="bl">
-                  <li><code>agy -p "…"</code> one prompt · <code>-c</code> continue</li>
-                  <li><code>--mode plan</code> · <code>accept-edits</code> · <code>auto</code></li>
-                  <li>Skills: <code>~/.gemini/antigravity-cli/skills</code></li>
-                </ul>
-              </div>
-            </div>
-            <p class="agy-foot"><code>uvx google-agents-cli setup</code> adds the 7 Agents CLI skills to the coding agents it finds</p>
-          </div>
-        </div>
-        <aside class="notes">เครื่องมือที่เราใช้เขียนโค้ดในทางที่ 2 คือ Antigravity (AGY) AI coding agent ของ Google ใช้ได้ 3 แบบ • (1) Antigravity app: เปิดโปรเจกต์แล้วสั่งงานได้เลยโดยไม่ต้องเปิด editor เลือกโมเดลได้ เช่น Gemini 3.5 Flash และเลือกว่าจะให้ทำงานแบบ Local บนโฟลเดอร์เรา หรือแยกไปทำใน New Worktree (branch แยกของ git) • (2) Antigravity IDE: editor ที่มี agent ทำงานข้างโค้ด วางแผน แก้ไฟล์ แล้วให้เราตรวจแผนกับ diff ก่อนยอมรับ skills อยู่ที่ ~/.gemini/config/skills • (3) Antigravity CLI: ใช้ใน terminal ด้วยคำสั่ง agy เช่น agy -p "prompt" ถามครั้งเดียว, -c คุยต่อ, --mode plan ให้วางแผนก่อน หรือ accept-edits / auto skills อยู่ที่ ~/.gemini/antigravity-cli/skills • ติดตั้ง Agents CLI skills ด้วย uvx google-agents-cli setup ครั้งเดียว มันจะหา coding agent ในเครื่องแล้วติดตั้งให้ • สไลด์ถัดไปคือวิธีตั้งค่า</aside>
-      </section>
-
-      <!-- Set up skills in Antigravity -->
-      <section data-title="Set up skills in Antigravity">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:34px 56px">
-            <div class="eyebrow">Way 2 · set up skills in Antigravity (AGY)</div>
-            <h2 style="margin-bottom:28px">Give Antigravity the Agents CLI <span class="hk-grad">skills</span></h2>
-            <div class="ed-art" style="width:1088px; height:142px; margin-bottom:40px">
-              <img src="../images/agents-cli-slides/antigravity-skills-setup.svg" alt="uvx google-agents-cli setup storing 7 skills in ~/.agents/skills and symlinking to Antigravity IDE and CLI">
-            </div>
-            <div class="grid g3 ag-steps" style="width:1088px; gap:18px">
-              <div class="pc blue fragment" style="padding:22px 22px; gap:12px">
-                <span class="num" style="width:32px; height:32px; font-size:16px">1</span>
-                <h3 style="margin:0; font-size:21px">Install</h3>
-                <div class="cmd" style="padding:9px 12px; font-size:13.5px">uvx google-agents-cli setup</div>
-                <p style="font-size:16px">Detects Antigravity and installs the 7 skills globally</p>
-              </div>
-              <div class="pc green fragment" style="padding:22px 22px; gap:12px">
-                <span class="num" style="width:32px; height:32px; font-size:16px">2</span>
-                <h3 style="margin:0; font-size:21px">Check</h3>
-                <div class="cmd" style="padding:9px 12px; font-size:13.5px">ls ~/.gemini/config/skills</div>
-                <p style="font-size:16px">You should see the <code style="white-space:nowrap">google-agents-cli-*</code> folders. Then restart Antigravity.</p>
-              </div>
-              <div class="pc yellow fragment" style="padding:22px 22px; gap:12px">
-                <span class="num" style="width:32px; height:32px; font-size:16px">3</span>
-                <h3 style="margin:0; font-size:21px">Ask</h3>
-                <div class="cmd" style="padding:9px 12px; font-size:13.5px">"Which Agents CLI skills can you use?"</div>
-                <p style="font-size:16px">Open the Agent panel and confirm it lists them</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ตั้งค่า skills ใน Antigravity (AGY): (คลิก 1) รัน uvx google-agents-cli setup คำสั่งนี้ติดตั้ง CLI และตรวจเจอ coding agent ที่มีในเครื่อง รวมถึง Antigravity แล้วติดตั้ง 7 skills ให้แบบ global (คลิก 2) เช็กว่า link แล้วด้วย ls ~/.gemini/config/skills ต้องเห็นโฟลเดอร์ google-agents-cli-* แล้วปิดเปิด Antigravity ใหม่ (คลิก 3) เปิด Agent panel ถามว่ามี Agents CLI skills อะไรบ้าง • skills ตัวจริงเก็บที่ ~/.agents/skills แล้ว setup จะ link เข้า ~/.gemini/config/skills สำหรับ IDE และ ~/.gemini/antigravity-cli/skills สำหรับ CLI • ถ้าอยากติดตั้งเฉพาะโปรเจกต์ใช้ --workspace • อัปเดตด้วย uv tool upgrade google-agents-cli แล้วรัน setup อีกรอบ</aside>
-      </section>
-
-      <!-- Antigravity CLI: /skills -->
-      <section data-title="Check skills in Antigravity CLI">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:32px 56px">
-            <div class="eyebrow">Way 2 · Antigravity CLI (agy) · check the skills</div>
-            <h2 style="margin-bottom:18px">Type <code class="sc-cmd">/skills</code> to see what it <span class="hk-grad">knows</span></h2>
-            <div class="ak">
-              <div class="ak-left">
-                <div class="shot" style="width:430px; height:150px; border:0; border-radius:12px; background:#000"><img src="../images/agents-cli-slides/agy-skills-cmd.webp" alt="Antigravity CLI 1.5.24 started with agy, then the /skills command"></div>
-                <ol class="sp-steps">
-                  <li><strong class="as-t">Start <code>agy</code></strong><span>Antigravity CLI opens in your terminal</span></li>
-                  <li><strong class="as-t">Type <code>/skills</code></strong><span>Lists every skill it can load, with its description</span></li>
-                  <li class="fragment" data-fragment-index="2"><strong class="as-t">Find <code>google-agents-cli-*</code></strong><span>Skills live in <code>~/.agents/skills</code> and <code>~/.gemini/antigravity-cli/skills</code></span></li>
-                </ol>
-              </div>
-              <div class="shot fragment" data-fragment-index="1" style="width:634px; height:364px; border:0; border-radius:12px; background:#000"><img src="../images/agents-cli-slides/agy-skills-list.webp" alt="Antigravity CLI /skills view: 124 skills, where to create new skills, and the workspace skills list with descriptions"></div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">เช็กว่า Antigravity CLI เห็น skills แล้วหรือยัง: เปิด terminal พิมพ์ agy แล้วพิมพ์ /skills • (คลิก 1) ขวา: จะเห็นรายการ skill ทั้งหมดพร้อมคำอธิบาย ในเครื่องเรามี 124 skills และบอกที่สร้าง skill ใหม่ด้วย ทั้ง workspace (~/.agents/skills), global (~/.gemini/antigravity-cli/skills) และ shared • (คลิก 2) เลื่อนหา google-agents-cli-* ทั้ง 7 ตัว ถ้าเห็นแปลว่าพร้อมใช้ ไม่ต้องจำคำสั่ง แค่สั่งด้วยภาษาธรรมชาติ</aside>
-      </section>
-
       <section data-title="One prompt, one agent">
         <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
           <div class="in" style="padding:30px 56px">
@@ -2948,13 +2219,14 @@ GOOGLE_GENAI_USE_ENTERPRISE=false</code></pre>
                 <img class="dp-art" src="../images/agents-cli-slides/chars/gde-agent-pointing.webp" alt="The presenter pointing next to a happy robot at a laptop">
                 <p class="dp-cap">Open Antigravity CLI with <code>agy</code>, check the Agents CLI skills with <code>/skills</code>, then send the prompt</p>
               </div>
-              <pre class="dp-pre" data-label="Prompt" style="flex:1; min-width:0; font-size:14px"><div class="dp-code">Create a weight loss assistant using Agents CLI
+              <pre class="dp-pre" data-label="Prompt" style="flex:1; min-width:0; font-size:14px"><div class="dp-code">Create a Laos travel planner using Agents CLI
 
 The agent should:
-- Collect the user's <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><circle cx="10" cy="8" r="4"/><path d="M3 20c.8-4 3.5-6 7-6s6.2 2 7 6M18 8v6M15 11h6"/></svg><span class="dp-chip" style="--c:#57caff">profile</span> and weight-loss goals.
-- Estimate daily <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span class="dp-chip" style="--c:#57caff">calorie needs</span>.
-- Recommend <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#5cdb6d"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 1-3 2-4M12 9V5M16 9c0-2-1-3-2-4"/></svg><span class="dp-chip" style="--c:#5cdb6d">healthy meals</span> with calorie estimates.
-- Support <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#c58af9"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg><span class="dp-chip" style="--c:#c58af9">Thai and English</span>.
+- Ask for the traveller's <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="dp-chip" style="--c:#57caff">dates, budget</span> and interests.
+- Plan a <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="dp-chip" style="--c:#57caff">day-by-day itinerary</span> for Vientiane,
+  Vang Vieng and Luang Prabang.
+- Suggest <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#5cdb6d"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 1-3 2-4M12 9V5M16 9c0-2-1-3-2-4"/></svg><span class="dp-chip" style="--c:#5cdb6d">local food</span> and places to stay within budget.
+- Support <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#c58af9"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg><span class="dp-chip" style="--c:#c58af9">Lao, Thai and English</span>.
 - Generate <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#57caff"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><span class="dp-chip" style="--c:#57caff">evaluation datasets</span> and tests.
 - Follow Google Agents CLI and ADK <svg class="dp-i" viewBox="0 0 24 24" style="stroke:#5cdb6d"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="dp-chip" style="--c:#5cdb6d">best practices</span>.
 - Prepare the project for local testing and
@@ -2962,7 +2234,7 @@ The agent should:
             </div>
           </div>
         </div>
-        <aside class="notes">เปิด Antigravity CLI ด้วยคำสั่ง agy แล้วพิมพ์ /skills เช็กว่ามี Agents CLI skills ครบ • จากนั้นส่ง prompt อธิบาย agent ที่อยากได้ ตัวอย่างคือ Weight Loss Assistant: เก็บโปรไฟล์และเป้าหมาย ประเมินแคลอรี่ต่อวัน แนะนำเมนูพร้อมแคลอรี่ รองรับไทยและอังกฤษ สร้าง eval dataset และ test ทำตาม best practice ของ Agents CLI และ ADK และเตรียมพร้อม deploy ขึ้น Google Cloud • สังเกตว่าเราเขียนแค่ว่าอยากได้อะไร ไม่ต้องบอกคำสั่ง</aside>
+        <aside class="notes">เปิด Antigravity CLI ด้วยคำสั่ง agy แล้วพิมพ์ /skills เช็กว่ามี Agents CLI skills ครบ • จากนั้นส่ง prompt อธิบาย agent ที่อยากได้ ตัวอย่างคือ Laos Travel Planner: ถามวันเดินทาง งบ และความสนใจ วางแผนเที่ยวรายวันในเวียงจันทน์ วังเวียง และหลวงพระบาง แนะนำอาหารท้องถิ่นและที่พักตามงบ รองรับลาว ไทย และอังกฤษ สร้าง eval dataset และ test ทำตาม best practice ของ Agents CLI และ ADK และเตรียมพร้อม deploy ขึ้น Google Cloud • สังเกตว่าเราเขียนแค่ว่าอยากได้อะไร ไม่ต้องบอกคำสั่ง</aside>
       </section>
 
       <!-- Way 2: Claude asks first (blog screenshot) -->
@@ -2972,24 +2244,24 @@ The agent should:
             <div class="eyebrow">Way 2 · step 3 · it loads the skills, then asks</div>
             <h2 style="margin-bottom:18px">It asks before <span class="hk-grad">it builds</span></h2>
             <div class="shot-row">
-              <div class="agyt" style="width:700px; height:362px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-th">○ Thought for 14s</p>
+              <div class="agyt" style="width:700px; height:362px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/laos-trip-planner — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a Laos travel planner using Agents CLI …</p><p class="a-th">○ Thought for 14s</p>
 <p class="a-ok">● <b>Explored</b> 2 files (google-agents-cli-workflow/SKILL.md, design.md)</p>
 <p class="a-tx">Before I scaffold anything, a few decisions:</p>
-<p class="a-tx">  1. Where should the project live?  <em>→ ~/weight-loss-assistant</em></p>
-<p class="a-tx">  2. Where do calorie numbers come from?  <em>→ estimated by the LLM</em></p>
-<p class="a-tx">  3. Which safety limits for health advice?  <em>→ standard wellness rules</em></p>
+<p class="a-tx">  1. Where should the project live?  <em>→ ~/laos-trip-planner</em></p>
+<p class="a-tx">  2. Where do places and prices come from?  <em>→ the LLM, rough estimates</em></p>
+<p class="a-tx">  3. Which limits for travel advice?  <em>→ no bookings, check visas</em></p>
 <p class="a-tx">  4. Prototype first, or a deployment target now?</p>
 <p class="a-cur">&gt; <i></i></p></div></div>
               <div class="shot-col">
-                <div class="pc fragment" style="padding:12px 16px; font-size:16px"><b>Where?</b><br><code>~/weight-loss-assistant</code></div>
-                <div class="pc blue fragment" style="padding:12px 16px; font-size:16px"><b>What data?</b><br>Calories estimated by the LLM</div>
-                <div class="pc yellow fragment" style="padding:12px 16px; font-size:16px"><b>What guardrails?</b><br>Standard wellness rules: health advice needs limits</div>
+                <div class="pc fragment" style="padding:12px 16px; font-size:16px"><b>Where?</b><br><code>~/laos-trip-planner</code></div>
+                <div class="pc blue fragment" style="padding:12px 16px; font-size:16px"><b>What data?</b><br>Places and prices estimated by the LLM</div>
+                <div class="pc yellow fragment" style="padding:12px 16px; font-size:16px"><b>What guardrails?</b><br>No bookings or payments; visa rules and prices to double-check</div>
                 <p class="shot-cap fragment">Fewer fixes later: the project starts on best practices</p>
               </div>
             </div>
           </div>
         </div>
-        <aside class="notes">หลังส่ง prompt ใน agy มันอ่าน workflow skill แล้วถามเราก่อนสร้างจริง เป็นรอบ ๆ ตามที่ skill กำหนด (ภาพซ้ายเป็นหน้าจอ agy ที่จำลองจากขั้นตอนจริง): (คลิก 1) จะสร้างโปรเจกต์ที่ไหน ตอบ ~/weight-loss-assistant (คลิก 2) ข้อมูลแคลอรี่เอามาจากไหน เลือกให้ LLM ประมาณเอง (คลิก 3) guardrail ด้านความปลอดภัย เพราะเป็นคำแนะนำเรื่องสุขภาพ เลือก standard wellness guardrails • (คลิก 4) ถามก่อนแบบนี้ทำให้โปรเจกต์ตั้งต้นตาม best practice ลดการแก้ทีหลัง และจะยังไม่ scaffold จนกว่าเราจะตอบ</aside>
+        <aside class="notes">หลังส่ง prompt ใน agy มันอ่าน workflow skill แล้วถามเราก่อนสร้างจริง เป็นรอบ ๆ ตามที่ skill กำหนด (ภาพซ้ายเป็นหน้าจอ agy ที่จำลองจากขั้นตอนจริง): (คลิก 1) จะสร้างโปรเจกต์ที่ไหน ตอบ ~/laos-trip-planner (คลิก 2) ข้อมูลสถานที่และราคาเอามาจากไหน เลือกให้ LLM ประมาณเอง (คลิก 3) guardrail: ไม่จองหรือรับชำระเงินแทนผู้ใช้ และเตือนให้เช็กเรื่องวีซ่ากับราคาล่าสุดเอง • (คลิก 4) ถามก่อนแบบนี้ทำให้โปรเจกต์ตั้งต้นตาม best practice ลดการแก้ทีหลัง และจะยังไม่ scaffold จนกว่าเราจะตอบ</aside>
       </section>
 
       <!-- Way 2: deployment target (blog screenshot) -->
@@ -2999,7 +2271,7 @@ The agent should:
             <div class="eyebrow">Way 2 · step 3 · choose where it runs</div>
             <h2 style="margin-bottom:18px">It explains the deployment <span class="hk-grad">options</span></h2>
             <div class="shot-row">
-              <div class="agyt" style="width:660px; height:341px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-ok">● <b>Explored</b> 1 file (google-agents-cli-deploy/SKILL.md)</p>
+              <div class="agyt" style="width:660px; height:341px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/laos-trip-planner — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a Laos travel planner using Agents CLI …</p><p class="a-ok">● <b>Explored</b> 1 file (google-agents-cli-deploy/SKILL.md)</p>
 <p class="a-tx">Where should the agent run?</p>
 <p class="a-op">    Agent Runtime   <em>fully managed, sessions built in</em></p>
 <p class="a-op a-sel">  › Cloud Run       <em>containers, you control networking</em></p>
@@ -3025,27 +2297,27 @@ The agent should:
             <div class="eyebrow">Way 2 · step 3 · build</div>
             <h2 style="margin-bottom:18px">It writes the agent, following <span class="hk-grad">the skills</span></h2>
             <div class="shot-row">
-              <div class="agyt" style="width:640px; height:378px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a weight loss assistant using Agents CLI …</p><p class="a-ok">● <b>Ran</b> agents-cli scaffold create weight-loss-assistant --prototype</p>
-<p class="a-ok">● <b>Edited</b> app/agent.py  <em>bilingual instruction (Thai / English)</em></p>
-<p class="a-ok">● <b>Edited</b> app/tools.py  <em>get_weather → calculate_daily_calories</em></p>
-<p class="a-ok">● <b>Ran</b> agents-cli run "I am 30, 70 kg, want to lose 5 kg"</p>
+              <div class="agyt" style="width:640px; height:378px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/laos-trip-planner — agy</span></div><div class="agyt-body"><p class="a-u">&gt; Create a Laos travel planner using Agents CLI …</p><p class="a-ok">● <b>Ran</b> agents-cli scaffold create laos-trip-planner --prototype</p>
+<p class="a-ok">● <b>Edited</b> app/agent.py  <em>instruction in Lao / Thai / English</em></p>
+<p class="a-ok">● <b>Edited</b> app/tools.py  <em>get_weather → plan_itinerary</em></p>
+<p class="a-ok">● <b>Ran</b> agents-cli run "3 days in Luang Prabang, 300 USD"</p>
 <p class="a-tx">Tasks</p>
 <p class="a-tk a-done">  ✓ Scaffold the project</p>
-<p class="a-tk a-done">  ✓ Instruction, profile schema and calorie tool</p>
+<p class="a-tk a-done">  ✓ Instruction, trip schema and itinerary tool</p>
 <p class="a-tk">  ○ Eval dataset + agents-cli eval run</p>
 <p class="a-tk">  ○ pytest unit tests</p>
 <p class="a-tk">  ○ Deploy to Cloud Run</p></div></div>
               <div class="shot-col">
                 <ul class="bl">
-                  <li class="fragment">Replaces the sample <code>get_weather</code> with a <code>calculate_daily_calories</code> tool</li>
-                  <li class="fragment">Writes a <b>bilingual</b> instruction: reply in the user's language, Thai or English</li>
+                  <li class="fragment">Replaces the sample <code>get_weather</code> with a <code>plan_itinerary</code> tool</li>
+                  <li class="fragment">Writes a <b>multilingual</b> instruction: reply in the user's language, Lao, Thai or English</li>
                   <li class="fragment">Keeps a task list: smoke test with <code>agents-cli run</code>, eval dataset, pytest, deploy</li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
-        <aside class="notes">พอได้ requirement ครบ agy เริ่ม scaffold และเขียน AI agent ตาม best practice ใน skills ของ Agents CLI • (คลิก 1) ในภาพ: ลบ tool get_weather ตัวอย่างออก เปลี่ยนเป็น calculate_daily_calories (คลิก 2) เขียน instruction สองภาษา ตอบตามภาษาที่ผู้ใช้พิมพ์ ไทยหรืออังกฤษ ไม่ปนกันในคำตอบเดียว และไม่ให้คำแนะนำทางการแพทย์ (คลิก 3) ด้านล่างมี task list: smoke test ด้วย agents-cli run, เขียนและรัน eval dataset, เพิ่ม pytest, เตรียม deploy • เป็นลำดับเดียวกับที่เราทำเองในทางที่ 1</aside>
+        <aside class="notes">พอได้ requirement ครบ agy เริ่ม scaffold และเขียน AI agent ตาม best practice ใน skills ของ Agents CLI • (คลิก 1) ในภาพ: ลบ tool get_weather ตัวอย่างออก เปลี่ยนเป็น plan_itinerary (คลิก 2) เขียน instruction หลายภาษา ตอบตามภาษาที่ผู้ใช้พิมพ์ ลาว ไทย หรืออังกฤษ ไม่ปนกันในคำตอบเดียว และไม่จองหรือรับเงินแทนผู้ใช้ (คลิก 3) ด้านล่างมี task list: smoke test ด้วย agents-cli run, เขียนและรัน eval dataset, เพิ่ม pytest, เตรียม deploy • เป็นลำดับเดียวกับที่เราทำเองในทางที่ 1</aside>
       </section>
 
       <!-- Way 2: deploys (blog screenshot) -->
@@ -3054,111 +2326,17 @@ The agent should:
           <div class="in" style="padding:40px 56px">
             <div class="eyebrow">Way 2 · step 3 · deploy</div>
             <h2 style="margin-bottom:18px">Then it runs <code style="font-size:.8em">agents-cli deploy</code> itself</h2>
-            <div class="agyt" style="width:1088px; height:300px; margin-bottom:16px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/weight-loss-assistant — agy</span></div><div class="agyt-body"><p class="a-ok">● <b>Ran</b> agents-cli eval run  <em>all cases pass</em></p>
+            <div class="agyt" style="width:1088px; height:300px; margin-bottom:16px"><div class="agyt-bar"><b></b><b></b><b></b><span>~/laos-trip-planner — agy</span></div><div class="agyt-body"><p class="a-ok">● <b>Ran</b> agents-cli eval run  <em>all cases pass</em></p>
 <p class="a-ok">● <b>Ran</b> agents-cli scaffold enhance . --deployment-target cloud_run --yes</p>
-<p class="a-tx">Ready to deploy weight-loss-assistant to Cloud Run (us-central1). Proceed? <em>yes</em></p>
+<p class="a-tx">Ready to deploy laos-trip-planner to Cloud Run (us-central1). Proceed? <em>yes</em></p>
 <p class="a-run">⠸ <b>Running</b> agents-cli deploy --project YOUR_PROJECT_ID --region us-central1</p>
 <p class="a-tx">  Building container from source …</p>
-<p class="a-tx">  Deploying revision weight-loss-assistant-00001 …</p>
+<p class="a-tx">  Deploying revision laos-trip-planner-00001 …</p>
 <p class="a-tk">  ○ Smoke test the deployed service</p></div></div>
             <p class="shot-cap fragment" style="font-size:17px">Evals pass ✓ · <code>scaffold enhance</code> adds Cloud Run ✓ · asks before it deploys · now deploying to <b>Cloud Run</b></p>
           </div>
         </div>
-        <aside class="notes">ภาพนี้คือ agy กำลัง deploy agent ของเราขึ้น Cloud Run: รัน eval ผ่าน, เพิ่ม deployment target ด้วย scaffold enhance --deployment-target cloud_run, ถามเราก่อน แล้วรัน agents-cli deploy เอง • (คลิก) งานที่เสร็จแล้ว: scaffold โปรเจกต์, instruction, profile schema, calorie tool และ eval • ทั้งหมดนี้เราไม่ได้พิมพ์คำสั่งเองเลย</aside>
-      </section>
-
-      <!-- Way 2: result (blog image) -->
-      <section data-title="Built by agy + skills">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Way 2 · step 4 · the result</div>
-            <h2 style="margin-bottom:20px">Create → Evaluate → Deploy, <span style="color:var(--h-blue)">from one prompt</span></h2>
-            <div class="r6">
-              <div class="r6-top">
-                <span class="r6-brand"><img src="../images/agents-cli-slides/logos/agents-cli.png" alt=""><code>agents-cli</code></span>
-                <b class="r6-plus">+</b>
-                <span class="r6-brand"><img src="../images/agents-cli-slides/logos/antigravity.png" alt=""><span>Antigravity CLI</span></span>
-                <i class="r6-sep"></i>
-                <span class="r6-by">Created by</span>
-                <span class="r6-tag cc">agy</span>
-                <b class="r6-plus">+</b>
-                <span class="r6-tag skl">Agents CLI Skills</span>
-              </div>
-              <div class="r6-main">
-                <div class="r6-you">
-                  <p class="r6-bubble">Create an AI agent for Google Cloud.</p>
-                  <img src="../images/agents-cli-slides/result/robot.webp" alt="A robot asking for an agent">
-                </div>
-                <div class="r6-term">
-                  <div class="r6-bar"><i></i><i></i><i></i></div>
-                  <p class="p">&gt; agy</p>
-                  <p><i class="ok">✓</i>Initializing project</p>
-                  <p><i class="ok">✓</i>Installing Agents CLI skills</p>
-                  <p><i class="ok">✓</i>Generating ADK agent</p>
-                  <p><i class="ok">✓</i>Configuring tools</p>
-                  <p><i class="ok">✓</i>Running evaluation</p>
-                  <p class="done">Ready to deploy ✅</p>
-                </div>
-                <div class="r6-agent">
-                  <span class="r6-agent-h">AI Agent</span>
-                  <img src="../images/agents-cli-slides/result/head.webp" alt="">
-                  <span class="r6-row"><svg class="r6-a t" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L12 18.9a2.1 2.1 0 0 1-3-3l7.4-7.4a4 4 0 0 1-1.9-2z"/></svg>Tools</span>
-                  <span class="r6-row"><svg class="r6-a k" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></svg>Knowledge</span>
-                  <span class="r6-row"><svg class="r6-a m" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>Memory</span>
-                </div>
-                <i class="r6-arrow">➜</i>
-                <div class="r6-pipe"><div class="r6-step"><img src="../images/agents-cli-slides/result/code.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Create</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/clip.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Evaluate</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/rocket.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4c3.5-.8 6 .1 6 .1s.9 2.5.1 6l-6.6 6.6-6.2-6.2z"/><circle cx="15.2" cy="8.8" r="1.6"/><path d="M7.3 10.5l-3 .4 2.4-3.3 3.8-.3M13.5 16.7l-.4 3 3.3-2.4.3-3.8"/></svg><span>Deploy</span></span></div><i class="r6-dots"></i><div class="r6-step"><img src="../images/agents-cli-slides/result/gcloud.webp" alt=""><span class="r6-pill"><svg class="r6-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 18.5z"/></svg><span>Run on<br>Google Cloud</span></span></div></div>
-              </div>
-            </div>
-            <p class="bquote fragment" style="border-color:var(--h-yellow); margin-top:16px">Almost all of it through agy and the skills. I hadn't touched the code or the command line yet!</p>
-          </div>
-        </div>
-        <aside class="notes">AI agent ที่สร้างโดย Antigravity CLI (agy) + Agents CLI Skills: เราบอกแค่ว่า "สร้าง AI agent บน Google Cloud ให้หน่อย" agy โหลด skills แล้วเริ่มโปรเจกต์ ติดตั้ง skills สร้าง ADK agent ตั้งค่า tools และรัน eval จนพร้อม deploy ได้ agent ที่มี tools, knowledge, memory แล้วไล่ไปตั้งแต่ create → evaluate → deploy → รันบน Google Cloud • (คลิก) มาถึงตรงนี้แทบตกใจ เพราะทำผ่าน agy ร่วมกับ Agents CLI skills ได้แทบทั้งหมด ยังไม่ได้แตะโค้ดและ command line เลย</aside>
-      </section>
-
-      <!-- Way 2: in the console (blog screenshot) -->
-      <section data-title="The new agent in the console">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 2 · Google Cloud console · Agent Runtime</div>
-            <h2 style="margin-bottom:18px">A new agent on Agent <span class="hk-grad">Runtime</span></h2>
-            <div class="shot" style="width:1088px; height:390px"><img src="../images/agents-cli-slides/blog/32-agent-listed.webp" alt="Deployments on Agent Runtime: weight-loss-assistant in asia-southeast1 next to my-first-agent, both using google-adk"></div>
-          </div>
-        </div>
-        <aside class="notes">มาทดสอบกัน เปิด Google Cloud console ที่ Agent Platform → Agents → Deployments จะเห็น AI agent ตัวใหม่ weight-loss-assistant ที่ coding agent สร้างและ deploy ให้ (กรอบแดง ภาพนี้มาจากรอบที่ deploy บน Agent Runtime ในบทความ) อยู่ asia-southeast1 ข้าง ๆ คือ my-first-agent ที่เราสร้างเองด้วย command line ในทางที่ 1 • ทั้งคู่ framework google-adk และเปิด telemetry ไว้</aside>
-      </section>
-
-      <!-- Way 2: chat (blog screenshots) -->
-      <section data-title="Chat with the new agent">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:40px 56px">
-            <div class="eyebrow">Way 2 · try it in the Agent Runtime playground</div>
-            <h2 style="margin-bottom:18px">And it talks back, <span class="hk-grad">in Thai</span></h2>
-            <div class="shot-row">
-              <div class="shot-col">
-                <div class="shot" style="width:533px; height:356px"><img src="../images/agents-cli-slides/blog/33-agent-chat-1.webp" alt="Playground: the user gives age, weight and height in Thai, the agent asks for activity level and goal"></div>
-                <p class="shot-cap">Collects the profile first: age, activity level, goal</p>
-              </div>
-              <div class="shot-col fragment">
-                <div class="shot" style="width:533px; height:356px"><img src="../images/agents-cli-slides/blog/34-agent-chat-2.webp" alt="Playground: the agent shows BMR, TDEE and a daily calorie target, then meal advice"></div>
-                <p class="shot-cap">Then BMR, TDEE, a daily calorie target and meal tips</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">ลองคุยได้ด้วย! ใน playground ของ Agent Runtime • ภาพซ้าย: บอกเป็นภาษาไทยว่าอยากลดน้ำหนัก น้ำหนักตอนนี้ 55 สูง 158 agent ถามข้อมูลที่ยังขาดก่อน เช่น อายุ ระดับกิจกรรม และเป้าหมาย ตามที่ instruction กำหนด • (คลิก) ภาพขวา: คำนวณ BMR, TDEE และแคลอรี่ที่ควรได้ต่อวันสำหรับลดน้ำหนัก แล้วแนะนำการกินอาหาร ตอบเป็นภาษาไทยตามที่เราขอใน prompt</aside>
-      </section>
-
-      <section data-title="What the coding agent does">
-        <div class="nc" style="left:40px; top:40px; width:1200px; height:640px" data-br="340x112">
-          <div class="in" style="padding:36px 56px">
-            <div class="eyebrow">Way 2 · what happens next</div>
-            <h2 style="margin-bottom:22px">From prompt to a deployed <span class="hk-grad">agent</span></h2>
-            <div class="cd-row"><div class="cd-card fragment" data-fragment-index="1" style="--c:#57caff"><span class="cd-n">1</span><img src="../images/agents-cli-slides/chars/agent-thinking.webp" alt=""><b>Asks</b><p>Project location, data sources, safety guardrails</p></div><i class="cd-arr fragment" data-fragment-index="2">→</i><div class="cd-card fragment" data-fragment-index="2" style="--c:#a07cf5"><span class="cd-n">2</span><img src="../images/agents-cli-slides/chars/agent-planning.webp" alt=""><b>Suggests</b><p>Cloud Run, Agent Runtime or GKE, with trade-offs</p></div><i class="cd-arr fragment" data-fragment-index="3">→</i><div class="cd-card fragment" data-fragment-index="3" style="--c:#ffd427"><span class="cd-n">3</span><img src="../images/agents-cli-slides/chars/agent-coding.webp" alt=""><b>Builds</b><p>Scaffold + ADK code, following the skills</p></div><i class="cd-arr fragment" data-fragment-index="4">→</i><div class="cd-card fragment" data-fragment-index="4" style="--c:#5cdb6d"><span class="cd-n">4</span><img src="../images/agents-cli-slides/chars/agent-deploying.webp" alt=""><b>Ships</b><p>Evals, then deploy to Cloud Run</p></div></div>
-            <div class="cd-sum fragment" data-fragment-index="5"><img src="../images/agents-cli-slides/chars/gde-architecting.webp" alt="The presenter thinking about the architecture"><p><b>Create → Evaluate → Deploy</b> almost entirely through the coding agent, without touching code or the command line. It doesn’t replace agent design: <b class="y">you still own the business logic.</b></p></div>
-          </div>
-        </div>
-        <aside class="notes">หลังส่ง prompt: (คลิก 1) agy โหลด skills แล้วถามก่อน เช่น สร้างโปรเจกต์ที่ไหน ใช้ข้อมูลอะไร guardrail ด้านความปลอดภัย (คลิก 2) แนะนำ deployment target พร้อมข้อดีข้อเสีย (คลิก 3) เขียนโค้ดตาม best practice ใน skills (คลิก 4) ทำ eval แล้ว deploy (คลิก 5) สรุป: create → evaluate → deploy ทำผ่าน coding agent ได้แทบทั้งหมด แต่ไม่ได้มาแทนการออกแบบ agent เรายังเป็นเจ้าของ business logic</aside>
+        <aside class="notes">ภาพนี้คือ agy กำลัง deploy agent ของเราขึ้น Cloud Run: รัน eval ผ่าน, เพิ่ม deployment target ด้วย scaffold enhance --deployment-target cloud_run, ถามเราก่อน แล้วรัน agents-cli deploy เอง • (คลิก) งานที่เสร็จแล้ว: scaffold โปรเจกต์, instruction, trip schema, itinerary tool และ eval • ทั้งหมดนี้เราไม่ได้พิมพ์คำสั่งเองเลย</aside>
       </section>
 
       <!-- ADK callbacks: control agent behaviour -->
@@ -3360,7 +2538,6 @@ Then write unit tests.
         <aside class="notes">แหล่งเริ่มต้น: codelab ให้ลงมือทำเองทีละขั้น (codelabs.developers.google.com/agents-cli-agent-platform) • Quickstart ทางการที่ google.github.io/agents-cli • บทความประกาศบน Google Developers Blog • ADK tutorial เรื่องเขียนโค้ดด้วย AI ส่วน Agents CLI • บทความภาษาไทยของเราบน Medium ทำตามทีละขั้นพร้อมภาพหน้าจอ • ติดตั้งด้วย uvx google-agents-cli setup • ให้เวลาผู้ฟังถ่ายรูปสไลด์นี้</aside>
       </section>
 
-      <!-- Thank you -->
       <!-- Closing meme -->
       <section data-title="AI is a tool">
         <img class="end-meme" src="../images/agents-cli-slides/memes/meme-ai-is-a-tool.webp" alt="Meme: a man waves away a brain and says 'No thanks. I have AI.'">
@@ -3376,6 +2553,7 @@ Then write unit tests.
         <aside class="notes">ปิดด้วยมีมเดิมอีกรอบ: "No thanks. I have AI." (ให้คนหัวเราะ) • แต่ข้อความที่อยากให้จำกลับไปคือบรรทัดล่าง: AI is a tool. Thinking is still a skill. AI เป็นเครื่องมือ แต่การคิดยังเป็นทักษะของเรา Agents CLI กับ coding agent ช่วยทำงานซ้ำ ๆ ให้ แต่การออกแบบ agent, การเลือก eval และการตัดสินใจ deploy ยังเป็นงานของเรา</aside>
       </section>
 
+      <!-- Thank you -->
       <section class="bg-yellow" data-title="Thank you">
         <div class="nc" style="left:60px; top:40px; width:760px; height:640px" data-scallop="7">
           <div class="in" style="display:flex; flex-direction:column; justify-content:center; padding:0 70px">
